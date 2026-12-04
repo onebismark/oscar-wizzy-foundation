@@ -33,15 +33,32 @@
       "branch": "",
       "swift": ""
     },
-    "suggestedAmounts": ["GH₵ 50", "GH₵ 100", "GH₵ 250", "GH₵ 500"]
+    "suggestedAmounts": [
+      "GH₵ 50",
+      "GH₵ 100",
+      "GH₵ 250",
+      "GH₵ 500"
+    ]
   },
   "stats": {
     "show": false,
     "items": [
-      { "value": "", "label": "Young people supported" },
-      { "value": "", "label": "Outreach events" },
-      { "value": "", "label": "Volunteers" },
-      { "value": "", "label": "Communities reached" }
+      {
+        "value": "",
+        "label": "Young people supported"
+      },
+      {
+        "value": "",
+        "label": "Outreach events"
+      },
+      {
+        "value": "",
+        "label": "Volunteers"
+      },
+      {
+        "value": "",
+        "label": "Communities reached"
+      }
     ]
   }
 }

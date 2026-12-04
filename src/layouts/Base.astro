@@ -18,7 +18,7 @@ const orgSchema = {
   slogan: settings.tagline,
   description: settings.description,
   url: Astro.site?.toString(),
-  logo: new URL(settings.logo || '/favicon.svg', Astro.site).toString(),
+  logo: new URL(settings.logo || '/logo.png', Astro.site).toString(),
   address: { '@type': 'PostalAddress', addressLocality: 'Kumasi', addressCountry: 'GH' },
   ...(settings.email ? { email: settings.email } : {}),
   sameAs: Object.values(settings.socials).filter(Boolean),
@@ -39,7 +39,7 @@ const orgSchema = {
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content={settings.name} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />

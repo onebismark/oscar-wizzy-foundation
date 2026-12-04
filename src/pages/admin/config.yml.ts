@@ -32,7 +32,7 @@ local_backend: true
 
 site_url: ${origin}
 display_url: ${origin}
-logo_url: ${origin}/icon-192.png
+logo_url: ${origin}/logo.png
 locale: en
 
 media_folder: public/images/uploads
@@ -190,7 +190,7 @@ collections:
           - { label: Short name, name: shortName, widget: string }
           - { label: Tagline, name: tagline, widget: string }
           - { label: Site description (for Google & link previews), name: description, widget: text }
-          - { label: Logo (leave empty to use the built-in star mark), name: logo, widget: image, required: false }
+          - { label: Logo (leave empty to use the official logo), name: logo, widget: image, required: false }
           - { label: Location, name: location, widget: string }
           - { label: Full address, name: address, widget: string, required: false }
           - { label: Email, name: email, widget: string, required: false }

@@ -5,12 +5,12 @@
   --navy-900: #021d32; /* primary brand navy (site theme colour) */
   --navy-800: #06304f;
   --navy-700: #0b4470;
-  --blue-600: #0d5ea8;
-  --blue-500: #1877d2;
-  --blue-100: #dcebfa;
-  --gold-500: #f2b705;
-  --gold-400: #ffcb2f;
-  --gold-100: #fff4cf;
+  --blue-600: #0a78b4; /* logo blue */
+  --blue-500: #1a8fd0;
+  --blue-100: #dceef8;
+  --gold-500: #eca319; /* logo gold */
+  --gold-400: #f7b733;
+  --gold-100: #fdf0d5;
   --green-600: #0e7a4b;
   --green-100: #dcf3e7;
   --red-600: #c8102e;
@@ -90,7 +90,7 @@ p { margin: 0 0 1.1em; }
   background: var(--bg); color: var(--fg); font: 700 1rem/1 var(--font-body);
   text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s;
 }
-.btn:hover { color: var(--fg); transform: translateY(-1px); box-shadow: 0 8px 20px rgb(242 183 5 / .35); background: var(--gold-400); }
+.btn:hover { color: var(--fg); transform: translateY(-1px); box-shadow: 0 8px 20px rgb(236 163 25 / .35); background: var(--gold-400); }
 .btn--navy { --bg: var(--navy-900); --fg: #fff; }
 .btn--navy:hover { background: var(--navy-800); box-shadow: 0 8px 20px rgb(2 29 50 / .3); }
 .btn--ghost { --bg: transparent; --fg: currentColor; border-color: currentColor; }

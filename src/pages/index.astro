@@ -152,7 +152,7 @@ const mosaic = (gallery.items as { image: string; alt?: string }[]).slice(0, 3);
   .hero { position: relative; background: linear-gradient(180deg, var(--cream), #f3eee2); overflow: hidden; }
   .hero::before {
     content: ''; position: absolute; width: 760px; height: 760px; right: -220px; top: -260px; border-radius: 50%;
-    background: radial-gradient(circle, rgb(24 119 210 / .16), transparent 65%);
+    background: radial-gradient(circle, rgb(10 120 180 / .16), transparent 65%);
   }
   .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { max-width: 520px; } }

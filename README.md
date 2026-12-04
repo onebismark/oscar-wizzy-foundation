@@ -67,12 +67,12 @@ npm run build
 | Token | Colour | Use |
 | --- | --- | --- |
 | Navy | `#021d32` | Primary brand colour, headers, footer |
-| Blue | `#0d5ea8` / `#1877d2` | Links and accents |
-| Gold | `#f2b705` | Buttons, highlights, star mark |
+| Blue | `#0a78b4` | Logo blue: links and accents |
+| Gold | `#eca319` | Logo gold: buttons and highlights |
 | Green | `#0e7a4b` | Ghana accent |
 | Cream | `#fbf8f1` | Page background |
 
-Fonts are Fraunces (headings) and Plus Jakarta Sans (body), both self-hosted. The star logo is a placeholder. Upload the real logo in **Admin → Site settings → Logo**, and replace `public/favicon.svg`, `public/og-image.png` and the `icon-*.png` files.
+Fonts are Fraunces (headings) and Plus Jakarta Sans (body), both self-hosted. The official logo is in `public/logo.png`, and the favicon, app icons and share image are generated from it.
 
 ## Still to add
 
