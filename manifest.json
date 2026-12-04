@@ -1,0 +1,17 @@
+{
+  "name": "Oscar Wizzy Foundation",
+  "short_name": "Oscar Wizzy",
+  "description": "Youth empowerment, education, and community development in Ghana and the diaspora.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#021d32",
+  "theme_color": "#021d32",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
