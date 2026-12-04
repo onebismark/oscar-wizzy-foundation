@@ -1,0 +1,91 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { pages } from '../lib/site';
+
+const about = pages.about;
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const members = await Promise.all(team.map(async (m) => ({ ...m, Content: (await render(m)).Content })));
+const storyParas = about.story.split(/\n\s*\n/);
+---
+<Base title="About" description={about.intro}>
+  <PageHero eyebrow="Who we are" title={about.heading} intro={about.intro} />
+
+  <section class="section">
+    <div class="container grid grid-2 story">
+      <div>
+        <span class="eyebrow">Our story</span>
+        {storyParas.map((p) => <p class="para">{p}</p>)}
+      </div>
+      <Photo alt="The Oscar Wizzy Foundation team at an outreach" ratio="4/3" tone="green" label="Add a story photo in the admin dashboard" />
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container grid grid-2">
+      <div class="mv card">
+        <span class="tag gold"><Icon name="heart" size={20} /> Mission</span>
+        <p>{about.mission}</p>
+      </div>
+      <div class="mv card">
+        <span class="tag blue"><Icon name="star" size={20} /> Vision</span>
+        <p>{about.vision}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">What guides us</span>
+      <h2>Our values</h2>
+      <div class="grid grid-4 values">
+        {about.values.map((v, i) => (
+          <div class="value"><span class="num">0{i + 1}</span><h3>{v.title}</h3><p>{v.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {members.length > 0 && (
+    <section class="section section--navy">
+      <div class="container">
+        <span class="eyebrow">The people</span>
+        <h2>Our team</h2>
+        <div class="grid grid-4 team">
+          {members.map(({ data, Content }) => (
+            <div class="member">
+              <Photo src={data.photo} alt={data.name} ratio="1/1" tone="blue" />
+              <h3>{data.name}</h3>
+              <p class="role">{data.role}</p>
+              <div class="bio"><Content /></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</Base>
+
+<style>
+  .story { align-items: center; }
+  .para { font-size: 1.1rem; color: var(--ink-soft); }
+  .para:first-of-type { font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.35; color: var(--navy-900); }
+  .mv p { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.4; color: var(--navy-900); margin: 1rem 0 0; }
+  .tag { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; padding: .35rem .8rem; border-radius: 999px; font-size: .9rem; }
+  .tag.gold { background: var(--gold-100); color: #8a5f00; }
+  .tag.blue { background: var(--blue-100); color: var(--blue-600); }
+  .values { margin-top: 1rem; }
+  .value { border-top: 3px solid var(--navy-900); padding-top: 1.25rem; }
+  .num { font-family: var(--font-display); font-size: 1rem; color: var(--blue-600); font-weight: 700; }
+  .value h3 { margin-top: .4rem; }
+  .value p { color: var(--ink-soft); }
+  .member h3 { margin: 1rem 0 .2rem; }
+  .role { color: var(--gold-400); font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; }
+  .bio { color: #c4d4e4; font-size: .95rem; }
+</style>

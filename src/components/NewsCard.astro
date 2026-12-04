@@ -1,0 +1,26 @@
+---
+import Photo from './Photo.astro';
+import { formatDate } from '../lib/site';
+interface Props { href: string; title: string; date: Date; excerpt?: string; cover?: string }
+const { href, title, date, excerpt, cover } = Astro.props;
+---
+<article class="news">
+  <a href={href} class="link" aria-label={title}></a>
+  <Photo src={cover} alt="" ratio="16/10" tone="blue" />
+  <div class="body">
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    <h3>{title}</h3>
+    {excerpt && <p>{excerpt}</p>}
+  </div>
+</article>
+
+<style>
+  .news { position: relative; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+  .news:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .news :global(.photo) { border-radius: 0; }
+  .link { position: absolute; inset: 0; z-index: 2; }
+  .body { padding: 1.4rem 1.5rem 1.6rem; }
+  time { font-size: .82rem; font-weight: 700; color: var(--blue-600); text-transform: uppercase; letter-spacing: .08em; }
+  h3 { margin: .5rem 0; }
+  p { color: var(--ink-soft); margin: 0; font-size: .98rem; }
+</style>

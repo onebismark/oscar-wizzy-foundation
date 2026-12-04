@@ -1,0 +1,73 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav } from '../lib/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="site-header" data-open="false">
+  <div class="container bar">
+    <Logo />
+    <nav aria-label="Main">
+      <ul id="nav-list">
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li class="donate-li"><a class="btn btn--sm" href="/donate">Donate</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-controls="nav-list" aria-expanded="false">
+      <span class="sr-only">Menu</span>
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const btn = header?.querySelector<HTMLButtonElement>('.menu-btn');
+  btn?.addEventListener('click', () => {
+    const open = header!.dataset.open !== 'true';
+    header!.dataset.open = String(open);
+    btn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(251 248 241 / .88);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid rgb(2 29 50 / .07);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: .3rem; }
+  nav a:not(.btn) {
+    display: block; padding: .5rem .75rem; border-radius: 999px;
+    color: var(--navy-900); text-decoration: none; font-weight: 600; font-size: .95rem;
+  }
+  nav a:not(.btn):hover { background: rgb(2 29 50 / .06); }
+  nav a[aria-current='page'] { color: var(--blue-600); box-shadow: inset 0 -2px 0 var(--gold-500); border-radius: 0; }
+  .donate-li { margin-left: .5rem; }
+  .menu-btn { display: none; background: none; border: 0; color: var(--navy-900); padding: .5rem; cursor: pointer; }
+  .menu-btn :global(.i-close) { display: none; }
+
+  @media (max-width: 980px) {
+    .menu-btn { display: block; }
+    nav {
+      position: fixed; inset: 76px 0 0; background: var(--cream);
+      padding: 1.5rem var(--gutter); overflow-y: auto;
+      transform: translateX(100%); transition: transform .25s ease; visibility: hidden;
+    }
+    ul { flex-direction: column; align-items: stretch; gap: .25rem; }
+    nav a:not(.btn) { font-size: 1.25rem; padding: .9rem .5rem; border-radius: 10px; }
+    nav a[aria-current='page'] { box-shadow: none; background: var(--blue-100); }
+    .donate-li { margin: 1rem 0 0; }
+    .donate-li .btn { width: 100%; padding: 1rem; font-size: 1.1rem; }
+    .site-header[data-open='true'] nav { transform: none; visibility: visible; }
+    .site-header[data-open='true'] :global(.i-open) { display: none; }
+    .site-header[data-open='true'] :global(.i-close) { display: block; }
+  }
+</style>

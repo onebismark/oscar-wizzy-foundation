@@ -1,0 +1,47 @@
+{
+  "name": "Oscar Wizzy Foundation",
+  "shortName": "OWF",
+  "tagline": "Empowering Youth, Building Communities",
+  "description": "The Oscar Wizzy Foundation is a charity NGO advancing youth empowerment, education, and community development across Ghana and the diaspora. Donate, volunteer, or partner with us.",
+  "logo": "",
+  "location": "Kumasi, Ghana",
+  "address": "",
+  "email": "",
+  "phone": "",
+  "whatsapp": "",
+  "socials": {
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "https://www.tiktok.com/@oscar_wizzy_foundation",
+    "youtube": "",
+    "x": "",
+    "linkedin": ""
+  },
+  "donate": {
+    "intro": "Every gift goes directly into school supplies, meals, mentorship and community projects for young people who need a fair start.",
+    "onlineLink": "",
+    "onlineLabel": "Give securely online",
+    "momo": {
+      "network": "",
+      "number": "",
+      "accountName": ""
+    },
+    "bank": {
+      "bankName": "",
+      "accountName": "",
+      "accountNumber": "",
+      "branch": "",
+      "swift": ""
+    },
+    "suggestedAmounts": ["GH₵ 50", "GH₵ 100", "GH₵ 250", "GH₵ 500"]
+  },
+  "stats": {
+    "show": false,
+    "items": [
+      { "value": "", "label": "Young people supported" },
+      { "value": "", "label": "Outreach events" },
+      { "value": "", "label": "Volunteers" },
+      { "value": "", "label": "Communities reached" }
+    ]
+  }
+}

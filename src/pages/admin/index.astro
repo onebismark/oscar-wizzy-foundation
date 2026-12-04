@@ -1,0 +1,22 @@
+---
+// Admin dashboard (Decap CMS). Content edits are saved as commits to the GitHub repo.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin — Oscar Wizzy Foundation</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <style is:inline>
+      /* Brand the login screen */
+      body { background: #021d32; }
+      [class*='LoginButton'], [class*='AuthenticationPage'] button { background: #f2b705 !important; color: #021d32 !important; font-weight: 700 !important; }
+    </style>
+  </head>
+  <body>
+    <script is:inline src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+  </body>
+</html>

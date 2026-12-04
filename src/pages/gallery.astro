@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import gallery from '../data/gallery.json';
+
+type Item = { image: string; alt?: string; caption?: string };
+const items = gallery.items as Item[];
+const tones = ['navy', 'blue', 'gold', 'green'] as const;
+---
+<Base title="Gallery" description="Photos from Oscar Wizzy Foundation outreach, programmes and events.">
+  <PageHero eyebrow="Our work in pictures" title="Gallery" intro="Moments from outreach days, classrooms and communities across Ghana." />
+  <section class="section">
+    <div class="container">
+      {items.length ? (
+        <ul class="masonry">
+          {items.map((it, i) => (
+            <li>
+              <a href={it.image} class="zoom" data-caption={it.caption ?? ''}>
+                <img src={it.image} alt={it.alt ?? it.caption ?? ''} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+              </a>
+              {it.caption && <p>{it.caption}</p>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          <p class="lead">Photos are being added. In the meantime, here's how the gallery will look.</p>
+          <div class="grid grid-3">
+            {Array.from({ length: 6 }, (_, i) => <Photo ratio={i % 3 === 0 ? '3/4' : '4/3'} tone={tones[i % 4]} label="Upload photos in the admin dashboard" />)}
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <img alt="" />
+    <p></p>
+  </dialog>
+
+  <CtaBand />
+</Base>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (dlg) {
+    const img = dlg.querySelector('img')!;
+    const cap = dlg.querySelector('p')!;
+    document.querySelectorAll<HTMLAnchorElement>('a.zoom').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        img.src = a.href; img.alt = a.querySelector('img')?.alt ?? '';
+        cap.textContent = a.dataset.caption ?? '';
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTMLElement).closest('.close')) dlg.close(); });
+  }
+</script>
+
+<style>
+  .masonry { list-style: none; padding: 0; margin: 0; columns: 3 280px; column-gap: 1.25rem; }
+  .masonry li { break-inside: avoid; margin-bottom: 1.25rem; }
+  .masonry img { width: 100%; border-radius: var(--radius-sm); transition: transform .3s; }
+  .masonry a { display: block; overflow: hidden; border-radius: var(--radius-sm); }
+  .masonry a:hover img { transform: scale(1.03); }
+  .masonry p { font-size: .9rem; color: var(--ink-soft); margin: .5rem 0 0; }
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); }
+  .lightbox::backdrop { background: rgb(1 15 27 / .9); }
+  .lightbox img { max-height: 82vh; width: auto; margin-inline: auto; border-radius: 8px; }
+  .lightbox p { color: #fff; text-align: center; margin-top: .75rem; }
+  .close { position: fixed; top: 1rem; right: 1.25rem; background: none; border: 0; color: #fff; font-size: 2.5rem; cursor: pointer; line-height: 1; }
+</style>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProgramCard from '../../components/ProgramCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Programmes" description="Youth empowerment, education support, street children outreach and community development in Ghana.">
+  <PageHero eyebrow="What we do" title="Our programmes" intro="Practical, community-led work that helps children and young people learn, grow and lead." />
+  <section class="section">
+    <div class="container grid grid-2">
+      {programs.map((p, i) => <ProgramCard href={`/programs/${p.id}`} title={p.data.title} summary={p.data.summary} icon={p.data.icon} index={i} />)}
+    </div>
+  </section>
+  <CtaBand title="Support a programme today." />
+</Base>

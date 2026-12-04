@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { pages } from '../lib/site';
+const gi = pages.getInvolved;
+const ways = [
+  { icon: 'heart', title: 'Give', text: 'Fund school packs, meals and mentorship. Every amount counts.', href: '/donate', cta: 'Donate' },
+  { icon: 'hands', title: 'Volunteer', text: gi.volunteerText, href: '#volunteer', cta: 'Sign up' },
+  { icon: 'people', title: 'Partner', text: gi.partnerText, href: '#partner', cta: 'Partner with us' },
+  { icon: 'star', title: 'Fundraise', text: 'Run a birthday fundraiser, church collection or sponsored challenge for the Foundation.', href: '/contact', cta: 'Tell us your idea' },
+];
+---
+<Base title="Get involved" description={gi.intro}>
+  <PageHero eyebrow="Join the movement" title={gi.heading} intro={gi.intro} />
+
+  <section class="section">
+    <div class="container grid grid-4">
+      {ways.map((w) => (
+        <a class="way card" href={w.href}>
+          <span class="wi"><Icon name={w.icon} /></span>
+          <h3>{w.title}</h3>
+          <p>{w.text}</p>
+          <span class="go">{w.cta} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--paper" id="volunteer">
+    <div class="container grid grid-2 form-wrap">
+      <div>
+        <span class="eyebrow">Volunteer</span>
+        <h2>Give your time and talent.</h2>
+        <p class="lead">{gi.volunteerText}</p>
+        <ul class="ticks">
+          <li>Open to people in Ghana and volunteers abroad</li>
+          <li>Flexible — help on outreach days or remotely</li>
+          <li>We'll match you with what fits your skills</li>
+        </ul>
+      </div>
+      <div class="card"><ContactForm type="volunteer" submitLabel="Sign me up" /></div>
+    </div>
+  </section>
+
+  <section class="section" id="partner">
+    <div class="container grid grid-2 form-wrap">
+      <div>
+        <span class="eyebrow">Partner</span>
+        <h2>Let's work together.</h2>
+        <p class="lead">{gi.partnerText}</p>
+      </div>
+      <div class="card"><ContactForm type="partner" submitLabel="Start a conversation" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .way { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+  .way:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); color: var(--ink); }
+  .way p { color: var(--ink-soft); flex: 1; font-size: .97rem; }
+  .wi { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--gold-100); color: #8a5f00; margin-bottom: 1rem; }
+  .go { font-weight: 700; color: var(--blue-600); }
+  .form-wrap { align-items: start; }
+  .ticks { list-style: none; padding: 0; }
+  .ticks li { padding-left: 1.8rem; position: relative; margin-bottom: .6rem; }
+  .ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--green-600); font-weight: 800; }
+  #volunteer, #partner { scroll-margin-top: 80px; }
+</style>

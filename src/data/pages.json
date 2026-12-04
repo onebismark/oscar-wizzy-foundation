@@ -1,0 +1,35 @@
+{
+  "home": {
+    "eyebrow": "Charity NGO · Ghana & the diaspora",
+    "heading": "Every young person deserves a fair start.",
+    "subheading": "We advance youth empowerment, education and community development, standing with children and young people in Ghana so they can learn, grow and lead.",
+    "heroImage": "",
+    "primaryCta": "Donate now",
+    "secondaryCta": "Get involved",
+    "missionHeading": "Small acts, repeated, change a community.",
+    "missionText": "The Oscar Wizzy Foundation began with a simple conviction: no child should be left on the street, out of school or without someone in their corner. We work alongside families, schools and local leaders to open doors through education, mentorship and practical support."
+  },
+  "about": {
+    "heading": "About the Foundation",
+    "intro": "A non-profit organisation based in Kumasi, Ghana, with friends and supporters across the diaspora.",
+    "story": "The Oscar Wizzy Foundation was founded by Oscar Wizzy, a Ghanaian creator who wanted to turn the reach of his platform into real change at home. What started as outreach to street children has grown into a foundation focused on youth empowerment, education and community development.\n\nWe believe lasting change is built locally. That is why we partner with schools, churches, community leaders and other charities, and why every programme is shaped by the people it serves.",
+    "mission": "To empower children and young people in Ghana through education, mentorship and community support, so they can build better futures for themselves and their communities.",
+    "vision": "A Ghana where every young person, wherever they start, has the opportunity to learn, thrive and lead.",
+    "values": [
+      { "title": "Dignity", "text": "We treat every child and family with respect and listen before we act." },
+      { "title": "Transparency", "text": "We are open about where support goes and what it achieves." },
+      { "title": "Community", "text": "We work with local people and partners, not around them." },
+      { "title": "Hope", "text": "We believe in the potential of every young person we meet." }
+    ]
+  },
+  "getInvolved": {
+    "heading": "Get involved",
+    "intro": "Whether you have an hour, a skill or a network to share, there is a place for you in this work.",
+    "volunteerText": "Join outreach days, mentor students, help with events or lend professional skills such as photography, teaching, health or design.",
+    "partnerText": "Schools, businesses, churches and organisations can partner with us on programmes, sponsorships, donations in kind and events."
+  },
+  "contact": {
+    "heading": "Contact us",
+    "intro": "Questions, partnerships, media or support — we'd love to hear from you."
+  }
+}
