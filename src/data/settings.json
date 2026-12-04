@@ -1,64 +1,26 @@
 {
   "name": "Oscar Wizzy Foundation",
-  "shortName": "OWF",
-  "tagline": "Empowering Youth, Building Communities",
+  "tagline": "Shining hope, transforming lives.",
   "description": "The Oscar Wizzy Foundation is a charity NGO advancing youth empowerment, education, and community development across Ghana and the diaspora. Donate, volunteer, or partner with us.",
-  "logo": "",
-  "location": "Kumasi, Ghana",
-  "address": "",
-  "email": "",
-  "phone": "",
-  "whatsapp": "",
+  "email": "hello@oscarwizzyfoundation.org",
+  "location": "Accra, Ghana",
+  "linkHub": "https://oscarwizzy.bio.link/",
   "socials": {
-    "facebook": "",
-    "instagram": "",
-    "tiktok": "https://www.tiktok.com/@oscar_wizzy_foundation",
-    "youtube": "",
-    "x": "",
-    "linkedin": ""
+    "facebook": "https://oscarwizzy.bio.link/",
+    "instagram": "https://oscarwizzy.bio.link/",
+    "youtube": "https://oscarwizzy.bio.link/",
+    "x": "https://oscarwizzy.bio.link/"
   },
+  "stats": [
+    { "value": "2,400+", "label": "Youth reached" },
+    { "value": "18", "label": "Communities served" },
+    { "value": "120", "label": "Scholarships funded" },
+    { "value": "30+", "label": "Volunteers & partners" }
+  ],
+  "partners": ["Tricia's Foundation", "EACF GH", "Community Partners", "Local Volunteers", "Diaspora Supporters"],
   "donate": {
-    "intro": "Every gift goes directly into school supplies, meals, mentorship and community projects for young people who need a fair start.",
-    "onlineLink": "",
-    "onlineLabel": "Give securely online",
-    "momo": {
-      "network": "",
-      "number": "",
-      "accountName": ""
-    },
-    "bank": {
-      "bankName": "",
-      "accountName": "",
-      "accountNumber": "",
-      "branch": "",
-      "swift": ""
-    },
-    "suggestedAmounts": [
-      "GH₵ 50",
-      "GH₵ 100",
-      "GH₵ 250",
-      "GH₵ 500"
-    ]
-  },
-  "stats": {
-    "show": false,
-    "items": [
-      {
-        "value": "",
-        "label": "Young people supported"
-      },
-      {
-        "value": "",
-        "label": "Outreach events"
-      },
-      {
-        "value": "",
-        "label": "Volunteers"
-      },
-      {
-        "value": "",
-        "label": "Communities reached"
-      }
-    ]
+    "paystackLink": "",
+    "paypalLink": "",
+    "amounts": [50, 100, 250, 500, 1000]
   }
 }

@@ -1,76 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Photo from '../components/Photo.astro';
-import CtaBand from '../components/CtaBand.astro';
+// Rebuilt from the original oscar-wizzy-foundation.vercel.app markup.
+import Site from '../layouts/Site.astro';
+import settings from '../data/settings.json';
 import gallery from '../data/gallery.json';
-
-type Item = { image: string; alt?: string; caption?: string };
-const items = gallery.items as Item[];
-const tones = ['navy', 'blue', 'gold', 'green'] as const;
 ---
-<Base title="Gallery" description="Photos from Oscar Wizzy Foundation outreach, programmes and events.">
-  <PageHero eyebrow="Our work in pictures" title="Gallery" intro="Moments from outreach days, classrooms and communities across Ghana." />
-  <section class="section">
-    <div class="container">
-      {items.length ? (
-        <ul class="masonry">
-          {items.map((it, i) => (
-            <li>
-              <a href={it.image} class="zoom" data-caption={it.caption ?? ''}>
-                <img src={it.image} alt={it.alt ?? it.caption ?? ''} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
-              </a>
-              {it.caption && <p>{it.caption}</p>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <>
-          <p class="lead">Photos are being added. In the meantime, here's how the gallery will look.</p>
-          <div class="grid grid-3">
-            {Array.from({ length: 6 }, (_, i) => <Photo ratio={i % 3 === 0 ? '3/4' : '4/3'} tone={tones[i % 4]} label="Upload photos in the admin dashboard" />)}
-          </div>
-        </>
-      )}
-    </div>
-  </section>
+<Site title="Gallery">
+<main class="flex-1"><section class="relative overflow-hidden bg-gradient-navy text-white"><div class="pointer-events-none absolute inset-0 bg-hero-grid mask-fade-b opacity-70"></div><div class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl"></div><div class="container-page relative py-16 sm:py-20"><div class="animate-fade-up"><span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">Media</span><h1 class="mt-5 max-w-3xl text-balance font-display text-4xl font-bold leading-tight sm:text-5xl">Gallery &amp; stories</h1><p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-white/75">Moments from our outreach days, community programs, and the people behind the impact.</p></div></div></section><section class="container-page py-16"><div><div class="flex items-center gap-2 text-royal"><svg class="lucide lucide-circle-play h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg><h2 class="text-xl font-bold text-navy-deep">Event highlights</h2></div><div class="mt-5 overflow-hidden rounded-3xl border border-border bg-navy-deep shadow-card">{gallery.video ? (<video class="aspect-video w-full bg-navy-deep" controls="" playsinline="" poster={gallery.poster} preload="metadata"><source src={gallery.video} type="video/mp4"/>Your browser does not support the video tag.</video>) : (<img src={gallery.poster} alt="Event highlights" class="aspect-video w-full object-cover" />)}</div></div><h2 class="mt-16 text-xl font-bold text-navy-deep">Photo highlights</h2><div class="mt-6 grid auto-rows-[200px] grid-cols-2 gap-4 sm:auto-rows-[240px] lg:grid-cols-3">{gallery.items.map((g) => (<div class={g.wide ? "sm:col-span-2 sm:row-span-1" : ""} data-reveal><figure class="group relative h-full overflow-hidden rounded-2xl border border-border shadow-card"><img alt={g.alt || g.caption} class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 " style={`object-position: ${g.position || "center"};`} loading="lazy" src={g.image}/><figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/85 to-transparent p-4 text-sm font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">{g.caption}</figcaption></figure></div>))}</div></section></main>
 
-  <dialog class="lightbox" aria-label="Photo viewer">
-    <button type="button" class="close" aria-label="Close">×</button>
-    <img alt="" />
-    <p></p>
-  </dialog>
-
-  <CtaBand />
-</Base>
-
-<script>
-  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
-  if (dlg) {
-    const img = dlg.querySelector('img')!;
-    const cap = dlg.querySelector('p')!;
-    document.querySelectorAll<HTMLAnchorElement>('a.zoom').forEach((a) => {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        img.src = a.href; img.alt = a.querySelector('img')?.alt ?? '';
-        cap.textContent = a.dataset.caption ?? '';
-        dlg.showModal();
-      });
-    });
-    dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTMLElement).closest('.close')) dlg.close(); });
-  }
-</script>
-
-<style>
-  .masonry { list-style: none; padding: 0; margin: 0; columns: 3 280px; column-gap: 1.25rem; }
-  .masonry li { break-inside: avoid; margin-bottom: 1.25rem; }
-  .masonry img { width: 100%; border-radius: var(--radius-sm); transition: transform .3s; }
-  .masonry a { display: block; overflow: hidden; border-radius: var(--radius-sm); }
-  .masonry a:hover img { transform: scale(1.03); }
-  .masonry p { font-size: .9rem; color: var(--ink-soft); margin: .5rem 0 0; }
-  .lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); }
-  .lightbox::backdrop { background: rgb(1 15 27 / .9); }
-  .lightbox img { max-height: 82vh; width: auto; margin-inline: auto; border-radius: 8px; }
-  .lightbox p { color: #fff; text-align: center; margin-top: .75rem; }
-  .close { position: fixed; top: 1rem; right: 1.25rem; background: none; border: 0; color: #fff; font-size: 2.5rem; cursor: pointer; line-height: 1; }
-</style>
+</Site>

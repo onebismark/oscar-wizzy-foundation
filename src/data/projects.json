@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "title": "Community Feeding Outreach",
+      "category": "Community Development",
+      "status": "active",
+      "summary": "Cooking and serving warm, nutritious meals to children and the less-privileged at our community outreach days.",
+      "image": "/images/feeding-children.jpg",
+      "raised": 41500,
+      "goal": 60000,
+      "location": "Ghana",
+      "featured": true
+    },
+    {
+      "title": "Youth Fun & Games Day",
+      "category": "Youth Empowerment",
+      "status": "active",
+      "summary": "Games, mentorship, and encouragement that bring young people together and build confidence and belonging.",
+      "image": "/images/fun-day-games.jpg",
+      "raised": 18750,
+      "goal": 45000,
+      "location": "Ghana",
+      "featured": true
+    },
+    {
+      "title": "Relief & Donation Drive",
+      "category": "Community Development",
+      "status": "completed",
+      "summary": "Food, drinks, and essential supplies distributed to families in need across the community.",
+      "image": "/images/donation-supplies.jpg",
+      "raised": 35000,
+      "goal": 35000,
+      "location": "Ghana",
+      "featured": true
+    }
+  ]
+}

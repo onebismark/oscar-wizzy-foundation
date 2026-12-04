@@ -1,0 +1,11 @@
+---
+// Rebuilt from the original oscar-wizzy-foundation.vercel.app markup.
+import Site from '../layouts/Site.astro';
+import settings from '../data/settings.json';
+import NewsCard from '../components/NewsCard.astro';
+import news from '../data/news.json';
+---
+<Site title="News">
+<main class="flex-1"><section class="relative overflow-hidden bg-gradient-navy text-white"><div class="pointer-events-none absolute inset-0 bg-hero-grid mask-fade-b opacity-70"></div><div class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl"></div><div class="container-page relative py-16 sm:py-20"><div class="animate-fade-up"><span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">News &amp; updates</span><h1 class="mt-5 max-w-3xl text-balance font-display text-4xl font-bold leading-tight sm:text-5xl">Stories from the field</h1><p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-white/75">Updates, milestones, and announcements from the Oscar Wizzy Foundation.</p></div></div></section><section class="container-page py-16"><div class="grid gap-6 md:grid-cols-3">{news.items.map((n) => (<div class="h-full" data-reveal><NewsCard n={n} /></div>))}</div></section></main>
+
+</Site>

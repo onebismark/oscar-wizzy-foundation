@@ -1,0 +1,31 @@
+/* Small additions on top of the original stylesheet */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Scroll reveal (replaces the original framer-motion entrance animations) */
+.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
+
+/* Mobile menu */
+.owf-mobile { border-top: 1px solid hsl(var(--border) / .7); background: hsl(var(--background)); box-shadow: 0 18px 40px -20px hsl(var(--navy-deep) / .35); }
+.owf-mobile-link { display: block; border-radius: .75rem; padding: .8rem 1rem; font-weight: 600; color: hsl(var(--navy)); text-decoration: none; }
+.owf-mobile-link:hover { background: hsl(var(--secondary)); }
+.owf-mobile-link.is-active { background: hsl(var(--secondary)); color: hsl(var(--royal)); box-shadow: inset 3px 0 0 hsl(var(--gold)); }
+
+/* Native form controls styled like the original Radix ones */
+.owf-check { width: 1rem; height: 1rem; flex: none; accent-color: hsl(var(--navy)); cursor: pointer; }
+label:has(> .owf-check:checked) { border-color: hsl(var(--royal)); background: hsl(var(--secondary)); color: hsl(var(--navy-deep)); }
+.owf-select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2367788a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .75rem center; }
+.owf-select:invalid, .owf-select option[value=''] { color: hsl(var(--muted-foreground)); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Toast */
+.owf-toast { position: fixed; z-index: 100; right: 1rem; bottom: 1rem; left: 1rem; margin-left: auto; max-width: 24rem; padding: 1rem 1.15rem;
+  border-radius: 1rem; border: 1px solid hsl(var(--border)); background: hsl(var(--background)); color: hsl(var(--navy-deep));
+  box-shadow: 0 18px 50px -16px hsl(var(--navy-deep) / .45); font-size: .9rem; transform: translateY(20px); opacity: 0; transition: .3s; }
+.owf-toast.show { transform: none; opacity: 1; }
+.owf-toast strong { display: block; margin-bottom: .15rem; }
+.owf-toast[data-kind='error'] { border-color: hsl(var(--destructive) / .4); }

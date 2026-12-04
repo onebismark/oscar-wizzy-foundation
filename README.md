@@ -6,27 +6,32 @@ Built with [Astro](https://astro.build) for speed. Every public page is static H
 
 ## Pages
 
+Rebuilt to match the original site, using its own layout, styles, photos and copy.
+
 | Page | Path |
 | --- | --- |
 | Home | `/` |
-| About (story, mission, vision, values, team) | `/about` |
-| Programmes + one page per programme | `/programs`, `/programs/<name>` |
-| Events (upcoming and past) | `/events` |
-| News & stories | `/news`, `/news/<name>` |
-| Gallery (with a photo viewer) | `/gallery` |
-| Get involved (volunteer and partner forms) | `/get-involved` |
-| Donate (online link, Mobile Money, bank) | `/donate` |
+| About | `/about` |
+| Projects (filter by active or completed) | `/projects` |
+| Gallery (event video and photos) | `/gallery` |
+| News | `/news` |
+| Get involved | `/get-involved` |
+| Volunteer form | `/volunteer` |
+| Partnership form | `/partnership` |
+| Donate (one-time or monthly, MoMo, card, PayPal) | `/donate` |
 | Contact | `/contact` |
 | **Admin dashboard** | `/admin` |
+
+Content lives in `src/data/` (`projects.json`, `news.json`, `gallery.json`, `settings.json`), and you can edit all of it from the admin dashboard.
 
 ## Admin dashboard (`/admin`)
 
 The dashboard runs on [Decap CMS](https://decapcms.org). People you allow can log in with GitHub and edit:
 
-- News & stories, Events, Programmes, Team
-- Gallery photos and Partner logos
-- All page text (home hero, mission, about, get involved, contact)
-- Site settings: logo, contact details, WhatsApp, social links, donation details (online link, MoMo, bank) and the home-page impact numbers
+- Projects, with fundraising progress and whether each shows on the home page
+- News & updates
+- Gallery photos and the event highlight video
+- Site settings: email, location, link hub, social links, impact numbers, partner names and donation links (Paystack and PayPal)
 
 Each save becomes a commit to this repo, and Vercel republishes the site in about a minute. Uploaded images go to `public/images/uploads/`.
 
@@ -45,13 +50,13 @@ Anyone with write access to this GitHub repo can use the dashboard, and nobody e
 
 ## Forms (contact, volunteer, partner)
 
-Submissions are emailed to you through [Resend](https://resend.com), which has a free tier. Add these in Vercel:
+Submissions from the volunteer, partnership, contact, newsletter and donation forms are emailed to you through [Resend](https://resend.com), which has a free tier. Add these in Vercel:
 
 - `RESEND_API_KEY`
 - `CONTACT_TO_EMAIL`: where messages should go (separate several addresses with commas)
 - `CONTACT_FROM_EMAIL` (optional): a sender on a domain you've verified in Resend
 
-If these aren't set yet, the forms open the visitor's email app addressed to the email in Site settings.
+Until these are set, visitors see a message asking them to email you directly.
 
 ## Run it locally
 
@@ -62,22 +67,10 @@ npm run cms          # in a second terminal: lets /admin edit your local files w
 npm run build
 ```
 
-## Brand
+## Donations
 
-| Token | Colour | Use |
-| --- | --- | --- |
-| Navy | `#021d32` | Primary brand colour, headers, footer |
-| Blue | `#0a78b4` | Logo blue: links and accents |
-| Gold | `#eca319` | Logo gold: buttons and highlights |
-| Green | `#0e7a4b` | Ghana accent |
-| Cream | `#fbf8f1` | Page background |
+Add your Paystack payment page link (for Mobile Money and card) and your PayPal link in **Admin → Site settings → Donations**. The donate button sends the donor to the right checkout, and the donation details are emailed to you.
 
-Fonts are Fraunces (headings) and Plus Jakarta Sans (body), both self-hosted. The official logo is in `public/logo.png`, and the favicon, app icons and share image are generated from it.
+## Event video
 
-## Still to add
-
-- Real photos: hero, about, programmes, team and gallery
-- Contact email, phone, WhatsApp and the other social links
-- Donation details (online giving link, MoMo, bank)
-- Impact numbers, which you can switch on in Site settings once you have real figures
-- A custom domain: set `SITE_URL` in Vercel and update `public/robots.txt`
+The event highlight video (`public/videos/event-highlight.mp4`) wasn't part of the uploaded files. Upload it from **Admin → Website content → Gallery**, or add the file to `public/videos/`. Until then the gallery shows the video's poster image.

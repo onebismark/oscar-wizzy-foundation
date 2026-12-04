@@ -1,0 +1,21 @@
+---
+// Rebuilt from the original oscar-wizzy-foundation.vercel.app markup.
+import Site from '../layouts/Site.astro';
+import settings from '../data/settings.json';
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../data/projects.json';
+---
+<Site title="Projects">
+<main class="flex-1"><section class="relative overflow-hidden bg-gradient-navy text-white"><div class="pointer-events-none absolute inset-0 bg-hero-grid mask-fade-b opacity-70"></div><div class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl"></div><div class="container-page relative py-16 sm:py-20"><div class="animate-fade-up"><span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">Our work</span><h1 class="mt-5 max-w-3xl text-balance font-display text-4xl font-bold leading-tight sm:text-5xl">Projects &amp; programs</h1><p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-white/75">From classrooms to clean water, here is where your support goes. Browse our active initiatives and the work we've already completed.</p></div></div></section><section class="container-page py-16"><div class="flex flex-wrap gap-2" data-filters=""><button aria-pressed="true" class="rounded-full px-5 py-2 text-sm font-semibold transition-colors bg-navy text-white" data-filter="all" type="button">All</button><button aria-pressed="false" class="rounded-full px-5 py-2 text-sm font-semibold transition-colors bg-secondary text-muted-foreground hover:text-navy" data-filter="active" type="button">Active</button><button aria-pressed="false" class="rounded-full px-5 py-2 text-sm font-semibold transition-colors bg-secondary text-muted-foreground hover:text-navy" data-filter="completed" type="button">Completed</button></div><div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-projects="">{projects.items.map((p) => (<div data-reveal data-project={p.status === "completed" || p.raised >= p.goal ? "completed" : "active"}><ProjectCard p={p} variant="list" /></div>))}</div></section></main>
+<script>
+  const ON = "rounded-full px-5 py-2 text-sm font-semibold transition-colors bg-navy text-white", OFF = "rounded-full px-5 py-2 text-sm font-semibold transition-colors bg-secondary text-muted-foreground hover:text-navy";
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    buttons.forEach((x) => { x.className = x === b ? ON : OFF; x.setAttribute('aria-pressed', String(x === b)); });
+    document.querySelectorAll<HTMLElement>('[data-project]').forEach((card) => {
+      card.hidden = f !== 'all' && card.dataset.project !== f;
+    });
+  }));
+</script>
+</Site>

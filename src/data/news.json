@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "title": "Community feeding outreach brings warm meals to children",
+      "category": "Community",
+      "date": "Recent",
+      "excerpt": "Volunteers cooked and served nutritious meals to children and families at our latest community outreach day.",
+      "image": "/images/feeding-children.jpg"
+    },
+    {
+      "title": "Fun day games spark joy and confidence in young people",
+      "category": "Youth",
+      "date": "Recent",
+      "excerpt": "Games, laughter, and encouragement helped young people build confidence and a real sense of belonging.",
+      "image": "/images/fun-day-games.jpg"
+    },
+    {
+      "title": "Relief & donation drive supports families in need",
+      "category": "Outreach",
+      "date": "Recent",
+      "excerpt": "Food, drinks, and essential supplies were distributed to families across the community.",
+      "image": "/images/donation-supplies.jpg"
+    }
+  ]
+}

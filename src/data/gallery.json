@@ -1,3 +1,14 @@
 {
-  "items": []
+  "video": "/videos/event-highlight.mp4",
+  "poster": "/videos/event-poster.jpg",
+  "items": [
+    { "image": "/images/community-group.jpg", "caption": "Our community, all together", "wide": true, "position": "center" },
+    { "image": "/images/feeding-children.jpg", "caption": "Serving warm meals to children", "wide": false, "position": "center" },
+    { "image": "/images/fun-day-games.jpg", "caption": "Fun & games day", "wide": false, "position": "center" },
+    { "image": "/images/volunteer-serving.jpg", "caption": "Volunteers in action", "wide": false, "position": "center" },
+    { "image": "/images/donation-supplies.jpg", "caption": "Relief & donation drive", "wide": false, "position": "center" },
+    { "image": "/images/volunteers-team.jpg", "caption": "Our volunteer team", "wide": false, "position": "center" },
+    { "image": "/images/partnership-team.jpg", "caption": "Partnering for impact", "wide": false, "position": "top" },
+    { "image": "/images/volunteers-pair.jpg", "caption": "Shining hope together", "wide": false, "position": "top" }
+  ]
 }

@@ -1,70 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
-import ContactForm from '../components/ContactForm.astro';
-import { pages } from '../lib/site';
-const gi = pages.getInvolved;
-const ways = [
-  { icon: 'heart', title: 'Give', text: 'Fund school packs, meals and mentorship. Every amount counts.', href: '/donate', cta: 'Donate' },
-  { icon: 'hands', title: 'Volunteer', text: gi.volunteerText, href: '#volunteer', cta: 'Sign up' },
-  { icon: 'people', title: 'Partner', text: gi.partnerText, href: '#partner', cta: 'Partner with us' },
-  { icon: 'star', title: 'Fundraise', text: 'Run a birthday fundraiser, church collection or sponsored challenge for the Foundation.', href: '/contact', cta: 'Tell us your idea' },
-];
+// Rebuilt from the original oscar-wizzy-foundation.vercel.app markup.
+import Site from '../layouts/Site.astro';
+import settings from '../data/settings.json';
 ---
-<Base title="Get involved" description={gi.intro}>
-  <PageHero eyebrow="Join the movement" title={gi.heading} intro={gi.intro} />
+<Site title="Get Involved">
+<main class="flex-1"><section class="relative overflow-hidden bg-gradient-navy text-white"><div class="pointer-events-none absolute inset-0 bg-hero-grid mask-fade-b opacity-70"></div><div class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl"></div><div class="container-page relative py-16 sm:py-20"><div class="animate-fade-up"><span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">Get involved</span><h1 class="mt-5 max-w-3xl text-balance font-display text-4xl font-bold leading-tight sm:text-5xl">There's a place for you here</h1><p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-white/75">Whether you give time, expertise, or partnership, you help a young person learn and a community grow. Here's how to join in.</p></div></div></section><section class="container-page relative z-10 -mt-12"><div class="mx-auto max-w-3xl"><figure class="overflow-hidden rounded-3xl border border-white/10 shadow-navy"><img alt="Oscar Wizzy Foundation volunteers and team" class="aspect-[3/2] w-full object-cover" height="1067" src="/images/get-involved.jpg" width="1600"/><figcaption class="bg-navy-deep px-5 py-3 text-center text-sm font-medium text-white/80">Our volunteers &amp; team, the heart of every outreach.</figcaption></figure></div></section><section class="container-page py-16"><div class="grid gap-6 md:grid-cols-3"><div class="h-full"><div class="card-elevated flex h-full flex-col p-7"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-gold text-navy-deep"><svg class="lucide lucide-hand-heart h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"></path><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"></path><path d="m2 15 6 6"></path><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"></path></svg></div><h3 class="mt-5 text-xl font-bold text-navy-deep">Volunteer</h3><p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Give your time and skills, on the ground or remotely. Join program days, mentorship, and outreach.</p><a class="inline-flex items-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 h-10 py-2 mt-5 justify-start rounded-full px-0 font-semibold text-royal hover:bg-transparent hover:text-navy" href="/volunteer">Volunteer with us<svg class="lucide lucide-arrow-right ml-1 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><div class="h-full"><div class="card-elevated flex h-full flex-col p-7"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-gold text-navy-deep"><svg class="lucide lucide-users h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><h3 class="mt-5 text-xl font-bold text-navy-deep">Partner</h3><p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Organizations, schools, and diaspora groups can partner with us to scale impact and co-create programs.</p><a class="inline-flex items-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 h-10 py-2 mt-5 justify-start rounded-full px-0 font-semibold text-royal hover:bg-transparent hover:text-navy" href="/partnership">Become a partner<svg class="lucide lucide-arrow-right ml-1 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><div class="h-full"><div class="card-elevated flex h-full flex-col p-7"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-gold text-navy-deep"><svg class="lucide lucide-mail h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></div><h3 class="mt-5 text-xl font-bold text-navy-deep">Contact</h3><p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Questions, media, or just want to learn more? Reach out and our team will get back to you.</p><a class="inline-flex items-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 h-10 py-2 mt-5 justify-start rounded-full px-0 font-semibold text-royal hover:bg-transparent hover:text-navy" href="/contact">Get in touch<svg class="lucide lucide-arrow-right ml-1 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div><div class="mt-14 rounded-3xl bg-gradient-navy px-8 py-12 text-center text-white"><h2 class="text-2xl font-bold sm:text-3xl">Prefer to give?</h2><p class="mx-auto mt-3 max-w-xl text-white/75">A donation is the fastest way to make an immediate difference.</p><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-primary/90 h-11 mt-6 rounded-full bg-gradient-gold px-7 font-semibold text-navy-deep shadow-gold hover:opacity-95" href="/donate"><svg class="lucide lucide-heart mr-1 h-5 w-5 fill-navy-deep" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>Donate now</a></div></section></main>
 
-  <section class="section">
-    <div class="container grid grid-4">
-      {ways.map((w) => (
-        <a class="way card" href={w.href}>
-          <span class="wi"><Icon name={w.icon} /></span>
-          <h3>{w.title}</h3>
-          <p>{w.text}</p>
-          <span class="go">{w.cta} →</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="section section--paper" id="volunteer">
-    <div class="container grid grid-2 form-wrap">
-      <div>
-        <span class="eyebrow">Volunteer</span>
-        <h2>Give your time and talent.</h2>
-        <p class="lead">{gi.volunteerText}</p>
-        <ul class="ticks">
-          <li>Open to people in Ghana and volunteers abroad</li>
-          <li>Flexible — help on outreach days or remotely</li>
-          <li>We'll match you with what fits your skills</li>
-        </ul>
-      </div>
-      <div class="card"><ContactForm type="volunteer" submitLabel="Sign me up" /></div>
-    </div>
-  </section>
-
-  <section class="section" id="partner">
-    <div class="container grid grid-2 form-wrap">
-      <div>
-        <span class="eyebrow">Partner</span>
-        <h2>Let's work together.</h2>
-        <p class="lead">{gi.partnerText}</p>
-      </div>
-      <div class="card"><ContactForm type="partner" submitLabel="Start a conversation" /></div>
-    </div>
-  </section>
-</Base>
-
-<style>
-  .way { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
-  .way:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); color: var(--ink); }
-  .way p { color: var(--ink-soft); flex: 1; font-size: .97rem; }
-  .wi { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--gold-100); color: #8a5f00; margin-bottom: 1rem; }
-  .go { font-weight: 700; color: var(--blue-600); }
-  .form-wrap { align-items: start; }
-  .ticks { list-style: none; padding: 0; }
-  .ticks li { padding-left: 1.8rem; position: relative; margin-bottom: .6rem; }
-  .ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--green-600); font-weight: 800; }
-  #volunteer, #partner { scroll-margin-top: 80px; }
-</style>
+</Site>
