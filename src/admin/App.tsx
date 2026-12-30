@@ -84,7 +84,13 @@ export default function App() {
   }, [session?.user.id]);
   useEffect(() => { document.title = `${NAV.flatMap((g) => g.items).find((i) => i.id === view)?.label ?? 'Admin'} | OWF Admin`; }, [view]);
 
-  if (!configured) return <div class="center"><p>Supabase isn’t configured. Add PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_PUBLISHABLE_KEY.</p></div>;
+  if (!configured) return (
+    <div class="center"><div class="login-card">
+      <h1>Almost ready</h1>
+      <p class="muted">The dashboard isn’t connected to its database yet. Add <code>PUBLIC_SUPABASE_URL</code> and <code>PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> in Vercel, then redeploy.</p>
+      <a class="b" href="/">Back to website</a>
+    </div></div>
+  );
   if (session === undefined) return <div class="center"><Spinner /></div>;
   if (recovery && session) return <><Login mode="newpass" onDone={() => setRecovery(false)} /><Toasts /></>;
   if (!session) return <><Login /><Toasts /></>;

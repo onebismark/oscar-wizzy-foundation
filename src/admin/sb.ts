@@ -1,12 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 
+export const configured = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+
+// Placeholder values keep the dashboard from crashing before Supabase is configured;
+// App shows a setup message instead of making any calls.
 export const sb = createClient(
-  import.meta.env.PUBLIC_SUPABASE_URL as string,
-  import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY as string,
+  (import.meta.env.PUBLIC_SUPABASE_URL as string) || 'https://not-configured.supabase.co',
+  (import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY as string) || 'not-configured',
   { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'owf-admin-auth' } },
 );
-
-export const configured = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 
 /** Shrinks big photos in the browser before upload (WebP, max 2000px). */
 async function shrink(file: File): Promise<Blob> {
