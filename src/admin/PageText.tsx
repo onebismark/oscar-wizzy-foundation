@@ -17,6 +17,8 @@ const SECTIONS: Section[] = [
     { key: 'waysHeading', label: 'Ways to help heading' },
     { key: 'ways', label: 'Ways to help', kind: 'list', fixed: true, hint: 'In order: Give, Volunteer, Partner', item: [{ key: 'title', label: 'Title' }, { key: 'text', label: 'Text', kind: 'area' }, { key: 'cta', label: 'Link text' }] },
     { key: 'newsHeading', label: 'News heading' }, { key: 'partnersLabel', label: 'Partners label' },
+    { key: 'testimonialsHeading', label: 'Testimonials heading', hint: 'Shown only when you’ve added testimonials in Site settings' },
+    { key: 'closingHeading', label: 'Closing call to action (Story layout)' }, { key: 'closingText', label: 'Closing text (Story layout)', kind: 'area' },
   ] },
   { id: 'about', title: 'About page', path: '/about', fields: [
     { key: 'heading', label: 'Headline' }, { key: 'intro', label: 'Introduction', kind: 'area' }, { key: 'image', label: 'Top photo', kind: 'image' },

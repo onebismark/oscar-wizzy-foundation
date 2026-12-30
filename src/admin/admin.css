@@ -243,3 +243,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .list-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; color: var(--river); }
 .list-item .form-grid { gap: .75rem 1rem; }
 @media (max-width: 900px) { .pt-layout { grid-template-columns: 1fr; } .pt-tabs { position: static; display: flex; overflow-x: auto; gap: .35rem; padding-bottom: .25rem; } .pt-tabs button { white-space: nowrap; } }
+
+/* Layout picker */
+.layouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .9rem; }
+.layout-opt { position: relative; display: grid; gap: .35rem; padding: 1rem; border: 2px solid var(--line); border-radius: 1rem; cursor: pointer; background: #fff; }
+.layout-opt.on { border-color: var(--blue); background: #f2f8fc; }
+.layout-opt input { position: absolute; opacity: 0; }
+.layout-opt input:focus-visible ~ b { outline: 3px solid var(--sun); outline-offset: 2px; }
+.layout-opt b { color: var(--river); }
+.layout-opt small { color: var(--ink-2); }
+.layout-opt a { display: inline-flex; align-items: center; gap: .3rem; font-weight: 650; font-size: .88rem; margin-top: .25rem; }
+.thumb-layout { display: grid; gap: 5px; height: 84px; padding: 8px; border-radius: .6rem; background: var(--bg); margin-bottom: .4rem; }
+.thumb-layout i { display: block; border-radius: 4px; background: #d5e3ec; }
+.thumb-layout.classic { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 14px; }
+.thumb-layout.classic i:nth-child(1) { background: var(--river); opacity: .25; }
+.thumb-layout.classic i:nth-child(2) { border-radius: 20px 20px 4px 4px; background: var(--blue); opacity: .5; }
+.thumb-layout.classic i:nth-child(3) { grid-column: 1 / -1; }
+.thumb-layout.story { grid-template-rows: 1fr 16px; grid-template-columns: 1fr 1fr 1fr; }
+.thumb-layout.story i:nth-child(1) { grid-column: 1 / -1; background: linear-gradient(transparent, var(--river)); }
+.thumb-layout.story i:nth-child(2), .thumb-layout.story i:nth-child(3) { background: var(--sun); opacity: .6; }

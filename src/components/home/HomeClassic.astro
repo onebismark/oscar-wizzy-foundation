@@ -1,0 +1,217 @@
+---
+import Icon from '../Icon.astro';
+import Img from '../Img.astro';
+import Funding from '../Funding.astro';
+import Partners from '../Partners.astro';
+import Testimonials from '../Testimonials.astro';
+import { isDone, longDate } from '../../lib/format';
+import type { NewsPost, Project, Settings } from '../../lib/types';
+
+interface Props { s: Settings; projects: Project[]; news: NewsPost[] }
+const { s, projects, news } = Astro.props;
+const featured = projects.filter((p) => p.featured).slice(0, s.homeProjects);
+const lead = projects.find((p) => !isDone(p)) ?? projects[0];
+const t = s.pages.home;
+const wayLinks = ['/donate', '/volunteer', '/partner'], wayIcons = ['heart', 'hands', 'handshake'], wayClass = ['give', 'vol', 'part'];
+---
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <p class="where">{s.hero.eyebrow}</p>
+        <h1>{s.hero.title}</h1>
+        <p class="lede">{s.hero.subtitle}</p>
+        <div class="actions">
+          <a class="btn" href="/donate"><Icon name="heart" />{t.primaryCta}</a>
+          <a class="btn btn-line" href="/volunteer">{t.secondaryCta}</a>
+        </div>
+        {lead && (
+          <a class="now" href={`/projects/${lead.slug}`}>
+            <span class="now-label">{isDone(lead) ? 'Recently completed' : 'Raising now'}</span>
+            <span class="now-title">{lead.title}</span>
+            <Funding p={lead} />
+          </a>
+        )}
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="photo big"><Img url={s.hero.image} alt="" width={1080} height={1350} sizes="(max-width: 900px) 90vw, 46vw" eager position="60% center" /></div>
+        <div class="photo small"><Img url="/images/fun-day-games.jpg" alt="" width={768} height={512} sizes="(max-width: 900px) 45vw, 20vw" /></div>
+        <img class="stamp" src="/logo-mark.png" alt="" width="104" height="104" />
+      </div>
+    </div>
+  </section>
+
+  {s.showStats && s.stats?.length > 0 && (
+    <section class="impact" aria-label="Our impact so far">
+      <dl class="wrap">
+        {s.stats.map((x) => <div><dt>{x.label}</dt><dd>{x.value}</dd></div>)}
+      </dl>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.projectsHeading}</h2>
+        <a class="link-arrow" href="/projects">All projects<Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="rows">
+        {featured.map((p, i) => (
+          <article class:list={['row', { flip: i % 2 === 1 }]}>
+            <a class="photo" href={`/projects/${p.slug}`} tabindex="-1" aria-hidden="true">
+              <Img url={p.image_url} alt="" width={1080} height={720} sizes="(max-width: 900px) 92vw, 52vw" />
+            </a>
+            <div class="row-copy">
+              <span class:list={['tag', isDone(p) ? 'done' : 'live']}>{isDone(p) ? 'Completed' : p.category}</span>
+              <h3><a href={`/projects/${p.slug}`}>{p.title}</a></h3>
+              <p>{p.summary}</p>
+              <Funding p={p} />
+              {!isDone(p) && <a class="btn btn-dark btn-sm" href={`/donate?project=${encodeURIComponent(p.slug)}`}>Support this project</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+      {projects.length > featured.length && <p class="more"><a class="btn btn-line" href="/projects">See all {projects.length} projects</a></p>}
+    </div>
+  </section>
+
+  <section class="mission">
+    <Img url={t.missionImage} alt="" width={1600} height={1066} class="bg" />
+    <div class="wrap mission-copy">
+      <p class="by">{t.missionLabel}</p>
+      <p class="quote">{t.missionText}</p>
+      <a class="btn btn-line" href="/about">{t.missionButton}</a>
+    </div>
+  </section>
+
+  <Testimonials items={s.testimonials} heading={t.testimonialsHeading} />
+
+  <section class="section tint">
+    <div class="wrap">
+      <h2 class="ways-title">{t.waysHeading}</h2>
+      <div class="ways">
+        {t.ways.slice(0, 3).map((w, i) => (
+          <a class={`way ${wayClass[i]}`} href={wayLinks[i]}>
+            <Icon name={wayIcons[i]} size={28} />
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+            <span class="link-arrow">{w.cta}<Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {news.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head">
+          <h2>{t.newsHeading}</h2>
+          <a class="link-arrow" href="/news">All news<Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="news">
+          {news.map((n, i) => (
+            <article class:list={['post', { first: i === 0 }]}>
+              <a class="photo" href={`/news/${n.slug}`} tabindex="-1" aria-hidden="true"><Img url={n.cover_url} alt="" width={i === 0 ? 1080 : 768} height={i === 0 ? 720 : 512} sizes={i === 0 ? '(max-width: 900px) 92vw, 55vw' : '(max-width: 900px) 92vw, 28vw'} /></a>
+              <div>
+                <p class="meta"><time datetime={n.published_at}>{longDate(n.published_at)}</time> in {n.category}</p>
+                <h3><a href={`/news/${n.slug}`}>{n.title}</a></h3>
+                {i === 0 && <p class="excerpt">{n.excerpt}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Partners partners={s.partners} label={t.partnersLabel} />
+
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); background: linear-gradient(180deg, #fff 0%, var(--sky) 100%); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .where { font-weight: 600; color: var(--blue-ink); margin-bottom: 1.25rem; }
+  .hero h1 { max-width: 13ch; }
+  .hero .lede { margin-top: 1.5rem; max-width: 33em; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .now { display: grid; gap: .35rem; margin-top: 2.5rem; max-width: 26rem; padding: 1.1rem 1.25rem; border-radius: 1.1rem; background: #fff; border: 1px solid var(--line); text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: border-color .18s; }
+  .now:hover { border-color: var(--blue); color: inherit; }
+  .now-label { font-size: var(--t-xs); font-weight: 700; color: var(--sun-deep); }
+  .now-title { font-family: var(--display); font-weight: 700; font-size: var(--t-lg); color: var(--river); margin-bottom: .4rem; }
+  .art { position: relative; padding: 0 0 3.5rem 3.5rem; }
+  .art .big { aspect-ratio: 4 / 5; border-radius: 12rem 12rem 2rem 2rem; box-shadow: var(--shadow); }
+  .art .small { position: absolute; left: 0; bottom: 0; width: 48%; aspect-ratio: 3 / 2; border: 6px solid #fff; border-radius: 1.5rem 1.5rem 1.5rem .4rem; box-shadow: var(--shadow); }
+  .stamp { position: absolute; right: -.5rem; top: 1.5rem; width: 6.5rem; height: 6.5rem; padding: .35rem; background: #fff; border-radius: 50%; box-shadow: var(--shadow); }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .art { max-width: 30rem; padding: 0 0 2rem 2rem; }
+    .art .big { aspect-ratio: 4 / 3; border-radius: 8rem 8rem 1.5rem 1.5rem; }
+    .now { margin-top: 2rem; }
+    .stamp { width: 4.75rem; height: 4.75rem; top: .75rem; right: .25rem; }
+  }
+
+  .impact { border-block: 1px solid var(--line); }
+  .impact dl { display: grid; grid-template-columns: repeat(4, 1fr); margin-block: 0; margin-inline: auto; }
+  .impact div { padding: 1.75rem 1.5rem; border-left: 1px solid var(--line); display: flex; flex-direction: column-reverse; gap: .15rem; }
+  .impact div:first-child { border-left: 0; padding-left: 0; }
+  .impact dd { margin: 0; font-family: var(--display); font-weight: 750; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1; color: var(--blue); letter-spacing: -.03em; }
+  .impact dt { color: var(--ink-2); font-weight: 600; font-size: var(--t-sm); }
+  @media (max-width: 760px) {
+    .impact dl { grid-template-columns: 1fr 1fr; }
+    .impact div { border-left: 0; padding: 1.25rem 0; }
+    .impact div:nth-child(2n) { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+    .impact div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .head h2 { max-width: 16ch; }
+
+  .rows { display: grid; gap: clamp(3rem, 7vw, 5.5rem); }
+  .row { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; }
+  .row.flip .photo { order: 2; }
+  .row .photo { aspect-ratio: 3 / 2; display: block; }
+  .row.flip .photo { border-radius: .5rem 2.25rem 2.25rem 2.25rem; }
+  .row-copy { display: grid; gap: 1rem; justify-items: start; max-width: 30rem; }
+  .row-copy h3 { font-size: var(--t-2xl); }
+  .row-copy h3 a { color: inherit; text-decoration: none; }
+  .row-copy h3 a:hover { color: var(--blue-ink); }
+  .row-copy p { color: var(--ink-2); }
+  .more { margin-top: clamp(2.5rem, 6vw, 4rem); text-align: center; }
+  .row-copy :global(.funding) { width: 100%; margin-block: .25rem .5rem; }
+  @media (max-width: 860px) { .row { grid-template-columns: 1fr; } .row.flip .photo { order: 0; } }
+
+  .mission { position: relative; isolation: isolate; color: #fff; padding-block: clamp(6rem, 14vw, 10rem); overflow: hidden; }
+  .mission :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .mission::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 42 60 / .92) 0%, rgb(11 42 60 / .7) 55%, rgb(11 42 60 / .35) 100%); }
+  .quote { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.2; letter-spacing: -.02em; max-width: 24ch; }
+  .by { margin-bottom: 1rem; color: var(--sun); font-weight: 700; }
+  .quote { margin-bottom: 2rem; }
+  .mission .btn-line { color: #fff; }
+
+  .ways-title { max-width: 18ch; margin-bottom: clamp(2rem, 5vw, 3rem); }
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .way { display: flex; flex-direction: column; gap: .85rem; padding: 1.75rem; border-radius: 1.25rem; background: #fff; text-decoration: none; color: var(--ink); border-top: 5px solid var(--c); transition: transform .2s; }
+  .way:hover { color: var(--ink); transform: translateY(-3px); }
+  .way :global(svg:first-child) { color: var(--c); }
+  .way p { color: var(--ink-2); flex: 1; }
+  .way .link-arrow { color: var(--blue-ink); }
+  .give { --c: var(--sun); } .vol { --c: var(--blue); } .part { --c: var(--leaf); }
+  @media (max-width: 860px) { .ways { grid-template-columns: 1fr; } }
+
+  .news { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr; gap: 1.5rem 2.5rem; }
+  .post:not(.first) { align-self: start; }
+  .post { display: grid; gap: 1rem; align-content: start; }
+  .post.first { grid-row: span 2; }
+  .post:not(.first) { grid-template-columns: 11rem 1fr; align-items: center; }
+  .post .photo { display: block; aspect-ratio: 3 / 2; border-radius: 1.25rem; }
+  .post.first .photo { border-radius: var(--leaf-radius); }
+  .post h3 a { color: var(--river); text-decoration: none; }
+  .post h3 a:hover { color: var(--blue-ink); }
+  .post:not(.first) h3 { font-size: var(--t-lg); }
+  .post.first h3 { font-size: var(--t-2xl); }
+  .meta { font-size: var(--t-sm); color: var(--ink-2); margin-bottom: .4rem; }
+  .excerpt { color: var(--ink-2); margin-top: .6rem; }
+  @media (max-width: 860px) { .news { grid-template-columns: 1fr; } .post.first { grid-row: auto; } }
+  @media (max-width: 480px) { .post:not(.first) { grid-template-columns: 7rem 1fr; } }
+
+</style>

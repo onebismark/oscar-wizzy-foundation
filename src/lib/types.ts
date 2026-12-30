@@ -11,14 +11,23 @@ export interface GalleryItem { id: string; image_url: string; caption: string; a
 export interface TeamMember { id: string; name: string; role: string; photo_url: string | null; bio: string; sort: number }
 import type { Pages } from './pages';
 
+export const SOCIALS = ['facebook', 'instagram', 'tiktok', 'youtube', 'x', 'linkedin', 'threads'] as const;
+export type SocialKey = (typeof SOCIALS)[number];
+export interface Partner { name: string; logo?: string; url?: string }
+export interface Testimonial { quote: string; name: string; role?: string; photo?: string }
+
 export interface Settings {
   pages: Pages;
   name: string; tagline: string; description: string; email: string; phone: string; whatsapp: string;
   location: string; linkHub: string;
-  socials: Record<'facebook' | 'instagram' | 'tiktok' | 'youtube' | 'x', string>;
+  socials: Partial<Record<SocialKey, string>>;
+  homeLayout: 'classic' | 'story';
+  showStats: boolean;
+  homeProjects: number;
+  testimonials: Testimonial[];
   hero: { eyebrow: string; title: string; subtitle: string; image: string };
   stats: { value: string; label: string }[];
-  partners: string[];
+  partners: Partner[];
   donate: {
     amounts: number[]; paypalLink: string;
     bank: { name: string; account: string; accountName: string };

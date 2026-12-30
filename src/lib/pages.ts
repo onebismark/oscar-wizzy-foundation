@@ -18,6 +18,9 @@ export const DEFAULT_PAGES = {
     ],
     newsHeading: 'Latest from the field',
     partnersLabel: 'Standing with us',
+    testimonialsHeading: 'In their words',
+    closingHeading: 'Help a young person take the next step.',
+    closingText: 'Give once or monthly, volunteer your time, or bring your organisation alongside ours.',
   },
   about: {
     heading: 'Driven by community, focused on youth.',

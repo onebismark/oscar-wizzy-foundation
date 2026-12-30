@@ -1,9 +1,14 @@
 ---
 import Icon from './Icon.astro';
-import type { Settings } from '../lib/types';
+import { SOCIALS, type Settings } from '../lib/types';
 interface Props { settings: Settings }
 const { settings: s } = Astro.props;
-const socials = (Object.entries(s.socials ?? {}) as [string, string][]).filter(([, u]) => u);
+const names: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', x: 'X', linkedin: 'LinkedIn', threads: 'Threads', whatsapp: 'WhatsApp', link: 'All links' };
+const socials: [string, string][] = [
+  ...SOCIALS.map((k) => [k, s.socials?.[k] ?? ''] as [string, string]),
+  ['whatsapp', s.whatsapp ? `https://wa.me/${s.whatsapp.replace(/\D/g, '')}` : ''],
+  ['link', s.linkHub ?? ''],
+].filter(([, u]) => u) as [string, string][];
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -25,11 +30,6 @@ const year = new Date().getFullYear();
     <div class="about">
       <a class="brand" href="/"><img src="/logo-mark.png" alt="" width="56" height="56" loading="lazy" /><span>Oscar Wizzy Foundation</span></a>
       <p>{s.tagline} A charity NGO advancing youth empowerment, education and community development across Ghana and the diaspora.</p>
-      {socials.length > 0 && (
-        <ul class="socials">
-          {socials.map(([k, u]) => <li><a href={u} target="_blank" rel="noopener" aria-label={k}><Icon name={k} size={18} /></a></li>)}
-        </ul>
-      )}
     </div>
     <nav aria-label="Footer">
       <h3>Explore</h3>
@@ -60,6 +60,15 @@ const year = new Date().getFullYear();
     </div>
   </div>
 
+  {socials.length > 0 && (
+    <div class="wrap follow">
+      <p>Follow our work</p>
+      <ul class="socials">
+        {socials.map(([k, u]) => <li><a href={u} target="_blank" rel="noopener" aria-label={names[k]}><Icon name={k} size={20} /><span>{names[k]}</span></a></li>)}
+      </ul>
+    </div>
+  )}
+
   <div class="wrap legal">
     <p>© {year} Oscar Wizzy Foundation</p>
     <p><a href="/privacy">Privacy</a></p>
@@ -86,9 +95,12 @@ const year = new Date().getFullYear();
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
   .contact li { display: flex; gap: .6rem; align-items: center; }
   .contact :global(svg) { color: var(--sun); flex: none; }
-  .socials { display: flex; gap: .5rem; margin-top: 1.25rem; }
-  .socials a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgb(255 255 255 / .08); }
+  .follow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.5rem; border-top: 1px solid rgb(255 255 255 / .1); }
+  .follow p { font-family: var(--display); font-weight: 650; font-size: var(--t-lg); color: #fff; }
+  .socials { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .socials a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1rem .5rem .75rem; border-radius: 99px; background: rgb(255 255 255 / .08); font-weight: 600; }
   .socials a:hover { background: var(--sun); color: var(--river); }
+  @media (max-width: 640px) { .socials span { display: none; } .socials a { padding: .5rem; width: 2.75rem; justify-content: center; } }
   .legal { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem 1.75rem; border-top: 1px solid rgb(255 255 255 / .1); font-size: var(--t-xs); color: #8fadbe; }
   @media (max-width: 900px) { .news { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } .subscribe { grid-template-columns: 1fr; } }

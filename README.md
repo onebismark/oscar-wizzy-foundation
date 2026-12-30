@@ -20,6 +20,7 @@ The public site ships almost no JavaScript, serves optimised AVIF/WebP images an
 | `/donate` | One-time or monthly gifts by Mobile Money, card, PayPal or transfer |
 | `/donate/thanks` | Payment confirmation and receipt |
 | `/privacy` | Privacy notice |
+| `/preview/classic`, `/preview/story` | Preview either home page layout (not indexed) |
 | `/admin` | Admin dashboard |
 
 ## Admin dashboard (`/admin`)
@@ -27,7 +28,7 @@ The public site ships almost no JavaScript, serves optimised AVIF/WebP images an
 - **Dashboard:** money raised (total and this month), new applications, unread messages, latest donations.
 - **Inbox:** donations, volunteers, partnerships, messages and newsletter subscribers. Search, filter by status, open any entry, change its status, reply by email, export to CSV.
 - **Website:** add, edit, hide or delete projects, news, gallery photos and team members. Upload photos straight from your phone (they're resized automatically).
-- **Site settings:** hero text and photo, contact details, social links, impact numbers, partners, donation amounts, PayPal and transfer details, gallery video.
+- **Site settings:** home page layout (Classic or Story, with previews), how many projects the home page shows, show or hide impact numbers, partner logos, testimonials, hero text and photo, contact details, social links (Facebook, Instagram, TikTok, YouTube, X, LinkedIn, Threads, all shown as icons in the footer), impact numbers, partners, donation amounts, PayPal and transfer details, gallery video.
 - **Page text:** every heading, paragraph, button label and page photo on the site, page by page (home, about, projects, news, gallery, get involved, volunteer, partner, contact, donate, footer, privacy). Anything left empty falls back to the original wording, and each page has a **Restore original** button.
 - **Team access:** give or remove dashboard access by email.
 

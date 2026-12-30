@@ -24,9 +24,16 @@ const num = <T extends { raised: unknown; goal: unknown }>(p: T) => ({ ...p, rai
 export async function getSettings(): Promise<Settings> {
   const s = await read('settings', () => db()!.from('site_settings').select('data').eq('id', 1).maybeSingle(), { data: fallback.settings });
   // Merge so newly added settings keys always have a value
-  const saved = (s as { data: Partial<Settings> } | null)?.data ?? {};
+  const saved = (s as unknown as { data: Partial<Settings> } | null)?.data ?? {};
   const merged = { ...(fallback.settings as unknown as Settings), ...saved } as Settings;
   merged.pages = mergePages(saved.pages);
+  // Normalise and default newer settings so older saved data keeps working
+  merged.partners = ((merged.partners ?? []) as unknown[]).map((p) => (typeof p === 'string' ? { name: p } : (p as Settings['partners'][number]))).filter((p) => p?.name || p?.logo);
+  merged.testimonials = (merged.testimonials ?? []).filter((t) => t?.quote?.trim() && t?.name?.trim());
+  merged.homeLayout = merged.homeLayout === 'story' ? 'story' : 'classic';
+  merged.showStats = merged.showStats !== false;
+  merged.homeProjects = Math.min(6, Math.max(1, Number(merged.homeProjects) || 2));
+  merged.socials = merged.socials ?? {};
   return merged;
 }
 

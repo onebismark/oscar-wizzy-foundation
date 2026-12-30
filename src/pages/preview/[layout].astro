@@ -1,0 +1,15 @@
+---
+// Preview a home layout before switching to it: /preview/classic or /preview/story
+import Site from '../../layouts/Site.astro';
+import HomeClassic from '../../components/home/HomeClassic.astro';
+import HomeStory from '../../components/home/HomeStory.astro';
+import { getNews, getProjects, getSettings } from '../../lib/data';
+
+const layout = Astro.params.layout;
+if (layout !== 'classic' && layout !== 'story') { Astro.response.status = 404; return Astro.rewrite('/404'); }
+const [s, projects, news] = await Promise.all([getSettings(), getProjects(), getNews(3)]);
+const Layout = layout === 'story' ? HomeStory : HomeClassic;
+---
+<Site title={`Home preview (${layout})`} noindex>
+  <Layout s={s} projects={projects} news={news} />
+</Site>

@@ -45,7 +45,9 @@ export function Settings() {
   }
 
   const stats: { value: string; label: string }[] = s.stats ?? [];
-  const partners: string[] = s.partners ?? [];
+  const partners: { name: string; logo?: string; url?: string }[] = (s.partners ?? []).map((p: any) => (typeof p === 'string' ? { name: p, logo: '', url: '' } : p));
+  const testimonials: { quote: string; name: string; role?: string; photo?: string }[] = s.testimonials ?? [];
+  const layout = s.homeLayout === 'story' ? 'story' : 'classic';
 
   return (
     <form class="page settings" onSubmit={save}>
@@ -53,6 +55,31 @@ export function Settings() {
         <div><h1>Site settings</h1><p class="muted">{updated ? `Last saved ${when(updated)}` : ''}</p></div>
         <div class="head-actions"><button class="b primary" disabled={busy}>{busy ? 'Saving…' : 'Save settings'}</button></div>
       </header>
+
+      <section class="panel"><h2>Home page layout</h2>
+        <p class="muted">Pick how the home page looks. Both use the same content. Preview before you switch.</p>
+        <div class="layouts">
+          {(['classic', 'story'] as const).map((k) => (
+            <label class={`layout-opt ${layout === k ? 'on' : ''}`}>
+              <input type="radio" name="layout" checked={layout === k} onChange={() => set('homeLayout', k)} />
+              <span class={`thumb-layout ${k}`} aria-hidden="true"><i /><i /><i /></span>
+              <b>{k === 'classic' ? 'Classic' : 'Story'}</b>
+              <small>{k === 'classic' ? 'Headline beside an arched photo, projects as large rows' : 'Full-width photo hero, project cards and photo tiles'}</small>
+              <a href={`/preview/${k}`} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>Preview<Icon name="external" size={14} /></a>
+            </label>
+          ))}
+        </div>
+        <div class="form-grid" style="margin-top:1.25rem">
+          <label class="fld"><span>Projects shown on the home page</span>
+            <select value={String(s.homeProjects ?? 2)} onChange={(e) => set('homeProjects', Number(e.currentTarget.value))}>{[1, 2, 3, 4, 5, 6].map((n) => <option value={n}>{n}</option>)}</select>
+            <small>The Story layout always shows at least 3.</small>
+          </label>
+          <div class="fld"><span>Impact numbers</span>
+            <label class="switch"><input type="checkbox" checked={s.showStats !== false} onChange={(e) => set('showStats', e.currentTarget.checked)} /><span /><b>{s.showStats !== false ? 'Shown' : 'Hidden'}</b></label>
+            <small>Hide them until you’ve confirmed the figures.</small>
+          </div>
+        </div>
+      </section>
 
       <section class="panel"><h2>Home page hero</h2>
         <div class="form-grid">
@@ -76,8 +103,9 @@ export function Settings() {
       </section>
 
       <section class="panel"><h2>Social media</h2>
+        <p class="muted">Each link you add shows as an icon in the footer of every page. WhatsApp and your link hub (from Contact details) are added automatically.</p>
         <div class="form-grid">
-          {['facebook', 'instagram', 'tiktok', 'youtube', 'x'].map((k) => <Text s={s} set={set} path={`socials.${k}`} label={k === 'x' ? 'X (Twitter)' : k[0].toUpperCase() + k.slice(1)} />)}
+          {(['facebook', 'instagram', 'tiktok', 'youtube', 'x', 'linkedin', 'threads'] as const).map((k) => <Text s={s} set={set} path={`socials.${k}`} label={{ facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', x: 'X (Twitter)', linkedin: 'LinkedIn', threads: 'Threads' }[k]} hint="Full link, e.g. https://www.instagram.com/yourpage" />)}
         </div>
       </section>
 
@@ -96,14 +124,37 @@ export function Settings() {
       </section>
 
       <section class="panel"><h2>Partners</h2>
-        <div class="rows">
+        <p class="muted">Upload a logo to show it on the home page; without one, the name is shown. Logos turn to colour on hover.</p>
+        <div class="list-edit">
           {partners.map((p, i) => (
-            <div class="row-edit one">
-              <input aria-label="Partner name" value={p} onInput={(e) => set('partners', partners.map((y, j) => (j === i ? e.currentTarget.value : y)))} />
-              <button type="button" class="icon-b" aria-label="Remove" onClick={() => set('partners', partners.filter((_, j) => j !== i))}><Icon name="trash" /></button>
+            <div class="list-item">
+              <div class="list-head"><strong>{p.name || `Partner ${i + 1}`}</strong><button type="button" class="icon-b" aria-label="Remove" onClick={() => set('partners', partners.filter((_, j) => j !== i))}><Icon name="trash" /></button></div>
+              <div class="form-grid">
+                <label class="fld"><span>Name</span><input value={p.name ?? ''} onInput={(e) => set('partners', partners.map((y, j) => (j === i ? { ...y, name: e.currentTarget.value } : y)))} /></label>
+                <label class="fld"><span>Website <small>(optional)</small></span><input value={p.url ?? ''} placeholder="https://" onInput={(e) => set('partners', partners.map((y, j) => (j === i ? { ...y, url: e.currentTarget.value.trim() } : y)))} /></label>
+                <div class="fld wide"><span>Logo</span><ImageField value={p.logo ?? ''} onChange={(v) => set('partners', partners.map((y, j) => (j === i ? { ...y, logo: v } : y)))} folder="partners" label="Partner logo" /></div>
+              </div>
             </div>
           ))}
-          <button type="button" class="b ghost" onClick={() => set('partners', [...partners, ''])}><Icon name="plus" />Add a partner</button>
+          <button type="button" class="b ghost" onClick={() => set('partners', [...partners, { name: '', logo: '', url: '' }])}><Icon name="plus" />Add a partner</button>
+        </div>
+      </section>
+
+      <section class="panel"><h2>Testimonials</h2>
+        <p class="muted">Real words from volunteers, parents, partners or donors, shared with their permission. The section stays hidden until you add one.</p>
+        <div class="list-edit">
+          {testimonials.map((q, i) => (
+            <div class="list-item">
+              <div class="list-head"><strong>{q.name || `Testimonial ${i + 1}`}</strong><button type="button" class="icon-b" aria-label="Remove" onClick={() => set('testimonials', testimonials.filter((_, j) => j !== i))}><Icon name="trash" /></button></div>
+              <div class="form-grid">
+                <label class="fld wide"><span>Quote</span><textarea rows={3} value={q.quote ?? ''} onInput={(e) => set('testimonials', testimonials.map((y, j) => (j === i ? { ...y, quote: e.currentTarget.value } : y)))} /></label>
+                <label class="fld"><span>Name</span><input value={q.name ?? ''} onInput={(e) => set('testimonials', testimonials.map((y, j) => (j === i ? { ...y, name: e.currentTarget.value } : y)))} /></label>
+                <label class="fld"><span>Who they are <small>(optional)</small></span><input value={q.role ?? ''} placeholder="Volunteer, Kumasi" onInput={(e) => set('testimonials', testimonials.map((y, j) => (j === i ? { ...y, role: e.currentTarget.value } : y)))} /></label>
+                <div class="fld wide"><span>Photo <small>(optional)</small></span><ImageField value={q.photo ?? ''} onChange={(v) => set('testimonials', testimonials.map((y, j) => (j === i ? { ...y, photo: v } : y)))} folder="testimonials" label="Photo" /></div>
+              </div>
+            </div>
+          ))}
+          <button type="button" class="b ghost" onClick={() => set('testimonials', [...testimonials, { quote: '', name: '', role: '', photo: '' }])}><Icon name="plus" />Add a testimonial</button>
         </div>
       </section>
 

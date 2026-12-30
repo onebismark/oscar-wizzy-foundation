@@ -1,0 +1,31 @@
+---
+import Img from './Img.astro';
+import type { Partner } from '../lib/types';
+interface Props { partners: Partner[]; label: string }
+const { partners, label } = Astro.props;
+---
+{partners.length > 0 && (
+  <section class="partners" aria-label="Partners and supporters">
+    <div class="wrap">
+      <p class="label">{label}</p>
+      <ul>
+        {partners.map((p) => {
+          const inner = p.logo
+            ? <Img url={p.logo} alt={p.name} width={480} height={180} sizes="160px" class="logo" />
+            : <span>{p.name}</span>;
+          return <li>{p.url ? <a href={p.url} target="_blank" rel="noopener" title={p.name}>{inner}</a> : inner}</li>;
+        })}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  .partners { padding-block: 2.75rem; border-top: 1px solid var(--line); }
+  .wrap { display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; align-items: center; }
+  .label { font-weight: 700; color: var(--river); }
+  ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; list-style: none; padding: 0; margin: 0; }
+  li span { font-family: var(--display); font-weight: 650; font-size: var(--t-lg); color: #6d8593; letter-spacing: -.01em; }
+  li :global(.logo) { height: 3rem; width: auto; max-width: 10rem; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s; }
+  li a:hover :global(.logo), li a:focus-visible :global(.logo) { filter: none; opacity: 1; }
+  a { text-decoration: none; }
+</style>
