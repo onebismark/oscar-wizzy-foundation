@@ -1,9 +1,11 @@
 ---
 import FormPage from '../components/FormPage.astro';
+import { getSettings } from '../lib/data';
+const t = (await getSettings()).pages.volunteer;
 const interests = ['Outreach days', 'Cooking & serving', 'Mentoring & tutoring', 'Events & games', 'Photo & video', 'Fundraising', 'Remote help'];
 ---
-<FormPage title="Volunteer" heading="Volunteer with us" description="Join Oscar Wizzy Foundation outreach days, mentorship and events, in Ghana or remotely."
-  lede="Tell us a little about yourself and how you’d like to help. We reply to every application within a week." image="/images/volunteers-team.jpg">
+<FormPage title="Volunteer" heading={t.heading} description="Join Oscar Wizzy Foundation outreach days, mentorship and events, in Ghana or remotely."
+  lede={t.intro} image={t.image}>
   <form class="form" data-form="volunteer" novalidate>
     <div class="two">
       <div class="field"><label for="v-name">Full name</label><input id="v-name" name="name" autocomplete="name" required maxlength="160" /></div>

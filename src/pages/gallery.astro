@@ -5,9 +5,10 @@ import Img from '../components/Img.astro';
 import { getGallery, getSettings } from '../lib/data';
 import { src } from '../lib/image';
 const [items, s] = await Promise.all([getGallery(), getSettings()]);
+const t = s.pages.gallery;
 ---
 <Site title="Gallery" description="Photos from Oscar Wizzy Foundation outreach days, youth programmes and community projects.">
-  <PageIntro title="Moments from our outreach" lede="The meals, the games, the people. Tap any photo to see it larger." />
+  <PageIntro title={t.heading} lede={t.intro} />
   <section class="section gallery">
     <div class="wrap">
       {s.video?.src && (

@@ -2,12 +2,13 @@
 import Site from '../../layouts/Site.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import Img from '../../components/Img.astro';
-import { getNews } from '../../lib/data';
+import { getNews, getSettings } from '../../lib/data';
 import { longDate } from '../../lib/format';
-const news = await getNews();
+const [news, s] = await Promise.all([getNews(), getSettings()]);
+const t = s.pages.news;
 ---
 <Site title="News" description="Updates, outreach stories and announcements from the Oscar Wizzy Foundation.">
-  <PageIntro title="News from the field" lede="Outreach days, milestones and the people behind them." />
+  <PageIntro title={t.heading} lede={t.intro} />
   <section class="section list">
     <div class="wrap">
       {news.length === 0 && <p class="lede">No stories yet. Follow our link hub for the latest.</p>}

@@ -3,10 +3,11 @@ import FormPage from '../components/FormPage.astro';
 import Icon from '../components/Icon.astro';
 import { getSettings } from '../lib/data';
 const s = await getSettings();
+const t = s.pages.contact;
 const wa = s.whatsapp ? `https://wa.me/${s.whatsapp.replace(/\D/g, '')}` : '';
 ---
-<FormPage title="Contact" heading="Get in touch" description="Contact the Oscar Wizzy Foundation for questions, media or partnerships."
-  lede="Questions, media requests or ideas. We usually reply within two working days." image="/images/volunteers-pair.jpg" position="center 25%">
+<FormPage title="Contact" heading={t.heading} description="Contact the Oscar Wizzy Foundation for questions, media or partnerships."
+  lede={t.intro} image={t.image} position="center 25%">
   <ul class="reach" slot="side">
     {s.email && <li><Icon name="mail" /><a href={`mailto:${s.email}`}>{s.email}</a></li>}
     {s.phone && <li><Icon name="phone" /><a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a></li>}

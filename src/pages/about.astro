@@ -3,52 +3,47 @@ import Site from '../layouts/Site.astro';
 import Img from '../components/Img.astro';
 import { getSettings, getTeam } from '../lib/data';
 const [s, team] = await Promise.all([getSettings(), getTeam()]);
-const values = [
-  { t: 'Integrity', d: 'Every cedi is used transparently and accounted for. Ask us anytime where your gift went.' },
-  { t: 'Empowerment', d: 'We equip young people to build their own futures, not just hand things out.' },
-  { t: 'Impact', d: 'We measure success by real change in real communities, and we report it.' },
-];
+const t = s.pages.about;
+const story = t.story.split(/\n\s*\n/).filter(Boolean);
 ---
-<Site title="About us" description="The Oscar Wizzy Foundation works across Ghana and the diaspora to expand access to education, build skills and strengthen communities.">
+<Site title="About us" description={t.intro}>
   <section class="opening">
     <div class="wrap grid">
       <div>
-        <h1>Driven by community, focused on youth.</h1>
-        <p class="lede">The Oscar Wizzy Foundation works across Ghana and the diaspora to expand access to education, build practical skills and strengthen the communities young people grow up in.</p>
+        <h1>{t.heading}</h1>
+        <p class="lede">{t.intro}</p>
       </div>
-      <div class="photo"><Img url="/images/about-community.jpg" alt="Foundation staff, volunteers and community members together" width={1080} height={720} sizes="(max-width: 860px) 92vw, 46vw" eager /></div>
+      <div class="photo"><Img url={t.image} alt="Foundation staff, volunteers and community members together" width={1080} height={720} sizes="(max-width: 860px) 92vw, 46vw" eager /></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap story">
-      <h2>How it started</h2>
+      <h2>{t.storyHeading}</h2>
       <div class="story-copy">
-        <p>The foundation was started in 2023 by Ghanaian creator Oscar Wizzy, who wanted to turn the reach of his platform into real change at home.</p>
-        <p>It began with outreach to children who needed a warm meal and someone in their corner. Today it brings together volunteers, partners and supporters across Ghana and the diaspora to run feeding outreaches, youth programmes and community projects.</p>
-        <p>We work locally and in the open: with families, schools, churches and fellow charities, and with every programme shaped by the people it serves.</p>
+        {story.map((para) => <p>{para}</p>)}
       </div>
     </div>
   </section>
 
   <section class="section tint">
     <div class="wrap mv">
-      <div><h3>Our mission</h3><p>To empower young people through education, skills development and community programmes that create lasting, measurable change.</p></div>
-      <div><h3>Our vision</h3><p>A Ghana and diaspora community where every young person has the support, opportunity and confidence to thrive and give back.</p></div>
+      <div><h3>Our mission</h3><p>{t.mission}</p></div>
+      <div><h3>Our vision</h3><p>{t.vision}</p></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>What we stand for</h2>
-      <dl class="values">{values.map((v) => <div><dt>{v.t}</dt><dd>{v.d}</dd></div>)}</dl>
+      <h2>{t.valuesHeading}</h2>
+      <dl class="values">{t.values.map((v) => <div><dt>{v.title}</dt><dd>{v.text}</dd></div>)}</dl>
     </div>
   </section>
 
   {s.stats?.length > 0 && (
     <section class="section dark">
       <div class="wrap">
-        <h2>Since 2023</h2>
+        <h2>{t.statsHeading}</h2>
         <dl class="stats">{s.stats.map((x) => <div><dd>{x.value}</dd><dt>{x.label}</dt></div>)}</dl>
       </div>
     </section>
@@ -57,7 +52,7 @@ const values = [
   {team.length > 0 && (
     <section class="section">
       <div class="wrap">
-        <h2>The people behind it</h2>
+        <h2>{t.teamHeading}</h2>
         <ul class="team">
           {team.map((m) => (
             <li>
@@ -72,7 +67,7 @@ const values = [
 
   <section class="section tint join">
     <div class="wrap">
-      <h2>Be part of the next outreach.</h2>
+      <h2>{t.joinHeading}</h2>
       <div class="actions"><a class="btn" href="/donate">Donate</a><a class="btn btn-line" href="/get-involved">Ways to get involved</a></div>
     </div>
   </section>
@@ -89,7 +84,7 @@ const values = [
   .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
   .mv h3 { color: var(--blue-ink); margin-bottom: .75rem; font-size: var(--t-lg); }
   .mv p { font-family: var(--display); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3; font-weight: 550; color: var(--river); letter-spacing: -.015em; }
-  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 2.5rem 0 0; }
+  .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 2rem; margin: 2.5rem 0 0; }
   .values div { border-top: 3px solid var(--sun); padding-top: 1.25rem; }
   .values dt { font-family: var(--display); font-weight: 700; font-size: var(--t-xl); color: var(--river); margin-bottom: .5rem; }
   .values dd { margin: 0; color: var(--ink-2); }

@@ -1,6 +1,7 @@
 import { db } from './supabase';
 import fallback from './fallback.json';
 import type { GalleryItem, NewsPost, Project, Settings, TeamMember } from './types';
+import { mergePages } from './pages';
 
 // Every read falls back to the bundled copy of the content, so the site never
 // shows an empty page if the database is unreachable or not configured yet.
@@ -23,7 +24,10 @@ const num = <T extends { raised: unknown; goal: unknown }>(p: T) => ({ ...p, rai
 export async function getSettings(): Promise<Settings> {
   const s = await read('settings', () => db()!.from('site_settings').select('data').eq('id', 1).maybeSingle(), { data: fallback.settings });
   // Merge so newly added settings keys always have a value
-  return { ...(fallback.settings as Settings), ...((s as { data: Partial<Settings> } | null)?.data ?? {}) } as Settings;
+  const saved = (s as { data: Partial<Settings> } | null)?.data ?? {};
+  const merged = { ...(fallback.settings as unknown as Settings), ...saved } as Settings;
+  merged.pages = mergePages(saved.pages);
+  return merged;
 }
 
 const projectCols = 'id,slug,title,category,status,summary,body,image_url,raised,goal,location,featured,sort';

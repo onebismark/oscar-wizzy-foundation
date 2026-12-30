@@ -11,15 +11,16 @@ const amounts = s.donate?.amounts?.length ? s.donate.amounts : [50, 100, 250, 50
 const def = amounts.includes(100) ? 100 : amounts[0];
 const online = Boolean(process.env.PAYSTACK_SECRET_KEY);
 const hasBank = Boolean(s.donate?.bank?.account || s.donate?.momo?.number);
-const impact: Record<number, string> = { 50: 'serves warm meals to several children', 100: 'feeds a family at an outreach', 250: 'funds a youth programme day', 500: 'stocks a relief pack drive', 1000: 'helps fund a whole community outreach' };
+const t = s.pages.donate;
+const impact: Record<number, string> = Object.fromEntries(t.impact.filter((x) => Number(x.amount) > 0 && x.text).map((x) => [Number(x.amount), x.text]));
 ---
 <Site title="Donate" description="Give once or monthly to the Oscar Wizzy Foundation by Mobile Money, card or PayPal.">
   <section class="donate">
     <div class="wrap grid">
       <div class="side">
-        <h1>Your gift feeds, teaches and lifts.</h1>
-        <p class="lede">Every donation goes to feeding outreaches, youth programmes and community projects across Ghana. Give securely in under a minute.</p>
-        <div class="photo"><Img url="/images/feeding-children.jpg" alt="Volunteers serving meals to children" width={768} height={512} sizes="(max-width: 960px) 92vw, 38vw" /></div>
+        <h1>{t.heading}</h1>
+        <p class="lede">{t.intro}</p>
+        <div class="photo"><Img url={t.image} alt="Volunteers serving meals to children" width={768} height={512} sizes="(max-width: 960px) 92vw, 38vw" /></div>
         <ul class="trust">
           <li><Icon name="shield" /><span>Card and Mobile Money payments are processed by Paystack. We never see your card details.</span></li>
           <li><Icon name="check" /><span>You get an email receipt, and every gift is recorded.</span></li>

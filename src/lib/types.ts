@@ -9,7 +9,10 @@ export interface NewsPost {
 }
 export interface GalleryItem { id: string; image_url: string; caption: string; alt: string; wide: boolean; sort: number }
 export interface TeamMember { id: string; name: string; role: string; photo_url: string | null; bio: string; sort: number }
+import type { Pages } from './pages';
+
 export interface Settings {
+  pages: Pages;
   name: string; tagline: string; description: string; email: string; phone: string; whatsapp: string;
   location: string; linkHub: string;
   socials: Record<'facebook' | 'instagram' | 'tiktok' | 'youtube' | 'x', string>;

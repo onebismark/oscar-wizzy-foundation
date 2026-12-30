@@ -35,7 +35,9 @@ export function Settings() {
 
   async function save(e: Event) {
     e.preventDefault(); setBusy(true);
-    const clean = { ...s, donate: { ...s!.donate, amounts: (s!.donate?.amounts ?? []).map(Number).filter((n: number) => n > 0) } };
+    // Keep page text saved from the Page text screen
+    const { data: fresh } = await sb.from('site_settings').select('data').eq('id', 1).single();
+    const clean = { ...s, pages: fresh?.data?.pages ?? s!.pages, donate: { ...s!.donate, amounts: (s!.donate?.amounts ?? []).map(Number).filter((n: number) => n > 0) } };
     const { data, error } = await sb.from('site_settings').update({ data: clean }).eq('id', 1).select('updated_at').single();
     setBusy(false);
     if (error) return toast(errText(error), 'error');

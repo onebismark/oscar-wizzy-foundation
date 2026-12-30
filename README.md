@@ -28,6 +28,7 @@ The public site ships almost no JavaScript, serves optimised AVIF/WebP images an
 - **Inbox:** donations, volunteers, partnerships, messages and newsletter subscribers. Search, filter by status, open any entry, change its status, reply by email, export to CSV.
 - **Website:** add, edit, hide or delete projects, news, gallery photos and team members. Upload photos straight from your phone (they're resized automatically).
 - **Site settings:** hero text and photo, contact details, social links, impact numbers, partners, donation amounts, PayPal and transfer details, gallery video.
+- **Page text:** every heading, paragraph, button label and page photo on the site, page by page (home, about, projects, news, gallery, get involved, volunteer, partner, contact, donate, footer, privacy). Anything left empty falls back to the original wording, and each page has a **Restore original** button.
 - **Team access:** give or remove dashboard access by email.
 
 **Signing in for the first time:** open `/admin`, choose **First time? Create your account**, use an email on the access list, then confirm it from your inbox. Only confirmed emails on the list can see any data. That's enforced by the database (row-level security), not just the page.

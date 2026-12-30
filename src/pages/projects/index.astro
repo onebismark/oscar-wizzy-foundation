@@ -2,13 +2,14 @@
 import Site from '../../layouts/Site.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { getProjects } from '../../lib/data';
+import { getProjects, getSettings } from '../../lib/data';
 import { isDone } from '../../lib/format';
-const projects = await getProjects();
+const [projects, s] = await Promise.all([getProjects(), getSettings()]);
+const t = s.pages.projects;
 const active = projects.filter((p) => !isDone(p)).length;
 ---
 <Site title="Projects" description="Feeding outreaches, youth programmes and community projects you can support across Ghana.">
-  <PageIntro title="Projects you can support" lede={`From warm meals to games days and relief drives. ${active} ${active === 1 ? 'project is' : 'projects are'} raising funds right now.`} />
+  <PageIntro title={t.heading} lede={`${t.intro} ${active} ${active === 1 ? 'project is' : 'projects are'} raising funds right now.`} />
   <section class="section list">
     <div class="wrap">
       <div class="filters" role="group" aria-label="Filter projects">

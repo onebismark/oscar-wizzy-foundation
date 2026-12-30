@@ -5,6 +5,7 @@ import { contents, inboxes } from './config';
 import { Inbox } from './Inbox';
 import { Content } from './Content';
 import { Admins, Settings } from './Settings';
+import { PageText } from './PageText';
 import { Login } from './Login';
 import { Icon, Spinner, Toasts, money, when } from './ui';
 
@@ -18,6 +19,7 @@ const NAV = [
   { group: 'Website', items: [
     { id: 'projects', label: 'Projects', icon: 'folder' }, { id: 'news', label: 'News', icon: 'news' },
     { id: 'gallery', label: 'Gallery', icon: 'image' }, { id: 'team', label: 'Team', icon: 'team' },
+    { id: 'pagetext', label: 'Page text', icon: 'text' },
   ] },
   { group: 'Manage', items: [{ id: 'settings', label: 'Site settings', icon: 'settings' }, { id: 'access', label: 'Team access', icon: 'shield' }] },
 ];
@@ -135,6 +137,7 @@ export default function App() {
         {inbox && <Inbox cfg={inbox} />}
         {content && <Content cfg={content} />}
         {view === 'settings' && <Settings />}
+        {view === 'pagetext' && <PageText />}
         {view === 'access' && <Admins me={session.user.email ?? ''} />}
       </div>
       <Toasts />

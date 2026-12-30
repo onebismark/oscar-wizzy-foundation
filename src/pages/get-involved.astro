@@ -3,19 +3,18 @@ import Site from '../layouts/Site.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
-const ways = [
-  { href: '/volunteer', icon: 'hands', title: 'Volunteer', img: '/images/volunteer-serving.jpg', text: 'Give your time and skills on the ground or remotely: outreach days, mentoring, events, media and more.', cta: 'Apply to volunteer' },
-  { href: '/partner', icon: 'handshake', title: 'Partner', img: '/images/partnership-team.jpg', text: 'Organisations, schools and diaspora groups can co-create programmes, sponsor outreaches or give in kind.', cta: 'Become a partner' },
-  { href: '/donate', icon: 'heart', title: 'Give', img: '/images/donation-supplies.jpg', text: 'The fastest way to make a difference. Give once or monthly by Mobile Money, card or PayPal.', cta: 'Donate' },
-];
+import { getSettings } from '../lib/data';
+const t = (await getSettings()).pages.getInvolved;
+const meta = [{ href: '/volunteer', icon: 'hands' }, { href: '/partner', icon: 'handshake' }, { href: '/donate', icon: 'heart' }];
+const ways = t.ways.slice(0, 3).map((w, i) => ({ ...w, ...meta[i], img: w.image }));
 ---
-<Site title="Get involved" description="Volunteer, partner or give with the Oscar Wizzy Foundation.">
-  <PageIntro title="There’s a place for you here." lede="Whether you give time, expertise or partnership, you help a young person learn and a community grow." />
+<Site title="Get involved" description={t.intro}>
+  <PageIntro title={t.heading} lede={t.intro} />
   <section class="section list">
     <div class="wrap">
       {ways.map((w, i) => (
         <article class:list={['way', { flip: i % 2 === 1 }]}>
-          <div class="photo"><Img url={w.img} alt="" width={1080} height={720} sizes="(max-width: 860px) 92vw, 50vw" position={w.title === 'Partner' ? 'center 30%' : undefined} /></div>
+          <div class="photo"><Img url={w.img} alt="" width={1080} height={720} sizes="(max-width: 860px) 92vw, 50vw" position={w.href === '/partner' ? 'center 30%' : undefined} /></div>
           <div class="copy">
             <Icon name={w.icon} size={30} />
             <h2>{w.title}</h2>
@@ -25,8 +24,8 @@ const ways = [
         </article>
       ))}
       <aside class="ask">
-        <h2>Questions first?</h2>
-        <p>Media requests, ideas or anything else, we’re happy to talk.</p>
+        <h2>{t.askHeading}</h2>
+        <p>{t.askText}</p>
         <a class="btn btn-line" href="/contact">Contact us</a>
       </aside>
     </div>

@@ -1,22 +1,15 @@
 ---
 import Site from '../layouts/Site.astro';
 import { getSettings } from '../lib/data';
+import { md } from '../lib/format';
 const s = await getSettings();
+const body = s.pages.privacy.body + (s.email ? `\n\nContact: [${s.email}](mailto:${s.email})` : '');
 ---
 <Site title="Privacy" description="How the Oscar Wizzy Foundation handles the information you share with us.">
   <section class="section">
     <div class="narrow prose">
       <h1>Privacy</h1>
-      <p>When you donate, volunteer, partner, subscribe or contact us, we keep the details you give us (such as your name, email, phone and message) so we can respond, process your gift and send you updates you asked for.</p>
-      <h2>How we use it</h2>
-      <ul>
-        <li>To process donations and send receipts. Card and Mobile Money payments are handled by Paystack; we never see or store card details.</li>
-        <li>To follow up on volunteer and partnership applications.</li>
-        <li>To send our newsletter, only if you subscribed. Every email lets you unsubscribe.</li>
-      </ul>
-      <p>We don’t sell or share your information with anyone else. If you donate anonymously, your name is never shown publicly.</p>
-      <h2>Your choices</h2>
-      <p>To see, correct or delete what we hold about you, email {s.email ? <a href={`mailto:${s.email}`}>{s.email}</a> : 'us'}.</p>
+      <div set:html={md(body)} />
     </div>
   </section>
 </Site>

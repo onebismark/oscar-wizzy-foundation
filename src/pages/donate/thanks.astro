@@ -39,7 +39,7 @@ const bank = s.donate?.bank, momo = s.donate?.momo;
       ) : (
         <>
           <span class="mark" aria-hidden="true"><Icon name="heart" size={34} /></span>
-          <h1>{state === 'paid' ? 'Thank you. Your gift is on its way.' : state === 'pledge' ? 'Thank you for your pledge.' : 'Thank you for giving.'}</h1>
+          <h1>{state === 'paid' ? s.pages.donate.thanksHeading : state === 'pledge' ? 'Thank you for your pledge.' : 'Thank you for giving.'}</h1>
           <p class="lede">
             {state === 'paid' && `We received your donation of ${cedi(amount)}. A receipt is on its way to your inbox.`}
             {state === 'pending' && 'Your payment is still being confirmed. You’ll get an email receipt as soon as it completes.'}

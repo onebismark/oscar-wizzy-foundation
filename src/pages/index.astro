@@ -9,6 +9,8 @@ import { isDone, longDate } from '../lib/format';
 const [s, projects, news] = await Promise.all([getSettings(), getProjects(), getNews(3)]);
 const featured = projects.filter((p) => p.featured).slice(0, 3);
 const lead = projects.find((p) => !isDone(p)) ?? projects[0];
+const t = s.pages.home;
+const wayLinks = ['/donate', '/volunteer', '/partner'], wayIcons = ['heart', 'hands', 'handshake'], wayClass = ['give', 'vol', 'part'];
 ---
 <Site>
   <section class="hero">
@@ -18,8 +20,8 @@ const lead = projects.find((p) => !isDone(p)) ?? projects[0];
         <h1>{s.hero.title}</h1>
         <p class="lede">{s.hero.subtitle}</p>
         <div class="actions">
-          <a class="btn" href="/donate"><Icon name="heart" />Donate</a>
-          <a class="btn btn-line" href="/volunteer">Volunteer with us</a>
+          <a class="btn" href="/donate"><Icon name="heart" />{t.primaryCta}</a>
+          <a class="btn btn-line" href="/volunteer">{t.secondaryCta}</a>
         </div>
         {lead && (
           <a class="now" href={`/projects/${lead.slug}`}>
@@ -48,7 +50,7 @@ const lead = projects.find((p) => !isDone(p)) ?? projects[0];
   <section class="section">
     <div class="wrap">
       <div class="head">
-        <h2>Where your support goes</h2>
+        <h2>{t.projectsHeading}</h2>
         <a class="link-arrow" href="/projects">All projects<Icon name="arrow" size={18} /></a>
       </div>
       <div class="rows">
@@ -71,36 +73,26 @@ const lead = projects.find((p) => !isDone(p)) ?? projects[0];
   </section>
 
   <section class="mission">
-    <Img url="/images/community-group.jpg" alt="" width={1600} height={1066} class="bg" />
+    <Img url={t.missionImage} alt="" width={1600} height={1066} class="bg" />
     <div class="wrap mission-copy">
-      <p class="by">Our mission</p>
-      <p class="quote">To empower young people through education, skills development and community programmes that create lasting, measurable change.</p>
-      <a class="btn btn-line" href="/about">Read our story</a>
+      <p class="by">{t.missionLabel}</p>
+      <p class="quote">{t.missionText}</p>
+      <a class="btn btn-line" href="/about">{t.missionButton}</a>
     </div>
   </section>
 
   <section class="section tint">
     <div class="wrap">
-      <h2 class="ways-title">Three ways to stand with a young person</h2>
+      <h2 class="ways-title">{t.waysHeading}</h2>
       <div class="ways">
-        <a class="way give" href="/donate">
-          <Icon name="heart" size={28} />
-          <h3>Give</h3>
-          <p>Mobile Money, card or PayPal. A ₵50 gift serves warm meals to several children at an outreach.</p>
-          <span class="link-arrow">Donate<Icon name="arrow" size={18} /></span>
-        </a>
-        <a class="way vol" href="/volunteer">
-          <Icon name="hands" size={28} />
-          <h3>Volunteer</h3>
-          <p>Cook, mentor, photograph, organise. On the ground in Ghana or remotely from anywhere.</p>
-          <span class="link-arrow">Apply to volunteer<Icon name="arrow" size={18} /></span>
-        </a>
-        <a class="way part" href="/partner">
-          <Icon name="handshake" size={28} />
-          <h3>Partner</h3>
-          <p>Schools, businesses, churches and diaspora groups: co-create a programme or sponsor an outreach.</p>
-          <span class="link-arrow">Become a partner<Icon name="arrow" size={18} /></span>
-        </a>
+        {t.ways.slice(0, 3).map((w, i) => (
+          <a class={`way ${wayClass[i]}`} href={wayLinks[i]}>
+            <Icon name={wayIcons[i]} size={28} />
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+            <span class="link-arrow">{w.cta}<Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -109,7 +101,7 @@ const lead = projects.find((p) => !isDone(p)) ?? projects[0];
     <section class="section">
       <div class="wrap">
         <div class="head">
-          <h2>Latest from the field</h2>
+          <h2>{t.newsHeading}</h2>
           <a class="link-arrow" href="/news">All news<Icon name="arrow" size={18} /></a>
         </div>
         <div class="news">
@@ -131,7 +123,7 @@ const lead = projects.find((p) => !isDone(p)) ?? projects[0];
   {s.partners?.length > 0 && (
     <section class="partners" aria-label="Partners and supporters">
       <div class="wrap">
-        <p>Standing with us</p>
+        <p>{t.partnersLabel}</p>
         <ul>{s.partners.map((p) => <li>{p}</li>)}</ul>
       </div>
     </section>
