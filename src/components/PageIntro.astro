@@ -1,0 +1,17 @@
+---
+interface Props { kicker?: string; title: string; lede?: string }
+const { kicker, title, lede } = Astro.props;
+---
+<section class="intro">
+  <div class="wrap">
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .intro { padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4rem); background: linear-gradient(var(--sky), #fff); }
+  h1 { font-size: var(--t-3xl); max-width: 16ch; }
+  .lede { margin-top: 1.25rem; }
+</style>

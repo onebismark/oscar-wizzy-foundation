@@ -1,0 +1,45 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/data';
+import { isDone } from '../../lib/format';
+const projects = await getProjects();
+const active = projects.filter((p) => !isDone(p)).length;
+---
+<Site title="Projects" description="Feeding outreaches, youth programmes and community projects you can support across Ghana.">
+  <PageIntro title="Projects you can support" lede={`From warm meals to games days and relief drives. ${active} ${active === 1 ? 'project is' : 'projects are'} raising funds right now.`} />
+  <section class="section list">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="active">Raising now</button>
+        <button type="button" aria-pressed="false" data-filter="completed">Completed</button>
+      </div>
+      <div class="grid" data-grid>
+        {projects.map((p) => <ProjectCard p={p} />)}
+      </div>
+      <p class="empty" data-empty hidden>No projects here yet.</p>
+    </div>
+  </section>
+</Site>
+<style>
+  .list { padding-top: 2rem; }
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .filters button { min-height: 2.6rem; padding: .5rem 1.1rem; border-radius: 99px; border: 1.5px solid var(--line); background: #fff; font-weight: 700; font-size: var(--t-sm); color: var(--ink-2); cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--river); border-color: var(--river); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 3rem 2rem; }
+  .empty { color: var(--ink-2); }
+</style>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-grid] > [data-status]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let shown = 0;
+    cards.forEach((c) => { const show = f === 'all' || c.dataset.status === f; c.hidden = !show; if (show) shown++; });
+    empty.hidden = shown > 0;
+  }));
+</script>

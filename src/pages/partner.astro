@@ -1,0 +1,25 @@
+---
+import FormPage from '../components/FormPage.astro';
+---
+<FormPage title="Partner with us" heading="Partner with us" description="Partner with the Oscar Wizzy Foundation to sponsor outreaches and co-create youth programmes in Ghana."
+  lede="Schools, businesses, churches and diaspora groups help us reach more young people. Tell us what you have in mind." image="/images/partnership-team.jpg" position="center 30%">
+  <form class="form" data-form="partner" novalidate>
+    <div class="field"><label for="p-org">Organisation</label><input id="p-org" name="organization" autocomplete="organization" required maxlength="200" /></div>
+    <div class="two">
+      <div class="field"><label for="p-name">Your name</label><input id="p-name" name="contact_name" autocomplete="name" required maxlength="160" /></div>
+      <div class="field"><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="email" required /></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="p-phone">Phone <span class="hint">(optional)</span></label><input id="p-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+      <div class="field"><label for="p-type">Type of partnership</label>
+        <select id="p-type" name="partnership_type">
+          <option value="">Choose one</option><option>Sponsor an outreach</option><option>Co-create a programme</option><option>Donations in kind</option><option>Corporate giving</option><option>School or church partnership</option><option>Something else</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label for="p-msg">What would you like to do together?</label><textarea id="p-msg" name="message" required maxlength="4000"></textarea></div>
+    <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
+    <button class="btn btn-blue" type="submit">Send enquiry</button>
+    <p class="status" role="status" data-status></p>
+  </form>
+</FormPage>

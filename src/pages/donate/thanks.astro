@@ -1,0 +1,82 @@
+---
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import { getSettings } from '../../lib/data';
+import { paystackReady, recordResult, verify } from '../../lib/paystack';
+import { cedi } from '../../lib/format';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+const reference = (Astro.url.searchParams.get('reference') ?? Astro.url.searchParams.get('trxref') ?? '').slice(0, 40);
+const method = Astro.url.searchParams.get('m') ?? '';
+const pledged = Number(Astro.url.searchParams.get('a') ?? 0);
+const s = await getSettings();
+
+let state: 'paid' | 'pending' | 'failed' | 'pledge' | 'none' = 'none';
+let amount = pledged;
+if (reference && !method && paystackReady()) {
+  try {
+    const t = await verify(reference);
+    amount = t.amount / 100;
+    state = t.status === 'success' ? 'paid' : t.status === 'abandoned' || t.status === 'failed' ? 'failed' : 'pending';
+    if (state === 'paid' || state === 'failed') await recordResult(t); // in case the webhook is slower than the redirect
+  } catch { state = 'pending'; }
+} else if (reference && method) {
+  state = 'pledge';
+}
+const bank = s.donate?.bank, momo = s.donate?.momo;
+---
+<Site title="Thank you" noindex>
+  <section class="section thanks">
+    <div class="narrow">
+      {state === 'failed' ? (
+        <>
+          <h1>Your payment didn’t go through.</h1>
+          <p class="lede">No money was taken. You can try again, or choose another way to give.</p>
+          <a class="btn" href="/donate">Try again</a>
+        </>
+      ) : (
+        <>
+          <span class="mark" aria-hidden="true"><Icon name="heart" size={34} /></span>
+          <h1>{state === 'paid' ? 'Thank you. Your gift is on its way.' : state === 'pledge' ? 'Thank you for your pledge.' : 'Thank you for giving.'}</h1>
+          <p class="lede">
+            {state === 'paid' && `We received your donation of ${cedi(amount)}. A receipt is on its way to your inbox.`}
+            {state === 'pending' && 'Your payment is still being confirmed. You’ll get an email receipt as soon as it completes.'}
+            {state === 'pledge' && method === 'paypal' && `Complete your ${amount ? cedi(amount) + ' ' : ''}gift on PayPal. We’ve also emailed you the link.`}
+            {state === 'pledge' && method === 'bank' && `Use the details below to send your ${amount ? cedi(amount) + ' ' : ''}gift. We’ve emailed them to you too.`}
+            {state === 'pledge' && (method === 'momo' || method === 'card') && 'Online checkout is being connected. We’ve recorded your pledge and will email you how to complete it.'}
+            {state === 'none' && 'Every gift helps a young person in Ghana learn, eat well and grow.'}
+          </p>
+          {reference && <p class="ref">Your reference: <strong>{reference}</strong></p>}
+
+          {state === 'pledge' && method === 'paypal' && s.donate?.paypalLink && (
+            <a class="btn btn-blue" href={s.donate.paypalLink} target="_blank" rel="noopener">Continue to PayPal</a>
+          )}
+          {state === 'pledge' && method === 'bank' && (
+            <dl class="details">
+              {bank?.account && <><dt>Bank</dt><dd>{bank.name}</dd><dt>Account name</dt><dd>{bank.accountName}</dd><dt>Account number</dt><dd>{bank.account}</dd></>}
+              {momo?.number && <><dt>MoMo number</dt><dd>{momo.number}</dd><dt>Name</dt><dd>{momo.name}</dd><dt>Network</dt><dd>{momo.network}</dd></>}
+              {reference && <><dt>Reference</dt><dd>{reference}</dd></>}
+            </dl>
+          )}
+          <div class="next">
+            <a class="btn btn-dark" href="/projects">See the projects you support</a>
+            <a class="btn btn-line" href={`https://wa.me/?text=${encodeURIComponent('I just gave to the Oscar Wizzy Foundation. Join me: ' + new URL('/donate', Astro.site).href)}`} target="_blank" rel="noopener">Share on WhatsApp</a>
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+</Site>
+<style>
+  .thanks { text-align: center; background: linear-gradient(var(--sky), #fff); }
+  .mark { display: inline-grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--sun); color: var(--river); margin-bottom: 1.5rem; }
+  h1 { font-size: var(--t-3xl); margin-inline: auto; }
+  .lede { margin: 1.25rem auto 1.5rem; }
+  .ref { color: var(--ink-2); margin-bottom: 2rem; }
+  .details { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.5rem; text-align: left; max-width: 26rem; margin: 0 auto 2rem; padding: 1.25rem 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
+  .details dt { color: var(--ink-2); }
+  .details dd { margin: 0; font-weight: 700; color: var(--river); }
+  .next { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1rem; }
+</style>

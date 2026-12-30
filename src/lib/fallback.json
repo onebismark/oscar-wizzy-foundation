@@ -1,0 +1,229 @@
+{
+ "settings": {
+  "hero": {
+   "image": "/images/feeding-children.jpg",
+   "title": "Every young person deserves a fair start.",
+   "eyebrow": "Ghana & the diaspora · Since 2023",
+   "subtitle": "We feed, mentor and educate children and young people across Ghana — and build the communities they grow up in."
+  },
+  "name": "Oscar Wizzy Foundation",
+  "email": "hello@oscarwizzyfoundation.org",
+  "phone": "",
+  "stats": [
+   {
+    "label": "Youth reached",
+    "value": "2,400+"
+   },
+   {
+    "label": "Communities served",
+    "value": "18"
+   },
+   {
+    "label": "Scholarships funded",
+    "value": "120"
+   },
+   {
+    "label": "Volunteers & partners",
+    "value": "30+"
+   }
+  ],
+  "video": {
+   "src": "",
+   "poster": "/videos/event-poster.jpg"
+  },
+  "donate": {
+   "bank": {
+    "name": "",
+    "account": "",
+    "accountName": ""
+   },
+   "momo": {
+    "name": "",
+    "number": "",
+    "network": ""
+   },
+   "amounts": [
+    50,
+    100,
+    250,
+    500,
+    1000
+   ],
+   "paypalLink": ""
+  },
+  "linkHub": "https://oscarwizzy.bio.link/",
+  "socials": {
+   "x": "",
+   "tiktok": "",
+   "youtube": "",
+   "facebook": "",
+   "instagram": ""
+  },
+  "tagline": "Shining hope, transforming lives.",
+  "location": "Accra, Ghana",
+  "partners": [
+   "Tricia's Foundation",
+   "EACF GH",
+   "Community Partners",
+   "Local Volunteers",
+   "Diaspora Supporters"
+  ],
+  "whatsapp": "",
+  "description": "The Oscar Wizzy Foundation is a charity NGO advancing youth empowerment, education and community development across Ghana and the diaspora."
+ },
+ "projects": [
+  {
+   "id": "054be09a-c13b-4398-8ee2-229c2388bd3e",
+   "slug": "community-feeding-outreach",
+   "title": "Community Feeding Outreach",
+   "category": "Community Development",
+   "status": "active",
+   "summary": "Cooking and serving warm, nutritious meals to children and the less-privileged at our community outreach days.",
+   "body": "Hunger makes everything harder — learning, playing, simply getting through the day. At our community outreach days, volunteers cook and serve warm, nutritious meals to children and families who need them most.\n\n## What your support does\n\n- Buys ingredients for hot meals at each outreach\n- Provides drinking water and fruit for children\n- Covers cooking equipment, transport and logistics\n- Brings volunteers together to serve with dignity and care",
+   "image_url": "/images/feeding-children.jpg",
+   "raised": 41500,
+   "goal": 60000,
+   "location": "Ghana",
+   "featured": true,
+   "sort": 1
+  },
+  {
+   "id": "d523ad52-f3c1-4b2f-8915-2622038844f3",
+   "slug": "youth-fun-and-games-day",
+   "title": "Youth Fun & Games Day",
+   "category": "Youth Empowerment",
+   "status": "active",
+   "summary": "Games, mentorship and encouragement that bring young people together and build confidence and belonging.",
+   "body": "Play is powerful. Our fun and games days bring young people together for sport, games and mentorship in a safe, joyful space — building confidence, friendships and a sense of belonging.\n\n## What your support does\n\n- Equipment, prizes and refreshments for each event\n- Mentors and role models who show up for young people\n- Safe, supervised spaces for children to play and grow",
+   "image_url": "/images/fun-day-games.jpg",
+   "raised": 18750,
+   "goal": 45000,
+   "location": "Ghana",
+   "featured": true,
+   "sort": 2
+  },
+  {
+   "id": "16d168e6-d6de-4f78-9ed7-452c8547a781",
+   "slug": "relief-and-donation-drive",
+   "title": "Relief & Donation Drive",
+   "category": "Community Development",
+   "status": "completed",
+   "summary": "Food, drinks and essential supplies distributed to families in need across the community.",
+   "body": "Thanks to our donors and partners, we distributed food, drinks and essential supplies to families in need across the community.\n\nThis drive is complete — thank you to everyone who gave, packed and delivered.",
+   "image_url": "/images/donation-supplies.jpg",
+   "raised": 35000,
+   "goal": 35000,
+   "location": "Ghana",
+   "featured": true,
+   "sort": 3
+  }
+ ],
+ "news": [
+  {
+   "id": "f9990fba-a5c7-4cfa-a2a9-12753d7f5683",
+   "slug": "community-feeding-outreach-brings-warm-meals",
+   "title": "Community feeding outreach brings warm meals to children",
+   "category": "Community",
+   "excerpt": "Volunteers cooked and served nutritious meals to children and families at our latest community outreach day.",
+   "body": "Our latest community outreach day brought volunteers, partners and neighbours together to cook and serve warm, nutritious meals to children and families.\n\nBeyond the food, it was a day of conversation, encouragement and joy. Thank you to every volunteer and donor who made it possible.",
+   "cover_url": "/images/feeding-children.jpg",
+   "published_at": "2026-11-20"
+  },
+  {
+   "id": "15a520ef-fea4-4d75-aebc-8010e7e56568",
+   "slug": "fun-day-games-spark-joy",
+   "title": "Fun day games spark joy and confidence in young people",
+   "category": "Youth",
+   "excerpt": "Games, laughter and encouragement helped young people build confidence and a real sense of belonging.",
+   "body": "From relay races to team challenges, our fun and games day gave young people space to play, compete and cheer each other on.\n\nMentors were on hand throughout, and many young people left with new friends and new confidence.",
+   "cover_url": "/images/fun-day-games.jpg",
+   "published_at": "2026-10-18"
+  },
+  {
+   "id": "38339446-1aa7-47ca-8e77-e0e96be813cb",
+   "slug": "relief-donation-drive-supports-families",
+   "title": "Relief & donation drive supports families in need",
+   "category": "Outreach",
+   "excerpt": "Food, drinks and essential supplies were distributed to families across the community.",
+   "body": "Our relief and donation drive delivered food, drinks and essential supplies to families across the community.\n\nThe drive is now complete. Thank you to our partners and donors for standing with us.",
+   "cover_url": "/images/donation-supplies.jpg",
+   "published_at": "2026-09-05"
+  }
+ ],
+ "gallery": [
+  {
+   "id": "3849afb5-cb76-4ef3-88ac-c040d673e26e",
+   "image_url": "/images/community-group.jpg",
+   "caption": "Our community, all together",
+   "alt": "Volunteers, staff and community members gathered for a group photo",
+   "wide": true,
+   "sort": 1
+  },
+  {
+   "id": "1c80de29-0d6c-442c-b5bb-46519b7c27ca",
+   "image_url": "/images/feeding-children.jpg",
+   "caption": "Serving warm meals to children",
+   "alt": "Volunteers serving food to children at an outreach",
+   "wide": false,
+   "sort": 2
+  },
+  {
+   "id": "6edd2a2c-226b-47c3-9042-d65970f2ba8c",
+   "image_url": "/images/fun-day-games.jpg",
+   "caption": "Fun & games day",
+   "alt": "Young people playing games at a youth fun day",
+   "wide": false,
+   "sort": 3
+  },
+  {
+   "id": "ed9dfb18-480b-4120-9ba1-4177753b4951",
+   "image_url": "/images/volunteer-serving.jpg",
+   "caption": "Volunteers in action",
+   "alt": "A volunteer serving food",
+   "wide": false,
+   "sort": 4
+  },
+  {
+   "id": "f9e52735-f216-4471-b2cd-b6e06ad31a6e",
+   "image_url": "/images/donation-supplies.jpg",
+   "caption": "Relief & donation drive",
+   "alt": "Donated food and supplies ready for distribution",
+   "wide": false,
+   "sort": 5
+  },
+  {
+   "id": "2bbbf29c-7dc5-4015-888a-0d6cbd6175c9",
+   "image_url": "/images/volunteers-team.jpg",
+   "caption": "Our volunteer team",
+   "alt": "The volunteer team together",
+   "wide": false,
+   "sort": 6
+  },
+  {
+   "id": "99d14382-da0d-4b9e-b63d-f7f537fe0bfa",
+   "image_url": "/images/partnership-team.jpg",
+   "caption": "Partnering for impact",
+   "alt": "Foundation team with partners",
+   "wide": false,
+   "sort": 7
+  },
+  {
+   "id": "1845cac1-af58-4438-81b0-11f7abba9704",
+   "image_url": "/images/volunteers-pair.jpg",
+   "caption": "Shining hope together",
+   "alt": "Two volunteers smiling",
+   "wide": false,
+   "sort": 8
+  }
+ ],
+ "team": [
+  {
+   "id": "bff9ad79-14b4-4323-a25e-f59c89b1cda2",
+   "name": "Oscar Wizzy",
+   "role": "Founder",
+   "photo_url": null,
+   "bio": "Ghanaian creator who founded the Oscar Wizzy Foundation in 2023 to turn the reach of his platform into real change at home.",
+   "sort": 1
+  }
+ ]
+}

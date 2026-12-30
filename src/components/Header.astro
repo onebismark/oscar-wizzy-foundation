@@ -1,20 +1,80 @@
 ---
+import Icon from './Icon.astro';
 const nav = [
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
-  { href: '/gallery', label: 'Gallery' },
   { href: '/news', label: 'News' },
-  { href: '/get-involved', label: 'Get Involved' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/get-involved', label: 'Get involved' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => path === href || path.startsWith(href + '/') ||
-  (href === '/get-involved' && ['/volunteer', '/partnership', '/contact'].includes(path));
+const on = (href: string) =>
+  path === href || path.startsWith(href + '/') ||
+  (href === '/get-involved' && ['/volunteer', '/partner', '/contact'].includes(path));
 ---
-<header data-site-header class="sticky top-0 z-50 transition-all duration-300 border-b border-transparent bg-background/60 backdrop-blur-sm"><div class="container-page flex h-16 items-center justify-between gap-4"><a aria-label="Oscar Wizzy Foundation home" class="shrink-0" href="/"><span class="inline-flex items-center gap-2.5"><img alt="Oscar Wizzy Foundation" class="select-none object-contain h-11 w-11" draggable="false" height="44" src="/logo-mark.png" width="44"/><span class="flex flex-col leading-none"><span class="font-display text-base font-bold tracking-tight text-navy-deep">Oscar Wizzy</span><span class="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-royal">Foundation</span></span></span></a><nav class="hidden items-center gap-0.5 lg:flex">{nav.map((item) => { const on = isActive(item.href); return (<a href={item.href} aria-current={on ? "page" : undefined} class={on ? "group relative rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:text-navy text-navy" : "group relative rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-navy"}>{item.label}<span class={on ? "absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-gradient-gold transition-transform duration-300 scale-x-100" : "absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-gradient-gold transition-transform duration-300 scale-x-0 group-hover:scale-x-100"}></span></a>); })}</nav><div class="hidden items-center gap-2 lg:flex"><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-primary/90 h-10 px-4 py-2 lift rounded-full bg-gradient-gold font-semibold text-navy-deep shadow-gold hover:opacity-95" href="/donate"><svg class="lucide lucide-heart mr-1.5 h-4 w-4 fill-navy-deep" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>Donate</a></div><button aria-expanded="false" aria-label="Toggle menu" class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-navy lg:hidden" data-menu-toggle="" type="button"><svg class="lucide lucide-menu h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div>
-  <div class="owf-mobile lg:hidden" data-mobile-menu hidden>
-    <nav class="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
-      {nav.map((item) => (<a href={item.href} aria-current={isActive(item.href) ? "page" : undefined} class:list={["owf-mobile-link", { "is-active": isActive(item.href) }]}>{item.label}</a>))}
-      <a href="/donate" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-primary/90 h-10 px-4 py-2 lift rounded-full bg-gradient-gold font-semibold text-navy-deep shadow-gold hover:opacity-95 mt-3 w-full">Donate</a>
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Oscar Wizzy Foundation, home">
+      <img src="/logo-mark.png" alt="" width="48" height="48" />
+      <span>Oscar Wizzy<small>Foundation</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
+    <a class="btn btn-sm donate" href="/donate"><Icon name="heart" />Donate</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>
+      <span class="sr-only">Menu</span><Icon name="menu" size={24} class="i-open" /><Icon name="close" size={24} class="i-close" />
+    </button>
   </div>
+  <nav id="mobile-nav" class="mobile" aria-label="Mobile" hidden>
+    <div class="wrap">
+      {nav.map((n) => <a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Contact</a>
+      <a class="btn" href="/donate"><Icon name="heart" />Donate</a>
+    </div>
+  </nav>
 </header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / .9); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .site-header.scrolled { border-bottom-color: var(--line); }
+  .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 4.75rem; }
+  .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--river); margin-right: auto; }
+  .brand img { width: 48px; height: 48px; }
+  .brand span { font-family: var(--display); font-weight: 750; font-size: 1.2rem; line-height: 1; letter-spacing: -.02em; }
+  .brand small { display: block; font-family: var(--body); font-weight: 600; font-size: .78rem; letter-spacing: .02em; color: var(--blue-ink); margin-top: .2rem; }
+  .nav { display: flex; gap: .25rem; }
+  .nav a { position: relative; padding: .55rem .8rem; border-radius: .6rem; font-weight: 600; font-size: var(--t-sm); color: var(--ink-2); text-decoration: none; }
+  .nav a:hover { color: var(--river); background: var(--sky); }
+  .nav a[aria-current='page'] { color: var(--river); }
+  .nav a[aria-current='page']::after { content: ''; position: absolute; left: .8rem; right: .8rem; bottom: .2rem; height: 3px; border-radius: 3px; background: var(--sun); }
+  .menu { display: none; padding: .5rem; border: 0; background: none; color: var(--river); cursor: pointer; border-radius: .6rem; }
+  .menu :global(.i-close) { display: none; }
+  .mobile { border-top: 1px solid var(--line); background: #fff; }
+  .mobile .wrap { display: grid; gap: .15rem; padding-block: .75rem 1.25rem; }
+  .mobile a:not(.btn) { padding: .85rem .5rem; font-family: var(--display); font-size: 1.35rem; font-weight: 650; color: var(--river); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .mobile a[aria-current='page'] { color: var(--blue-ink); }
+  .mobile .btn { margin-top: 1rem; }
+  @media (max-width: 960px) {
+    .nav, .donate { display: none; }
+    .menu { display: inline-flex; }
+    .site-header[data-open] .menu :global(.i-open) { display: none; }
+    .site-header[data-open] .menu :global(.i-close) { display: block; }
+  }
+  @media (min-width: 961px) { .mobile { display: none !important; } }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const btn = header.querySelector<HTMLButtonElement>('[data-menu]')!;
+  const panel = header.querySelector<HTMLElement>('#mobile-nav')!;
+  const setOpen = (open: boolean) => {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    header.toggleAttribute('data-open', open);
+  };
+  btn.addEventListener('click', () => setOpen(panel.hidden !== false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); } });
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>

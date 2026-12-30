@@ -1,0 +1,64 @@
+---
+import Site from '../../layouts/Site.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import Funding from '../../components/Funding.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProject, getProjects } from '../../lib/data';
+import { isDone, md } from '../../lib/format';
+const p = await getProject(Astro.params.slug!);
+if (!p) { Astro.response.status = 404; return Astro.rewrite('/404'); }
+const done = isDone(p);
+const others = (await getProjects()).filter((x) => x.slug !== p.slug).slice(0, 2);
+---
+<Site title={p.title} description={p.summary} image={p.image_url}>
+  <article>
+    <header class="top">
+      <div class="wrap grid">
+        <div>
+          <a class="back link-arrow" href="/projects"><Icon name="arrow-left" size={18} />All projects</a>
+          <span class:list={['tag', done ? 'done' : 'live']}>{done ? 'Completed' : p.category}</span>
+          <h1>{p.title}</h1>
+          <p class="lede">{p.summary}</p>
+        </div>
+        <aside class="give">
+          <Funding p={p} />
+          <p class="where"><Icon name="pin" size={16} />{p.location}</p>
+          {done ? (
+            <>
+              <p>This project reached its goal. Thank you to everyone who gave.</p>
+              <a class="btn btn-blue" href="/projects">Support an active project</a>
+            </>
+          ) : (
+            <a class="btn" href={`/donate?project=${encodeURIComponent(p.slug)}`}><Icon name="heart" />Give to this project</a>
+          )}
+        </aside>
+      </div>
+    </header>
+    {p.image_url && <div class="wrap"><div class="photo hero-photo"><Img url={p.image_url} alt={p.title} width={1600} height={900} eager /></div></div>}
+    <div class="narrow prose body" set:html={md(p.body)} />
+  </article>
+  {others.length > 0 && (
+    <section class="section tint more">
+      <div class="wrap">
+        <h2>More projects</h2>
+        <div class="others">{others.map((o) => <ProjectCard p={o} />)}</div>
+      </div>
+    </section>
+  )}
+</Site>
+<style>
+  .top { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem 4rem; align-items: end; }
+  .back { margin-bottom: 1.5rem; }
+  .tag { margin-bottom: 1rem; }
+  h1 { font-size: var(--t-3xl); }
+  .lede { margin-top: 1rem; }
+  .give { display: grid; gap: 1rem; padding: 1.5rem; border-radius: 1.25rem; background: var(--sky); }
+  .give p { color: var(--ink-2); font-size: var(--t-sm); }
+  .where { display: flex; gap: .35rem; align-items: center; }
+  .hero-photo { aspect-ratio: 16 / 8; }
+  .body { padding-block: clamp(2.5rem, 6vw, 4rem) var(--space); }
+  .others { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+  @media (max-width: 860px) { .grid, .others { grid-template-columns: 1fr; } .hero-photo { aspect-ratio: 4 / 3; } }
+</style>

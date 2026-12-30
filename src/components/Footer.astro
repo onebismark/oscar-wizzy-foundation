@@ -1,4 +1,95 @@
 ---
-import settings from '../data/settings.json';
+import Icon from './Icon.astro';
+import type { Settings } from '../lib/types';
+interface Props { settings: Settings }
+const { settings: s } = Astro.props;
+const socials = (Object.entries(s.socials ?? {}) as [string, string][]).filter(([, u]) => u);
+const year = new Date().getFullYear();
 ---
-<footer class="relative mt-24 bg-gradient-navy text-white/80"><div class="h-1 w-full bg-gradient-gold"></div><div class="border-b border-white/10"><div class="container-page grid items-center gap-6 py-10 md:grid-cols-[1.2fr_1fr]"><div><h3 class="font-display text-2xl font-bold text-white">Stay in the loop</h3><p class="mt-1.5 text-sm text-white/65">Get project updates and impact stories. No spam, just good news.</p></div><form action="/api/contact" class="flex w-full gap-2" data-owf-form="subscribe" method="post"><input name="type" type="hidden" value="newsletter"/><input name="name" type="hidden" value="Newsletter subscriber"/><input name="message" type="hidden" value="Please add me to the newsletter."/><input class="h-11 w-full rounded-full border border-white/15 bg-white/10 px-5 text-sm text-white placeholder:text-white/40 focus:border-gold focus:outline-none" name="email" placeholder="you@email.com" required="" type="email"/><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-primary/90 py-2 h-11 shrink-0 rounded-full bg-gradient-gold px-5 font-semibold text-navy-deep shadow-gold hover:opacity-95" type="submit"><svg class="lucide lucide-send mr-1.5 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>Subscribe</button></form></div></div><div class="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4"><div class="lg:col-span-1"><div class="flex items-center gap-2.5"><img alt="Oscar Wizzy Foundation" class="select-none object-contain h-11 w-11" draggable="false" height="44" src="/logo-mark.png" width="44"/><div class="flex flex-col leading-none"><span class="font-display text-lg font-bold text-white">Oscar Wizzy Foundation</span><span class="mt-1 text-xs font-medium italic text-gold-soft">Shining hope, transforming lives.</span></div></div><p class="mt-4 max-w-xs text-sm leading-relaxed text-white/70">A charity NGO advancing youth empowerment, education, and community development across Ghana and the diaspora.</p><div class="mt-5 flex gap-2"><a aria-label="Facebook" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-gradient-gold hover:text-navy-deep" href={settings.socials.facebook || settings.linkHub} rel="noreferrer" target="_blank"><svg class="lucide lucide-facebook h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a><a aria-label="Instagram" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-gradient-gold hover:text-navy-deep" href={settings.socials.instagram || settings.linkHub} rel="noreferrer" target="_blank"><svg class="lucide lucide-instagram h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a aria-label="YouTube" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-gradient-gold hover:text-navy-deep" href={settings.socials.youtube || settings.linkHub} rel="noreferrer" target="_blank"><svg class="lucide lucide-youtube h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg></a><a aria-label="X" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-gradient-gold hover:text-navy-deep" href={settings.socials.x || settings.linkHub} rel="noreferrer" target="_blank"><svg class="lucide lucide-twitter h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></a></div></div><div><h3 class="text-sm font-semibold uppercase tracking-wider text-gold-soft">Explore</h3><ul class="mt-4 space-y-2.5 text-sm"><li><a class="text-white/70 transition-colors hover:text-white" href="/about">About</a></li><li><a class="text-white/70 transition-colors hover:text-white" href="/projects">Projects</a></li><li><a class="text-white/70 transition-colors hover:text-white" href="/gallery">Gallery</a></li><li><a class="text-white/70 transition-colors hover:text-white" href="/news">News</a></li><li><a class="text-white/70 transition-colors hover:text-white" href="/get-involved">Get Involved</a></li></ul></div><div><h3 class="text-sm font-semibold uppercase tracking-wider text-gold-soft">Connect</h3><ul class="mt-4 space-y-3 text-sm"><li class="flex items-center gap-2.5"><svg class="lucide lucide-mail h-4 w-4 text-gold" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><a class="text-white/70 hover:text-white" href={`mailto:${settings.email}`}>{settings.email}</a></li><li class="flex items-center gap-2.5"><svg class="lucide lucide-map-pin h-4 w-4 text-gold" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="text-white/70">{settings.location}</span></li><li class="flex items-center gap-2.5"><svg class="lucide lucide-link h-4 w-4 text-gold" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><a class="text-white/70 hover:text-white" href={settings.linkHub} rel="noreferrer" target="_blank">All our links</a></li></ul></div><div><h3 class="text-sm font-semibold uppercase tracking-wider text-gold-soft">Make an impact</h3><p class="mt-4 text-sm text-white/70">Your gift keeps a child in school and a community moving forward.</p><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-primary/90 h-10 px-4 py-2 lift mt-4 rounded-full bg-gradient-gold font-semibold text-navy-deep shadow-gold hover:opacity-95" href="/donate"><svg class="lucide lucide-heart mr-1.5 h-4 w-4 fill-navy-deep" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>Donate</a></div></div><div class="border-t border-white/10"><div class="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/55 sm:flex-row"><p>© {new Date().getFullYear()} Oscar Wizzy Foundation. All rights reserved.</p><p>Youth empowerment · Education · Community development</p></div></div></footer>
+<footer class="site-footer">
+  <div class="wrap news">
+    <div>
+      <h2>Stories from the field, once a month.</h2>
+      <p>Outreach photos, project updates and where your gifts went. Unsubscribe any time.</p>
+    </div>
+    <form class="subscribe" data-form="newsletter" novalidate>
+      <label class="sr-only" for="nl-email">Email address</label>
+      <input id="nl-email" class="input" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+      <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
+      <button class="btn" type="submit"><Icon name="send" />Subscribe</button>
+      <p class="status" role="status" data-status></p>
+    </form>
+  </div>
+
+  <div class="wrap cols">
+    <div class="about">
+      <a class="brand" href="/"><img src="/logo-mark.png" alt="" width="56" height="56" loading="lazy" /><span>Oscar Wizzy Foundation</span></a>
+      <p>{s.tagline} A charity NGO advancing youth empowerment, education and community development across Ghana and the diaspora.</p>
+      {socials.length > 0 && (
+        <ul class="socials">
+          {socials.map(([k, u]) => <li><a href={u} target="_blank" rel="noopener" aria-label={k}><Icon name={k} size={18} /></a></li>)}
+        </ul>
+      )}
+    </div>
+    <nav aria-label="Footer">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/about">About us</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/news">News</a></li>
+        <li><a href="/gallery">Gallery</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Take part">
+      <h3>Take part</h3>
+      <ul>
+        <li><a href="/donate">Donate</a></li>
+        <li><a href="/volunteer">Volunteer</a></li>
+        <li><a href="/partner">Partner with us</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>Reach us</h3>
+      <ul class="contact">
+        {s.email && <li><Icon name="mail" size={18} /><a href={`mailto:${s.email}`}>{s.email}</a></li>}
+        {s.phone && <li><Icon name="phone" size={18} /><a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a></li>}
+        {s.location && <li><Icon name="pin" size={18} /><span>{s.location}</span></li>}
+        {s.linkHub && <li><Icon name="link" size={18} /><a href={s.linkHub} target="_blank" rel="noopener">All our links</a></li>}
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap legal">
+    <p>© {year} Oscar Wizzy Foundation</p>
+    <p><a href="/privacy">Privacy</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--river); color: #b9cfdc; font-size: var(--t-sm); }
+  .site-footer a { color: #e4eef4; text-decoration: none; }
+  .site-footer a:hover { color: var(--sun); }
+  .news { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4rem; align-items: center; padding-block: 3.5rem; border-bottom: 1px solid rgb(255 255 255 / .1); }
+  .news h2 { color: #fff; font-size: var(--t-2xl); margin-bottom: .5rem; }
+  .subscribe { display: grid; grid-template-columns: 1fr auto; gap: .6rem; }
+  .subscribe .input { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .18); color: #fff; }
+  .subscribe .input::placeholder { color: #8fadbe; }
+  .subscribe .status { grid-column: 1 / -1; }
+  .subscribe .status[data-kind='ok'] { color: #8fe0b2; }
+  .subscribe .status[data-kind='error'] { color: #ffb4ab; }
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 2.5rem; padding-block: 3.5rem; }
+  .brand { display: inline-flex; align-items: center; gap: .7rem; font-family: var(--display); font-size: 1.2rem; font-weight: 700; color: #fff !important; }
+  .brand img { background: #fff; border-radius: 50%; padding: 2px; }
+  .about p { margin-top: 1rem; max-width: 34ch; }
+  h3 { font-family: var(--body); font-size: var(--t-sm); font-weight: 700; color: #fff; margin-bottom: 1rem; letter-spacing: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .contact li { display: flex; gap: .6rem; align-items: center; }
+  .contact :global(svg) { color: var(--sun); flex: none; }
+  .socials { display: flex; gap: .5rem; margin-top: 1.25rem; }
+  .socials a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgb(255 255 255 / .08); }
+  .socials a:hover { background: var(--sun); color: var(--river); }
+  .legal { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem 1.75rem; border-top: 1px solid rgb(255 255 255 / .1); font-size: var(--t-xs); color: #8fadbe; }
+  @media (max-width: 900px) { .news { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } .subscribe { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,16 @@
+---
+import { cedi, pct, isDone } from '../lib/format';
+import type { Project } from '../lib/types';
+interface Props { p: Project }
+const { p } = Astro.props;
+const done = isDone(p);
+const percent = done ? 100 : pct(p.raised, p.goal);
+---
+{p.goal > 0 && (
+  <div class="funding">
+    <div class="row"><strong>{cedi(p.raised)}</strong><span>{done ? 'Goal reached' : `${percent}% of ${cedi(p.goal)}`}</span></div>
+    <div class:list={['meter', { done }]} role="progressbar" aria-label={`${p.title} funding`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={percent}>
+      <span style={`width:${percent}%`}></span>
+    </div>
+  </div>
+)}

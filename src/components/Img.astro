@@ -1,0 +1,10 @@
+---
+import { src, srcset } from '../lib/image';
+interface Props { url?: string | null; alt?: string; width?: number; height?: number; sizes?: string; eager?: boolean; class?: string; position?: string }
+const { url, alt = '', width = 1600, height = 1066, sizes = '100vw', eager = false, class: cls, position } = Astro.props;
+---
+{url && (
+  <img class={cls} src={src(url, width)} srcset={srcset(url, width)} sizes={sizes} alt={alt} width={width} height={height}
+    loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : 'auto'}
+    style={position ? `object-position:${position}` : undefined} />
+)}

@@ -1,145 +1,105 @@
 ---
-import '@fontsource-variable/fraunces/opsz.css';
-import '@fontsource-variable/plus-jakarta-sans/wght.css';
-import '../styles/original.css';
-import '../styles/extra.css';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/figtree/index.css';
+import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import settings from '../data/settings.json';
+import { getSettings } from '../lib/data';
 
-interface Props { title?: string; description?: string }
-const base = 'Oscar Wizzy Foundation — Empowering Youth, Building Communities';
-const { title, description = settings.description } = Astro.props;
-const fullTitle = title ? `${title} — Oscar Wizzy Foundation` : base;
+interface Props { title?: string; description?: string; image?: string | null; noindex?: boolean }
+const settings = await getSettings();
+const { title, description = settings.description, image, noindex = false } = Astro.props;
+const full = title ? `${title} | Oscar Wizzy Foundation` : 'Oscar Wizzy Foundation — Empowering youth, building communities';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = new URL('/og-image.png', Astro.site);
+const og = new URL(image || '/og-image.png', Astro.site);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'NGO', name: 'Oscar Wizzy Foundation', url: Astro.site?.href,
+  logo: new URL('/logo.png', Astro.site).href, description: settings.description, foundingDate: '2023',
+  areaServed: ['Ghana'], address: { '@type': 'PostalAddress', addressLocality: settings.location || 'Accra', addressCountry: 'GH' },
+  ...(settings.email ? { email: settings.email } : {}),
+  sameAs: [settings.linkHub, ...Object.values(settings.socials ?? {})].filter(Boolean),
+};
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-GH">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>{fullTitle}</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{full}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Oscar Wizzy Foundation" />
-    <meta name="theme-color" content="#021d32" />
     <link rel="canonical" href={canonical} />
-    <link rel="manifest" href="/manifest.json" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Oscar Wizzy Foundation" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-    <meta name="format-detection" content="telephone=no" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0b2a3c" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content="A charity NGO advancing youth empowerment, education, and community development across Ghana and the diaspora." />
+    <meta property="og:site_name" content="Oscar Wizzy Foundation" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title ?? 'Oscar Wizzy Foundation'} />
-    <meta name="twitter:description" content="Youth empowerment, education, and community development in Ghana and the diaspora." />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
-    <link rel="preload" href="/logo-mark.png" as="image" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <slot name="head" />
   </head>
   <body>
-    <div class="flex min-h-screen flex-col">
-      <div class="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-gradient-gold" aria-hidden="true" data-progress style="transform: scaleX(0);"></div>
-      <Header />
-      <slot />
-      <Footer />
-      <button type="button" aria-label="Back to top" data-back-to-top hidden class="fixed bottom-6 right-6 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-navy text-white shadow-navy ring-1 ring-white/10 transition-colors hover:bg-navy-deep"><svg class="lucide lucide-arrow-up h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button>
-    </div>
-    <div class="owf-toast" role="status" aria-live="polite" data-toast></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer settings={settings} />
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
 
     <script>
-      const header = document.querySelector<HTMLElement>('[data-site-header]');
-      const bar = document.querySelector<HTMLElement>('[data-progress]');
-      const top = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
-      const TOP = ['border-transparent', 'bg-background/60', 'backdrop-blur-sm'];
-      const SCROLLED = ['border-border/70', 'bg-background/85', 'shadow-soft', 'backdrop-blur-md'];
-      let ticking = false;
-      const onScroll = () => {
-        const y = window.scrollY;
-        const max = document.documentElement.scrollHeight - innerHeight;
-        if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-        if (header) {
-          const s = y > 8;
-          header.classList.remove(...(s ? TOP : SCROLLED));
-          header.classList.add(...(s ? SCROLLED : TOP));
-        }
-        if (top) top.hidden = y < 500;
-        ticking = false;
-      };
-      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-      onScroll();
-      top?.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
-
-      // Mobile menu
-      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-      const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
-      const icon = (open: boolean) => open
-        ? '<svg class="lucide lucide-x h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>'
-        : '<svg class="lucide lucide-menu h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>';
-      toggle?.addEventListener('click', () => {
-        const open = menu!.hidden;
-        menu!.hidden = !open;
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.innerHTML = icon(open);
-      });
-
-      // Entrance animations
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-
-      // Toast
+      // One handler for every form on the site: newsletter, volunteer, partner, contact.
       const toastEl = document.querySelector<HTMLElement>('[data-toast]')!;
-      let toastTimer: number | undefined;
-      (window as any).owfToast = (title: string, text = '', kind = 'ok') => {
-        toastEl.innerHTML = `<strong></strong><span></span>`;
-        toastEl.querySelector('strong')!.textContent = title;
-        toastEl.querySelector('span')!.textContent = text;
-        toastEl.dataset.kind = kind;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 5000);
+      let t: number | undefined;
+      function toast(title: string, text = '', kind: 'ok' | 'error' = 'ok') {
+        toastEl.replaceChildren(Object.assign(document.createElement('strong'), { textContent: title }), document.createTextNode(text));
+        toastEl.dataset.kind = kind; toastEl.classList.add('show');
+        clearTimeout(t); t = window.setTimeout(() => toastEl.classList.remove('show'), 5500);
+      }
+      (window as unknown as { owfToast: typeof toast }).owfToast = toast;
+
+      const done: Record<string, [string, string]> = {
+        newsletter: ['You’re subscribed', 'Thanks for joining. Our next update will land in your inbox.'],
+        volunteer: ['Application sent', 'Thank you for offering your time. We’ll be in touch within a week.'],
+        partner: ['Enquiry sent', 'Thank you. Our partnerships team will reply soon.'],
+        contact: ['Message sent', 'Thanks for writing. We usually reply within two working days.'],
       };
 
-      // Forms: volunteer, partnership, contact, newsletter
-      document.querySelectorAll<HTMLFormElement>('form[data-owf-form]').forEach((form) => {
+      document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
+          const kind = form.dataset.form!;
+          const status = form.querySelector<HTMLElement>('[data-status]');
           if (!form.checkValidity()) { form.reportValidity(); return; }
+          const fd = new FormData(form);
+          const body: Record<string, unknown> = {};
+          for (const [k, v] of fd.entries()) {
+            if (k in body) body[k] = ([] as unknown[]).concat(body[k], v); else body[k] = v;
+          }
+          if (form.querySelector('[name="interests"]') && !Array.isArray(body.interests)) body.interests = body.interests ? [body.interests] : [];
           const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
-          const data = new FormData(form);
-          if (!data.get('type')) data.set('type', form.dataset.owfForm || 'contact');
-          // Group ticked checkboxes into one readable field
-          const picks = [...form.querySelectorAll<HTMLInputElement>('.owf-check:checked')].map((c) => c.value);
-          if (picks.length) data.set('interests', picks.join(', '));
-          btn && (btn.disabled = true);
+          if (btn) btn.disabled = true;
+          if (status) { status.dataset.kind = ''; status.textContent = 'Sending…'; }
           try {
-            const res = await fetch('/api/contact', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+            const res = await fetch(`/api/forms/${kind}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
             const json = await res.json().catch(() => ({}));
-            if (res.ok) {
-              form.reset();
-              const msgs: Record<string, [string, string]> = {
-                newsletter: ['You’re subscribed!', 'Thanks for joining — impact stories are on their way.'],
-                volunteer: ['Application received', 'Thank you for offering your time. We’ll be in touch soon.'],
-                partnership: ['Enquiry sent', 'Thank you! Our partnerships team will reach out shortly.'],
-                contact: ['Message sent', 'Thanks for reaching out. We’ll get back to you soon.'],
-              };
-              const [t, d] = msgs[String(data.get('type'))] || msgs.contact;
-              (window as any).owfToast(t, d);
-            } else {
-              (window as any).owfToast('Something went wrong', json.error || 'Please try again in a moment.', 'error');
-            }
-          } catch {
-            (window as any).owfToast('Network error', 'Please check your connection and try again.', 'error');
-          } finally { btn && (btn.disabled = false); }
+            if (!res.ok) throw new Error(json.error || 'Something went wrong. Please try again.');
+            form.reset();
+            const [title, text] = done[kind] ?? done.contact;
+            if (status) { status.dataset.kind = 'ok'; status.textContent = title + '.'; }
+            toast(title, text);
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : 'Please try again.';
+            if (status) { status.dataset.kind = 'error'; status.textContent = msg; }
+            toast('Not sent', msg, 'error');
+          } finally { if (btn) btn.disabled = false; }
         });
       });
     </script>

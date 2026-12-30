@@ -1,6 +1,6 @@
 {
   "name": "oscar-wizzy-foundation",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Website and admin dashboard for the Oscar Wizzy Foundation",
@@ -8,14 +8,24 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "cms": "npx decap-server",
-    "astro": "astro"
+    "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/preact": "^6.1.7",
     "@astrojs/sitemap": "^3.7.7",
-    "@astrojs/vercel": "^12.0.0",
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
-    "astro": "^7.4.14"
+    "@astrojs/vercel": "^12.0.3",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "astro": "^7.5.5",
+    "marked": "^18.4.5",
+    "preact": "^11.3.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

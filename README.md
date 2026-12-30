@@ -1,76 +1,80 @@
-# Oscar Wizzy Foundation — website
+# Oscar Wizzy Foundation
 
-**Empowering Youth, Building Communities.** This is the website and admin dashboard for the Oscar Wizzy Foundation, a charity NGO working on youth empowerment, education and community development in Ghana and the diaspora.
+Website and admin dashboard for the [Oscar Wizzy Foundation](https://oscar-wizzy-fdn.vercel.app), a charity NGO advancing youth empowerment, education and community development across Ghana and the diaspora.
 
-Built with [Astro](https://astro.build) for speed. Every public page is static HTML with almost no JavaScript, and only the forms and the admin login run on the server. It's hosted on Vercel.
+**Stack:** Astro 7 (server-rendered with edge caching on Vercel) · Supabase (Postgres, Auth, Storage) · Paystack (Mobile Money and card) · Resend (email) · Preact (admin only).
+
+The public site ships almost no JavaScript, serves optimised AVIF/WebP images and caches every page at the edge for 60 seconds, so edits made in the admin go live within a minute with no redeploy.
 
 ## Pages
 
-Rebuilt to match the original site, using its own layout, styles, photos and copy.
-
-| Page | Path |
+| Path | What it is |
 | --- | --- |
-| Home | `/` |
-| About | `/about` |
-| Projects (filter by active or completed) | `/projects` |
-| Gallery (event video and photos) | `/gallery` |
-| News | `/news` |
-| Get involved | `/get-involved` |
-| Volunteer form | `/volunteer` |
-| Partnership form | `/partnership` |
-| Donate (one-time or monthly, MoMo, card, PayPal) | `/donate` |
-| Contact | `/contact` |
-| **Admin dashboard** | `/admin` |
-
-Content lives in `src/data/` (`projects.json`, `news.json`, `gallery.json`, `settings.json`), and you can edit all of it from the admin dashboard.
+| `/` | Home: hero, live fundraising, impact, projects, ways to help, news |
+| `/about` | Story, mission, vision, values, impact numbers, team |
+| `/projects`, `/projects/<slug>` | Projects with funding progress and a filter |
+| `/news`, `/news/<slug>` | Stories from the field |
+| `/gallery` | Photos with a full-screen viewer, plus an optional event video |
+| `/get-involved` | Volunteer, partner or give |
+| `/volunteer`, `/partner`, `/contact` | Forms saved to the database (and emailed to you) |
+| `/donate` | One-time or monthly gifts by Mobile Money, card, PayPal or transfer |
+| `/donate/thanks` | Payment confirmation and receipt |
+| `/privacy` | Privacy notice |
+| `/admin` | Admin dashboard |
 
 ## Admin dashboard (`/admin`)
 
-The dashboard runs on [Decap CMS](https://decapcms.org). People you allow can log in with GitHub and edit:
+- **Dashboard:** money raised (total and this month), new applications, unread messages, latest donations.
+- **Inbox:** donations, volunteers, partnerships, messages and newsletter subscribers. Search, filter by status, open any entry, change its status, reply by email, export to CSV.
+- **Website:** add, edit, hide or delete projects, news, gallery photos and team members. Upload photos straight from your phone (they're resized automatically).
+- **Site settings:** hero text and photo, contact details, social links, impact numbers, partners, donation amounts, PayPal and transfer details, gallery video.
+- **Team access:** give or remove dashboard access by email.
 
-- Projects, with fundraising progress and whether each shows on the home page
-- News & updates
-- Gallery photos and the event highlight video
-- Site settings: email, location, link hub, social links, impact numbers, partner names and donation links (Paystack and PayPal)
+**Signing in for the first time:** open `/admin`, choose **First time? Create your account**, use an email on the access list, then confirm it from your inbox. Only confirmed emails on the list can see any data. That's enforced by the database (row-level security), not just the page.
 
-Each save becomes a commit to this repo, and Vercel republishes the site in about a minute. Uploaded images go to `public/images/uploads/`.
+## Environment variables (Vercel → Settings → Environment Variables)
 
-### One-time setup (about 5 minutes)
+| Name | Required | What it's for |
+| --- | --- | --- |
+| `PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
+| `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Supabase publishable key (safe in the browser; RLS protects data) |
+| `DONATION_WEBHOOK_TOKEN` | For donations | Lets the server mark donations as paid. Its value is stored in the database (`private.secrets`) |
+| `PAYSTACK_SECRET_KEY` | For online giving | Paystack secret key. Without it, gifts are recorded as pledges |
+| `RESEND_API_KEY`, `NOTIFY_EMAIL`, `EMAIL_FROM` | Optional | Email alerts for new submissions and donor receipts |
+| `SITE_URL` | Optional | Your custom domain, e.g. `https://oscarwizzyfoundation.org` |
 
-1. On GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
-   - Homepage URL: `https://YOUR-SITE.vercel.app`
-   - Authorization callback URL: `https://YOUR-SITE.vercel.app/api/callback`
-2. Copy the **Client ID**, then generate a **Client secret** and copy that too.
-3. In Vercel, open **Project → Settings → Environment Variables** and add:
-   - `OAUTH_GITHUB_CLIENT_ID`
-   - `OAUTH_GITHUB_CLIENT_SECRET`
-4. Redeploy, open `/admin` and log in with GitHub.
+The site never shows an empty page: if the database is unreachable or not configured, it falls back to the content bundled in `src/lib/fallback.json`.
 
-Anyone with write access to this GitHub repo can use the dashboard, and nobody else can. To add editors, add them as collaborators on the repo.
+## Paystack setup
 
-## Forms (contact, volunteer, partner)
+1. Paystack → Settings → API Keys & Webhooks. Copy the **secret key** into `PAYSTACK_SECRET_KEY`.
+2. Set the **Webhook URL** to `https://<your-site>/api/paystack/webhook`.
+3. Redeploy. Mobile Money and card gifts now go through Paystack checkout; monthly gifts create a Paystack subscription. Paid donations appear in the admin automatically and donors get an email receipt.
 
-Submissions from the volunteer, partnership, contact, newsletter and donation forms are emailed to you through [Resend](https://resend.com), which has a free tier. Add these in Vercel:
+## Database
 
-- `RESEND_API_KEY`
-- `CONTACT_TO_EMAIL`: where messages should go (separate several addresses with commas)
-- `CONTACT_FROM_EMAIL` (optional): a sender on a domain you've verified in Resend
+The schema lives in `supabase/migrations/`: tables for content and submissions, row-level security on every table, a `media` storage bucket, and a token-guarded `confirm_donation()` function for payment webhooks.
 
-Until these are set, visitors see a message asking them to email you directly.
-
-## Run it locally
+## Development
 
 ```bash
 npm install
-npm run dev          # http://localhost:4321
-npm run cms          # in a second terminal: lets /admin edit your local files without logging in
+cp .env.example .env   # fill in the Supabase values
+npm run dev            # http://localhost:4321
+npm run check          # type-check
 npm run build
 ```
 
-## Donations
+## Project layout
 
-Add your Paystack payment page link (for Mobile Money and card) and your PayPal link in **Admin → Site settings → Donations**. The donate button sends the donor to the right checkout, and the donation details are emailed to you.
-
-## Event video
-
-The event highlight video (`public/videos/event-highlight.mp4`) wasn't part of the uploaded files. Upload it from **Admin → Website content → Gallery**, or add the file to `public/videos/`. Until then the gallery shows the video's poster image.
+```
+src/
+  pages/            public pages, /admin, and API routes (forms, donate, Paystack webhook)
+  components/       header, footer, cards, images, funding bar
+  layouts/Site.astro
+  lib/              data access with fallback, Paystack, email, formatting, image helpers
+  admin/            Preact admin app
+  styles/site.css   design system
+supabase/migrations/
+public/images/      foundation photos
+```

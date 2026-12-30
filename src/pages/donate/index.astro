@@ -1,0 +1,174 @@
+---
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import { getProjects, getSettings } from '../../lib/data';
+import { cedi, isDone } from '../../lib/format';
+
+const [s, projects] = await Promise.all([getSettings(), getProjects()]);
+const open = projects.filter((p) => !isDone(p));
+const amounts = s.donate?.amounts?.length ? s.donate.amounts : [50, 100, 250, 500, 1000];
+const def = amounts.includes(100) ? 100 : amounts[0];
+const online = Boolean(process.env.PAYSTACK_SECRET_KEY);
+const hasBank = Boolean(s.donate?.bank?.account || s.donate?.momo?.number);
+const impact: Record<number, string> = { 50: 'serves warm meals to several children', 100: 'feeds a family at an outreach', 250: 'funds a youth programme day', 500: 'stocks a relief pack drive', 1000: 'helps fund a whole community outreach' };
+---
+<Site title="Donate" description="Give once or monthly to the Oscar Wizzy Foundation by Mobile Money, card or PayPal.">
+  <section class="donate">
+    <div class="wrap grid">
+      <div class="side">
+        <h1>Your gift feeds, teaches and lifts.</h1>
+        <p class="lede">Every donation goes to feeding outreaches, youth programmes and community projects across Ghana. Give securely in under a minute.</p>
+        <div class="photo"><Img url="/images/feeding-children.jpg" alt="Volunteers serving meals to children" width={768} height={512} sizes="(max-width: 960px) 92vw, 38vw" /></div>
+        <ul class="trust">
+          <li><Icon name="shield" /><span>Card and Mobile Money payments are processed by Paystack. We never see your card details.</span></li>
+          <li><Icon name="check" /><span>You get an email receipt, and every gift is recorded.</span></li>
+        </ul>
+      </div>
+
+      <form class="panel form" data-donate novalidate>
+        <fieldset class="field">
+          <legend class="sr-only">How often</legend>
+          <div class="freq">
+            <label><input type="radio" name="frequency" value="one-time" checked /><span>Give once</span></label>
+            <label><input type="radio" name="frequency" value="monthly" /><span>Monthly</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Amount (GHS)</legend>
+          <div class="amounts">
+            {amounts.map((a) => (
+              <label class="amt"><input type="radio" name="preset" value={a} checked={a === def} /><span>{cedi(a)}</span></label>
+            ))}
+          </div>
+          <div class="custom"><span aria-hidden="true">₵</span><label class="sr-only" for="d-custom">Other amount</label><input id="d-custom" class="input" name="custom" type="number" inputmode="numeric" min="1" step="1" placeholder="Other amount" /></div>
+          <p class="impact" data-impact aria-live="polite">{impact[def] ? `${cedi(def)} ${impact[def]}.` : ''}</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="d-for">Give to</label>
+          <select id="d-for" name="designation">
+            <option value="">Where it’s needed most</option>
+            {open.map((p) => <option value={p.slug}>{p.title}</option>)}
+          </select>
+        </div>
+
+        <div class="two">
+          <div class="field"><label for="d-name">Full name</label><input id="d-name" name="name" autocomplete="name" required maxlength="160" /></div>
+          <div class="field"><label for="d-email">Email for your receipt</label><input id="d-email" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <div class="field"><label for="d-phone">Phone <span class="hint">(optional, for Mobile Money)</span></label><input id="d-phone" name="phone" type="tel" autocomplete="tel" placeholder="+233" maxlength="40" /></div>
+
+        <fieldset class="field">
+          <legend>Pay with</legend>
+          <div class="methods">
+            <label><input type="radio" name="method" value="momo" checked /><span><Icon name="phone2" /><b>Mobile Money</b><small>MTN, Telecel, AirtelTigo</small></span></label>
+            <label><input type="radio" name="method" value="card" /><span><Icon name="card" /><b>Card</b><small>Visa, Mastercard</small></span></label>
+            {s.donate?.paypalLink && <label><input type="radio" name="method" value="paypal" /><span><Icon name="globe" /><b>PayPal</b><small>For donors abroad</small></span></label>}
+            {hasBank && <label><input type="radio" name="method" value="bank" /><span><Icon name="bank" /><b>Bank or MoMo transfer</b><small>Pay directly</small></span></label>}
+          </div>
+        </fieldset>
+
+        <label class="check"><input type="checkbox" name="anonymous" value="yes" /><span>Keep my name private</span></label>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
+
+        <button class="btn submit" type="submit" data-submit><Icon name="heart" /><span data-label>Donate {cedi(def)}</span></button>
+        {!online && <p class="note">Online checkout is being connected. You can still give: we’ll record your pledge and email you how to complete it.</p>}
+        <p class="status" role="status" data-status></p>
+      </form>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .donate { padding-block: clamp(2.5rem, 6vw, 5rem) var(--space); background: linear-gradient(var(--sky) 0, #fff 24rem); }
+  .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  h1 { font-size: var(--t-3xl); }
+  .lede { margin: 1.1rem 0 2rem; }
+  .side .photo { aspect-ratio: 3 / 2; }
+  .trust { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: .9rem; font-size: var(--t-sm); color: var(--ink-2); }
+  .trust li { display: flex; gap: .7rem; align-items: flex-start; }
+  .trust :global(svg) { color: var(--leaf); flex: none; margin-top: .1rem; }
+  .panel { padding: clamp(1.5rem, 4vw, 2.5rem); background: #fff; border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: var(--shadow); gap: 1.5rem; }
+
+  .freq { display: inline-flex; padding: .3rem; border-radius: 99px; background: var(--sky); }
+  .freq label { position: relative; }
+  .freq input, .amt input, .methods input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .freq span { display: block; padding: .6rem 1.3rem; border-radius: 99px; font-weight: 700; font-size: var(--t-sm); color: var(--ink-2); }
+  .freq input:checked + span { background: var(--river); color: #fff; }
+  .freq input:focus-visible + span, .amt input:focus-visible + span, .methods input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+  .amounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: .6rem; }
+  .amt { position: relative; }
+  .amt span { display: grid; place-items: center; min-height: 3.4rem; border: 2px solid var(--line); border-radius: .9rem; font-family: var(--display); font-weight: 700; font-size: var(--t-lg); color: var(--river); transition: .15s; }
+  .amt input:checked + span { border-color: var(--sun); background: var(--sun-soft); }
+  .custom { position: relative; margin-top: .6rem; }
+  .custom > span { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; font-weight: 700; color: var(--river); }
+  .custom .input { padding-left: 2.1rem; }
+  .impact { margin-top: .6rem; min-height: 1.5em; font-size: var(--t-sm); color: var(--leaf); font-weight: 600; }
+
+  .methods { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .methods label { position: relative; }
+  .methods span { display: grid; grid-template-columns: auto 1fr; column-gap: .65rem; align-items: center; height: 100%; padding: .9rem 1rem; border: 2px solid var(--line); border-radius: .9rem; transition: .15s; }
+  .methods :global(svg) { grid-row: span 2; color: var(--blue); }
+  .methods b { font-size: var(--t-sm); color: var(--river); }
+  .methods small { font-size: var(--t-xs); color: var(--ink-2); }
+  .methods input:checked + span { border-color: var(--blue); background: #eaf4fb; }
+  @media (max-width: 480px) { .methods { grid-template-columns: 1fr; } }
+
+  .submit { width: 100%; min-height: 3.5rem; font-size: var(--t-lg); }
+  .note { font-size: var(--t-sm); color: var(--ink-2); padding: .85rem 1rem; border-radius: .8rem; background: var(--sun-soft); }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .side .photo, .trust { display: none; } }
+</style>
+
+<script define:vars={{ impact }}>
+  const form = document.querySelector('[data-donate]');
+  const custom = form.querySelector('[name=custom]');
+  const label = form.querySelector('[data-label]');
+  const impactEl = form.querySelector('[data-impact]');
+  const status = form.querySelector('[data-status]');
+  const btn = form.querySelector('[data-submit]');
+  const fmt = (n) => '₵' + Math.round(n).toLocaleString('en-US');
+
+  // Pre-select a project from ?project=slug (links from project pages)
+  const want = new URLSearchParams(location.search).get('project');
+  if (want) { const sel = form.querySelector('[name=designation]'); if ([...sel.options].some((o) => o.value === want)) sel.value = want; }
+
+  const amount = () => Number(custom.value) > 0 ? Math.floor(Number(custom.value)) : Number(form.querySelector('[name=preset]:checked')?.value || 0);
+  const render = () => {
+    const a = amount(), monthly = form.querySelector('[name=frequency]:checked').value === 'monthly';
+    label.textContent = a ? `Donate ${fmt(a)}${monthly ? ' a month' : ''}` : 'Donate';
+    impactEl.textContent = impact[a] ? `${fmt(a)} ${impact[a]}.` : '';
+  };
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'preset') custom.value = '';
+    render();
+  });
+  custom.addEventListener('input', () => {
+    if (custom.value) form.querySelectorAll('[name=preset]').forEach((r) => (r.checked = false));
+    render();
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const a = amount();
+    if (!a || a < 1) { status.dataset.kind = 'error'; status.textContent = 'Choose or enter an amount.'; custom.focus(); return; }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const fd = new FormData(form);
+    const body = {
+      amount: a, frequency: fd.get('frequency'), designation: fd.get('designation') || '', name: fd.get('name'),
+      email: fd.get('email'), phone: fd.get('phone') || '', method: fd.get('method'), anonymous: fd.get('anonymous') === 'yes', website: fd.get('website') || '',
+    };
+    btn.disabled = true; status.dataset.kind = ''; status.textContent = 'Preparing secure checkout…';
+    try {
+      const res = await fetch('/api/donate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || 'We couldn’t start your donation. Please try again.');
+      location.href = json.redirect;
+    } catch (err) {
+      status.dataset.kind = 'error'; status.textContent = err.message; btn.disabled = false;
+    }
+  });
+  render();
+</script>

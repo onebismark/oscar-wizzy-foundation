@@ -1,9 +1,48 @@
 ---
-// Rebuilt from the original oscar-wizzy-foundation.vercel.app markup.
 import Site from '../layouts/Site.astro';
-import settings from '../data/settings.json';
+import PageIntro from '../components/PageIntro.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+const ways = [
+  { href: '/volunteer', icon: 'hands', title: 'Volunteer', img: '/images/volunteer-serving.jpg', text: 'Give your time and skills on the ground or remotely: outreach days, mentoring, events, media and more.', cta: 'Apply to volunteer' },
+  { href: '/partner', icon: 'handshake', title: 'Partner', img: '/images/partnership-team.jpg', text: 'Organisations, schools and diaspora groups can co-create programmes, sponsor outreaches or give in kind.', cta: 'Become a partner' },
+  { href: '/donate', icon: 'heart', title: 'Give', img: '/images/donation-supplies.jpg', text: 'The fastest way to make a difference. Give once or monthly by Mobile Money, card or PayPal.', cta: 'Donate' },
+];
 ---
-<Site title="Get Involved">
-<main class="flex-1"><section class="relative overflow-hidden bg-gradient-navy text-white"><div class="pointer-events-none absolute inset-0 bg-hero-grid mask-fade-b opacity-70"></div><div class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl"></div><div class="container-page relative py-16 sm:py-20"><div class="animate-fade-up"><span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">Get involved</span><h1 class="mt-5 max-w-3xl text-balance font-display text-4xl font-bold leading-tight sm:text-5xl">There's a place for you here</h1><p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-white/75">Whether you give time, expertise, or partnership, you help a young person learn and a community grow. Here's how to join in.</p></div></div></section><section class="container-page relative z-10 -mt-12"><div class="mx-auto max-w-3xl"><figure class="overflow-hidden rounded-3xl border border-white/10 shadow-navy"><img alt="Oscar Wizzy Foundation volunteers and team" class="aspect-[3/2] w-full object-cover" height="1067" src="/images/get-involved.jpg" width="1600"/><figcaption class="bg-navy-deep px-5 py-3 text-center text-sm font-medium text-white/80">Our volunteers &amp; team, the heart of every outreach.</figcaption></figure></div></section><section class="container-page py-16"><div class="grid gap-6 md:grid-cols-3"><div class="h-full"><div class="card-elevated flex h-full flex-col p-7"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-gold text-navy-deep"><svg class="lucide lucide-hand-heart h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"></path><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"></path><path d="m2 15 6 6"></path><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"></path></svg></div><h3 class="mt-5 text-xl font-bold text-navy-deep">Volunteer</h3><p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Give your time and skills, on the ground or remotely. Join program days, mentorship, and outreach.</p><a class="inline-flex items-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 h-10 py-2 mt-5 justify-start rounded-full px-0 font-semibold text-royal hover:bg-transparent hover:text-navy" href="/volunteer">Volunteer with us<svg class="lucide lucide-arrow-right ml-1 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><div class="h-full"><div class="card-elevated flex h-full flex-col p-7"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-gold text-navy-deep"><svg class="lucide lucide-users h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><h3 class="mt-5 text-xl font-bold text-navy-deep">Partner</h3><p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Organizations, schools, and diaspora groups can partner with us to scale impact and co-create programs.</p><a class="inline-flex items-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 h-10 py-2 mt-5 justify-start rounded-full px-0 font-semibold text-royal hover:bg-transparent hover:text-navy" href="/partnership">Become a partner<svg class="lucide lucide-arrow-right ml-1 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><div class="h-full"><div class="card-elevated flex h-full flex-col p-7"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-gold text-navy-deep"><svg class="lucide lucide-mail h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></div><h3 class="mt-5 text-xl font-bold text-navy-deep">Contact</h3><p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Questions, media, or just want to learn more? Reach out and our team will get back to you.</p><a class="inline-flex items-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 h-10 py-2 mt-5 justify-start rounded-full px-0 font-semibold text-royal hover:bg-transparent hover:text-navy" href="/contact">Get in touch<svg class="lucide lucide-arrow-right ml-1 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div><div class="mt-14 rounded-3xl bg-gradient-navy px-8 py-12 text-center text-white"><h2 class="text-2xl font-bold sm:text-3xl">Prefer to give?</h2><p class="mx-auto mt-3 max-w-xl text-white/75">A donation is the fastest way to make an immediate difference.</p><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-primary/90 h-11 mt-6 rounded-full bg-gradient-gold px-7 font-semibold text-navy-deep shadow-gold hover:opacity-95" href="/donate"><svg class="lucide lucide-heart mr-1 h-5 w-5 fill-navy-deep" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>Donate now</a></div></section></main>
-
+<Site title="Get involved" description="Volunteer, partner or give with the Oscar Wizzy Foundation.">
+  <PageIntro title="There’s a place for you here." lede="Whether you give time, expertise or partnership, you help a young person learn and a community grow." />
+  <section class="section list">
+    <div class="wrap">
+      {ways.map((w, i) => (
+        <article class:list={['way', { flip: i % 2 === 1 }]}>
+          <div class="photo"><Img url={w.img} alt="" width={1080} height={720} sizes="(max-width: 860px) 92vw, 50vw" position={w.title === 'Partner' ? 'center 30%' : undefined} /></div>
+          <div class="copy">
+            <Icon name={w.icon} size={30} />
+            <h2>{w.title}</h2>
+            <p>{w.text}</p>
+            <a class="btn btn-dark" href={w.href}>{w.cta}</a>
+          </div>
+        </article>
+      ))}
+      <aside class="ask">
+        <h2>Questions first?</h2>
+        <p>Media requests, ideas or anything else, we’re happy to talk.</p>
+        <a class="btn btn-line" href="/contact">Contact us</a>
+      </aside>
+    </div>
+  </section>
 </Site>
+<style>
+  .list { padding-top: 2rem; }
+  .list .wrap { display: grid; gap: clamp(3rem, 7vw, 5rem); }
+  .way { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .way.flip .photo { order: 2; border-radius: .5rem 2.25rem 2.25rem 2.25rem; }
+  .photo { aspect-ratio: 3 / 2; }
+  .copy { display: grid; gap: 1rem; justify-items: start; max-width: 28rem; }
+  .copy :global(svg) { color: var(--sun-deep); }
+  .copy p { color: var(--ink-2); font-size: var(--t-lg); }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding: 2rem; border-radius: 1.25rem; background: var(--sky); }
+  .ask h2 { font-size: var(--t-xl); }
+  .ask p { color: var(--ink-2); flex: 1; min-width: 14rem; }
+  @media (max-width: 860px) { .way { grid-template-columns: 1fr; } .way.flip .photo { order: 0; } }
+</style>

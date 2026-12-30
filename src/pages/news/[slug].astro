@@ -1,0 +1,54 @@
+---
+import Site from '../../layouts/Site.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import { getNews, getPost } from '../../lib/data';
+import { longDate, md, readingTime } from '../../lib/format';
+const post = await getPost(Astro.params.slug!);
+if (!post) { Astro.response.status = 404; return Astro.rewrite('/404'); }
+const more = (await getNews(4)).filter((n) => n.slug !== post.slug).slice(0, 3);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const share = encodeURIComponent(url), text = encodeURIComponent(post.title);
+---
+<Site title={post.title} description={post.excerpt} image={post.cover_url}>
+  <article class="article">
+    <header class="narrow">
+      <a class="back link-arrow" href="/news"><Icon name="arrow-left" size={18} />All news</a>
+      <p class="meta"><time datetime={post.published_at}>{longDate(post.published_at)}</time> in {post.category}, {readingTime(post.body)} min read</p>
+      <h1>{post.title}</h1>
+      {post.excerpt && <p class="lede">{post.excerpt}</p>}
+    </header>
+    {post.cover_url && <div class="wrap"><div class="photo cover"><Img url={post.cover_url} alt="" width={1600} height={900} eager /></div></div>}
+    <div class="narrow prose body" set:html={md(post.body)} />
+    <div class="narrow share">
+      <span>Share this story</span>
+      <a href={`https://wa.me/?text=${text}%20${share}`} target="_blank" rel="noopener">WhatsApp</a>
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${share}`} target="_blank" rel="noopener">Facebook</a>
+      <a href={`https://x.com/intent/post?text=${text}&url=${share}`} target="_blank" rel="noopener">X</a>
+    </div>
+  </article>
+  {more.length > 0 && (
+    <section class="section tint">
+      <div class="wrap">
+        <h2>Keep reading</h2>
+        <ul class="more">{more.map((m) => <li><a href={`/news/${m.slug}`}><span>{longDate(m.published_at)}</span>{m.title}</a></li>)}</ul>
+      </div>
+    </section>
+  )}
+</Site>
+<style>
+  header { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem; }
+  .back { margin-bottom: 1.75rem; }
+  .meta { color: var(--ink-2); font-size: var(--t-sm); margin-bottom: 1rem; }
+  h1 { font-size: var(--t-3xl); }
+  .lede { margin-top: 1.25rem; }
+  .cover { aspect-ratio: 16 / 8; }
+  .body { padding-block: clamp(2.5rem, 6vw, 3.5rem) 2rem; }
+  .share { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; padding-block: 1.5rem var(--space); border-top: 1px solid var(--line); font-weight: 700; }
+  .share span { color: var(--ink-2); font-weight: 600; margin-right: .5rem; }
+  .more { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .more a { display: grid; gap: .4rem; padding: 1.25rem; height: 100%; background: #fff; border-radius: 1rem; font-family: var(--display); font-weight: 650; font-size: var(--t-lg); color: var(--river); text-decoration: none; line-height: 1.25; }
+  .more a:hover { color: var(--blue-ink); }
+  .more span { font-family: var(--body); font-weight: 500; font-size: var(--t-xs); color: var(--ink-2); }
+  @media (max-width: 860px) { .more { grid-template-columns: 1fr; } .cover { aspect-ratio: 4 / 3; } }
+</style>

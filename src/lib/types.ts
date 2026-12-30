@@ -1,0 +1,25 @@
+export interface Project {
+  id: string; slug: string; title: string; category: string; status: 'active' | 'completed';
+  summary: string; body: string; image_url: string | null; raised: number; goal: number;
+  location: string; featured: boolean; sort: number;
+}
+export interface NewsPost {
+  id: string; slug: string; title: string; category: string; excerpt: string; body: string;
+  cover_url: string | null; published_at: string;
+}
+export interface GalleryItem { id: string; image_url: string; caption: string; alt: string; wide: boolean; sort: number }
+export interface TeamMember { id: string; name: string; role: string; photo_url: string | null; bio: string; sort: number }
+export interface Settings {
+  name: string; tagline: string; description: string; email: string; phone: string; whatsapp: string;
+  location: string; linkHub: string;
+  socials: Record<'facebook' | 'instagram' | 'tiktok' | 'youtube' | 'x', string>;
+  hero: { eyebrow: string; title: string; subtitle: string; image: string };
+  stats: { value: string; label: string }[];
+  partners: string[];
+  donate: {
+    amounts: number[]; paypalLink: string;
+    bank: { name: string; account: string; accountName: string };
+    momo: { network: string; number: string; name: string };
+  };
+  video: { src: string; poster: string };
+}

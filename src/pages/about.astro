@@ -1,9 +1,111 @@
 ---
-// Rebuilt from the original oscar-wizzy-foundation.vercel.app markup.
 import Site from '../layouts/Site.astro';
-import settings from '../data/settings.json';
+import Img from '../components/Img.astro';
+import { getSettings, getTeam } from '../lib/data';
+const [s, team] = await Promise.all([getSettings(), getTeam()]);
+const values = [
+  { t: 'Integrity', d: 'Every cedi is used transparently and accounted for. Ask us anytime where your gift went.' },
+  { t: 'Empowerment', d: 'We equip young people to build their own futures, not just hand things out.' },
+  { t: 'Impact', d: 'We measure success by real change in real communities, and we report it.' },
+];
 ---
-<Site title="About">
-<main class="flex-1"><section class="relative overflow-hidden bg-gradient-navy text-white"><div class="pointer-events-none absolute inset-0 bg-hero-grid mask-fade-b opacity-70"></div><div class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl"></div><div class="container-page relative py-16 sm:py-20"><div class="animate-fade-up"><span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">About us</span><h1 class="mt-5 max-w-3xl text-balance font-display text-4xl font-bold leading-tight sm:text-5xl">Driven by community, focused on youth</h1><p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-white/75">The Oscar Wizzy Foundation works across Ghana and the diaspora to expand access to education, build practical skills, and strengthen the communities young people grow up in.</p></div></div></section><section class="container-page relative z-10 -mt-12"><div class="mx-auto max-w-3xl"><figure class="overflow-hidden rounded-3xl border border-white/10 shadow-navy"><img alt="The Oscar Wizzy Foundation community gathered together" class="aspect-[3/2] w-full object-cover" height="1067" src="/images/about-community.jpg" width="1600"/><figcaption class="bg-navy-deep px-5 py-3 text-center text-sm font-medium text-white/80">One community: staff, volunteers, and the people we serve.</figcaption></figure></div></section><section class="container-page py-20"><div class="grid gap-10 lg:grid-cols-2"><div class="card-elevated p-8"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-royal"><svg class="lucide lucide-target h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div><h2 class="mt-5 text-2xl font-bold text-navy-deep">Our mission</h2><p class="mt-3 leading-relaxed text-muted-foreground">To empower young people through education, skills development, and community programs that create lasting, measurable change.</p></div><div class="card-elevated p-8"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-royal"><svg class="lucide lucide-eye h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg></div><h2 class="mt-5 text-2xl font-bold text-navy-deep">Our vision</h2><p class="mt-3 leading-relaxed text-muted-foreground">A Ghana and diaspora community where every young person has the support, opportunity, and confidence to thrive and give back.</p></div></div><div class="mt-16"><h2 class="text-center text-3xl font-bold text-navy-deep">What we stand for</h2><div class="mt-10 grid gap-6 md:grid-cols-3"><div class="card-elevated p-6 text-center"><div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-gold text-navy-deep"><svg class="lucide lucide-shield-check h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></div><h3 class="mt-4 text-lg font-bold text-navy-deep">Integrity</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Every cedi and donation is used transparently and accountably.</p></div><div class="card-elevated p-6 text-center"><div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-gold text-navy-deep"><svg class="lucide lucide-rocket h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg></div><h3 class="mt-4 text-lg font-bold text-navy-deep">Empowerment</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">We equip people to build their own futures, not just give hand-outs.</p></div><div class="card-elevated p-6 text-center"><div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-gold text-navy-deep"><svg class="lucide lucide-target h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div><h3 class="mt-4 text-lg font-bold text-navy-deep">Impact</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">We measure success by real change in real communities.</p></div></div></div></section><section class="bg-secondary/50 py-16"><div class="container-page grid grid-cols-2 gap-6 lg:grid-cols-4">{settings.stats.map((s) => (<div class="text-center"><span class="font-display text-4xl font-bold text-royal">{s.value}</span><div class="mt-1 text-sm text-muted-foreground">{s.label}</div></div>))}</div></section></main>
+<Site title="About us" description="The Oscar Wizzy Foundation works across Ghana and the diaspora to expand access to education, build skills and strengthen communities.">
+  <section class="opening">
+    <div class="wrap grid">
+      <div>
+        <h1>Driven by community, focused on youth.</h1>
+        <p class="lede">The Oscar Wizzy Foundation works across Ghana and the diaspora to expand access to education, build practical skills and strengthen the communities young people grow up in.</p>
+      </div>
+      <div class="photo"><Img url="/images/about-community.jpg" alt="Foundation staff, volunteers and community members together" width={1080} height={720} sizes="(max-width: 860px) 92vw, 46vw" eager /></div>
+    </div>
+  </section>
 
+  <section class="section">
+    <div class="wrap story">
+      <h2>How it started</h2>
+      <div class="story-copy">
+        <p>The foundation was started in 2023 by Ghanaian creator Oscar Wizzy, who wanted to turn the reach of his platform into real change at home.</p>
+        <p>It began with outreach to children who needed a warm meal and someone in their corner. Today it brings together volunteers, partners and supporters across Ghana and the diaspora to run feeding outreaches, youth programmes and community projects.</p>
+        <p>We work locally and in the open: with families, schools, churches and fellow charities, and with every programme shaped by the people it serves.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap mv">
+      <div><h3>Our mission</h3><p>To empower young people through education, skills development and community programmes that create lasting, measurable change.</p></div>
+      <div><h3>Our vision</h3><p>A Ghana and diaspora community where every young person has the support, opportunity and confidence to thrive and give back.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>What we stand for</h2>
+      <dl class="values">{values.map((v) => <div><dt>{v.t}</dt><dd>{v.d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  {s.stats?.length > 0 && (
+    <section class="section dark">
+      <div class="wrap">
+        <h2>Since 2023</h2>
+        <dl class="stats">{s.stats.map((x) => <div><dd>{x.value}</dd><dt>{x.label}</dt></div>)}</dl>
+      </div>
+    </section>
+  )}
+
+  {team.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>The people behind it</h2>
+        <ul class="team">
+          {team.map((m) => (
+            <li>
+              <div class="avatar">{m.photo_url ? <Img url={m.photo_url} alt={m.name} width={480} height={480} sizes="160px" /> : <span>{m.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}</div>
+              <div><h3>{m.name}</h3><p class="role">{m.role}</p>{m.bio && <p class="bio">{m.bio}</p>}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section tint join">
+    <div class="wrap">
+      <h2>Be part of the next outreach.</h2>
+      <div class="actions"><a class="btn" href="/donate">Donate</a><a class="btn btn-line" href="/get-involved">Ways to get involved</a></div>
+    </div>
+  </section>
 </Site>
+<style>
+  .opening { padding-block: clamp(2.5rem, 6vw, 5rem); background: linear-gradient(var(--sky), #fff); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  h1 { font-size: var(--t-3xl); }
+  .lede { margin-top: 1.25rem; }
+  .opening .photo { aspect-ratio: 3 / 2; }
+  .story { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem 4rem; }
+  .story-copy { display: grid; gap: 1.1rem; font-size: var(--t-lg); color: var(--ink-2); max-width: 36em; }
+  .story-copy p:first-child { color: var(--ink); }
+  .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .mv h3 { color: var(--blue-ink); margin-bottom: .75rem; font-size: var(--t-lg); }
+  .mv p { font-family: var(--display); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3; font-weight: 550; color: var(--river); letter-spacing: -.015em; }
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 2.5rem 0 0; }
+  .values div { border-top: 3px solid var(--sun); padding-top: 1.25rem; }
+  .values dt { font-family: var(--display); font-weight: 700; font-size: var(--t-xl); color: var(--river); margin-bottom: .5rem; }
+  .values dd { margin: 0; color: var(--ink-2); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin: 2.5rem 0 0; }
+  .stats dd { margin: 0; font-family: var(--display); font-weight: 750; font-size: clamp(2.2rem, 4.5vw, 3.4rem); color: var(--sun); line-height: 1; letter-spacing: -.03em; }
+  .stats dt { margin-top: .5rem; color: #b9cfdc; }
+  .stats div { display: flex; flex-direction: column; }
+  .team { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 2rem; }
+  .team li { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .avatar { flex: none; width: 6.5rem; height: 6.5rem; border-radius: 50%; overflow: hidden; background: var(--sun-soft); display: grid; place-items: center; }
+  .avatar :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .avatar span { font-family: var(--display); font-weight: 750; font-size: 2rem; color: #8a5a00; }
+  .role { color: var(--blue-ink); font-weight: 700; font-size: var(--t-sm); margin: .2rem 0 .5rem; }
+  .bio { color: var(--ink-2); font-size: var(--t-sm); }
+  .join .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+  .join h2 { font-size: var(--t-2xl); }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  @media (max-width: 860px) { .grid, .story, .mv { grid-template-columns: 1fr; } .values { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
+</style>

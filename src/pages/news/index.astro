@@ -1,0 +1,38 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Img from '../../components/Img.astro';
+import { getNews } from '../../lib/data';
+import { longDate } from '../../lib/format';
+const news = await getNews();
+---
+<Site title="News" description="Updates, outreach stories and announcements from the Oscar Wizzy Foundation.">
+  <PageIntro title="News from the field" lede="Outreach days, milestones and the people behind them." />
+  <section class="section list">
+    <div class="wrap">
+      {news.length === 0 && <p class="lede">No stories yet. Follow our link hub for the latest.</p>}
+      <div class="grid">
+        {news.map((n) => (
+          <article class="post">
+            <a class="photo" href={`/news/${n.slug}`} tabindex="-1" aria-hidden="true"><Img url={n.cover_url} alt="" width={768} height={512} sizes="(max-width: 700px) 92vw, 380px" /></a>
+            <p class="meta"><time datetime={n.published_at}>{longDate(n.published_at)}</time> in {n.category}</p>
+            <h2><a href={`/news/${n.slug}`}>{n.title}</a></h2>
+            <p class="excerpt">{n.excerpt}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Site>
+<style>
+  .list { padding-top: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 3rem 2rem; }
+  .post { position: relative; display: grid; gap: .75rem; align-content: start; }
+  .photo { display: block; aspect-ratio: 3 / 2; margin-bottom: .35rem; }
+  .meta { font-size: var(--t-sm); color: var(--ink-2); }
+  h2 { font-size: var(--t-xl); }
+  h2 a { color: var(--river); text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  h2 a:hover { color: var(--blue-ink); }
+  .excerpt { color: var(--ink-2); font-size: var(--t-sm); }
+</style>
