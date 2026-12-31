@@ -44,7 +44,14 @@
   },
   "tagline": "Shining hope, transforming lives.",
   "location": "Accra, Ghana",
-  "partners": [],
+  "partners": [
+   {
+    "name": "Tricia's Foundation Ghana"
+   },
+   {
+    "name": "Emmanuel Adu Charity Foundation"
+   }
+  ],
   "whatsapp": "",
   "showStats": false,
   "description": "The Oscar Wizzy Foundation is a charity NGO supporting orphans, widows, the elderly, young people and the underprivileged through outreach, education and community development, in Ghana and wherever help is needed."
@@ -52,40 +59,80 @@
  "projects": [
   {
    "id": "054be09a-c13b-4398-8ee2-229c2388bd3e",
-   "slug": "mumslove-orphanage-outreach-2026",
-   "title": "End-of-Year Outreach at Mumslove Rural Orphanage Foundation",
+   "slug": "christmas-dinner-games-mumslove-2025",
+   "title": "Christmas Dinner and Games with Orphans at Mumslove Rural Orphanage",
    "category": "Outreach",
    "status": "completed",
-   "summary": "On 28 December 2026 we spent the day with orphans, widows and people in need at Mumslove Rural Orphanage Foundation in Duayaw Nkwanta, sharing meals, games and donated supplies.",
-   "body": "On 28 December 2026, the Oscar Wizzy Foundation team and volunteers travelled to Mumslove Rural Orphanage Foundation in Duayaw Nkwanta, Tano North, in Ghana's Ahafo Region.\n\nWe spent the day with orphans, widows and people in need from the community: cooking and serving meals, playing games together and handing out donated food, drinks and supplies.\n\nThank you to everyone who gave, volunteered and travelled with us to make the day possible.",
+   "summary": "On 28 December 2025, with Tricia's Foundation and Emmanuel Adu Charity Foundation, we shared a Christmas dinner, games and free health education and screening with orphans, widows and people in need at Mumslove Rural Orphanage Foundation.",
+   "body": "Our latest outreach took place on 28 December 2025 at Mumslove Rural Orphanage Foundation in Duayaw Nkwanta, Tano North, in Ghana's Ahafo Region. Tricia's Foundation led the programme, and the Oscar Wizzy Foundation and Emmanuel Adu Charity Foundation joined as partners.\n\n## What happened on the day\n\n- A Christmas dinner served to the orphans, widows and people in need who came\n- Games with the children\n- Free medical health education and screening\n\n## Budget and donations\n\nThe programme's budget was GH₵8,000. Our \"Operation ₵20 = One Orphan\" appeal asked supporters to give GH₵20, enough for one orphan's plate of Christmas food. We also asked for drinks, biscuits and toffees, bottled and sachet water, and educational materials such as school bags, shoes, books and stationery.\n\nThank you to everyone who gave, volunteered and travelled to Duayaw Nkwanta with us.",
    "image_url": "/images/feeding-children.jpg",
    "raised": 0,
    "goal": 0,
-   "location": "Duayaw Nkwanta, Ahafo Region, Ghana",
+   "location": "Duayaw Nkwanta, Tano North, Ahafo Region, Ghana",
    "featured": true,
-   "sort": 1
+   "published": true,
+   "sort": 1,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T23:09:03.475343+00:00"
+  },
+  {
+   "id": "9cbc3e26-2313-4c92-a619-9ae6a39d86ce",
+   "slug": "inter-school-quiz-menstrual-hygiene-2024",
+   "title": "Inter-School Quiz and Menstrual Hygiene Campaign",
+   "category": "Education",
+   "status": "completed",
+   "summary": "In December 2024, with Tricia's Foundation Ghana and Emmanuel Adu Charity Foundation, we ran an inter-school quiz and menstrual hygiene campaign for pupils in Adaa, Ankaase, Tuagyankrom and Nsuta in the Ahafo Region.",
+   "body": "In December 2024 we ran an Inter-School Quiz and Menstrual Hygiene Campaign in four Ahafo Region communities: Adaa, Ankaase, Tuagyankrom and Nsuta. Tricia's Foundation Ghana led it, and the Oscar Wizzy Foundation and Emmanuel Adu Charity Foundation joined as partners. The campaign's theme was \"Today's Child, An Adult Tomorrow!\"\n\n## What it involved\n\n- An inter-school quiz for pupils\n- Menstrual hygiene education for girls\n- Donated school and hygiene items for pupils\n\n## Budget and donations\n\nThe campaign's budget was GH₵12,000. We asked supporters for cash and for items: sanitary pads, exercise books, pens, clothes, school uniforms, sandals, shoes and socks. Adom TV was the media partner.\n\nThank you to all the participants, sponsors and volunteers who made it a success.",
+   "image_url": "/images/quiz-hygiene-campaign-2024.jpg",
+   "raised": 0,
+   "goal": 0,
+   "location": "Adaa, Ankaase, Tuagyankrom and Nsuta, Ahafo Region, Ghana",
+   "featured": false,
+   "published": true,
+   "sort": 2,
+   "created_at": "2026-12-31T23:07:38.556718+00:00",
+   "updated_at": "2026-12-31T23:09:03.475343+00:00"
   }
  ],
  "news": [
   {
    "id": "f9990fba-a5c7-4cfa-a2a9-12753d7f5683",
-   "slug": "mumslove-orphanage-outreach-december-2026",
-   "title": "A day with orphans, widows and families at Mumslove Rural Orphanage",
+   "slug": "christmas-dinner-games-mumslove-december-2025",
+   "title": "Christmas dinner, games and health screening at Mumslove Rural Orphanage",
    "category": "Outreach",
-   "excerpt": "On 28 December we shared meals, games and donated supplies with orphans, widows and people in need in Duayaw Nkwanta, Ahafo Region.",
-   "body": "On 28 December 2026 we closed the year at Mumslove Rural Orphanage Foundation in Duayaw Nkwanta, Tano North, in Ghana's Ahafo Region.\n\nOur team and volunteers cooked and served meals, played games with the children, and shared donated food, drinks and supplies with orphans, widows and people in need from the community.\n\nThank you to every donor, volunteer and partner who stood with us. Browse the gallery for photos from the day.",
+   "excerpt": "On 28 December 2025 we joined Tricia's Foundation and Emmanuel Adu Charity Foundation in Duayaw Nkwanta for a Christmas dinner, games and free health screening with orphans, widows and people in need.",
+   "body": "On 28 December 2025, Tricia's Foundation, the Oscar Wizzy Foundation and Emmanuel Adu Charity Foundation travelled to Mumslove Rural Orphanage Foundation in Duayaw Nkwanta, Tano North, in the Ahafo Region.\n\nWe served a Christmas dinner to orphans, widows and people in need, played games with the children, and offered free medical health education and screening.\n\nThe day's budget was GH₵8,000. Our \"Operation ₵20 = One Orphan\" appeal asked supporters to give GH₵20, enough for one orphan's plate of Christmas food, and we also asked for drinks, biscuits, water and school materials.\n\nIt was our second programme with these two partners, a year after our Inter-School Quiz and Menstrual Hygiene Campaign. Thank you to every donor and volunteer who made it happen. Browse the gallery for photos from the day.",
    "cover_url": "/images/community-group.jpg",
-   "published_at": "2026-12-28"
+   "published": true,
+   "published_at": "2025-12-28",
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T23:09:03.475343+00:00"
+  },
+  {
+   "id": "6525013a-de79-441a-a544-d05aca280d32",
+   "slug": "inter-school-quiz-menstrual-hygiene-december-2024",
+   "title": "Inter-School Quiz and Menstrual Hygiene Campaign in the Ahafo Region",
+   "category": "Education",
+   "excerpt": "In December 2024 we joined Tricia's Foundation Ghana and Emmanuel Adu Charity Foundation for a quiz and menstrual hygiene campaign in Adaa, Ankaase, Tuagyankrom and Nsuta.",
+   "body": "In December 2024, Tricia's Foundation Ghana, the Emmanuel Adu Charity Foundation and the Oscar Wizzy Foundation took an Inter-School Quiz and Menstrual Hygiene Campaign to Adaa, Ankaase, Tuagyankrom and Nsuta in the Ahafo Region. The campaign's theme was \"Today's Child, An Adult Tomorrow!\"\n\nPupils competed in an inter-school quiz, and girls learned about menstrual hygiene. The campaign's budget was GH₵12,000, and we asked supporters for cash and for sanitary pads, exercise books, pens, clothes, school uniforms, sandals, shoes and socks. Adom TV was the media partner.\n\nThank you to all the participants, sponsors and volunteers who made the campaign a success.",
+   "cover_url": "/images/quiz-hygiene-campaign-2024.jpg",
+   "published": true,
+   "published_at": "2024-12-31",
+   "created_at": "2026-12-31T23:07:38.556718+00:00",
+   "updated_at": "2026-12-31T23:09:03.475343+00:00"
   }
  ],
  "gallery": [
   {
    "id": "3849afb5-cb76-4ef3-88ac-c040d673e26e",
    "image_url": "/images/community-group.jpg",
-   "caption": "Everyone together at Mumslove Rural Orphanage, 28 December 2026",
+   "caption": "Everyone together at Mumslove Rural Orphanage, 28 December 2025",
    "alt": "Foundation team, volunteers and the Mumslove community gathered for a group photo",
    "wide": true,
-   "sort": 1
+   "published": true,
+   "sort": 1,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T23:07:38.556718+00:00"
   },
   {
    "id": "1c80de29-0d6c-442c-b5bb-46519b7c27ca",
@@ -93,7 +140,10 @@
    "caption": "Serving meals to the children",
    "alt": "Volunteers serving food to children at the orphanage",
    "wide": false,
-   "sort": 2
+   "published": true,
+   "sort": 2,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T22:49:58.441922+00:00"
   },
   {
    "id": "6edd2a2c-226b-47c3-9042-d65970f2ba8c",
@@ -101,7 +151,10 @@
    "caption": "Games with the children",
    "alt": "Children and volunteers playing games",
    "wide": false,
-   "sort": 3
+   "published": true,
+   "sort": 3,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T22:49:58.441922+00:00"
   },
   {
    "id": "ed9dfb18-480b-4120-9ba1-4177753b4951",
@@ -109,7 +162,10 @@
    "caption": "Volunteers serving",
    "alt": "A volunteer serving food",
    "wide": false,
-   "sort": 4
+   "published": true,
+   "sort": 4,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T22:49:58.441922+00:00"
   },
   {
    "id": "f9e52735-f216-4471-b2cd-b6e06ad31a6e",
@@ -117,7 +173,10 @@
    "caption": "Donated food and supplies",
    "alt": "Donated food, drinks and supplies ready to share",
    "wide": false,
-   "sort": 5
+   "published": true,
+   "sort": 5,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T22:49:58.441922+00:00"
   },
   {
    "id": "2bbbf29c-7dc5-4015-888a-0d6cbd6175c9",
@@ -125,15 +184,21 @@
    "caption": "Our volunteer team",
    "alt": "The volunteer team together",
    "wide": false,
-   "sort": 6
+   "published": true,
+   "sort": 6,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T22:49:58.441922+00:00"
   },
   {
    "id": "99d14382-da0d-4b9e-b63d-f7f537fe0bfa",
    "image_url": "/images/partnership-team.jpg",
-   "caption": "With our partners",
+   "caption": "With Tricia's Foundation and Emmanuel Adu Charity Foundation",
    "alt": "Foundation team with partners",
    "wide": false,
-   "sort": 7
+   "published": true,
+   "sort": 7,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T23:07:38.556718+00:00"
   },
   {
    "id": "1845cac1-af58-4438-81b0-11f7abba9704",
@@ -141,7 +206,10 @@
    "caption": "Shining hope together",
    "alt": "Two volunteers smiling",
    "wide": false,
-   "sort": 8
+   "published": true,
+   "sort": 8,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T22:49:58.441922+00:00"
   }
  ],
  "team": [
@@ -151,7 +219,10 @@
    "role": "Founder",
    "photo_url": null,
    "bio": "Founder of the Oscar Wizzy Foundation.",
-   "sort": 1
+   "published": true,
+   "sort": 1,
+   "created_at": "2026-12-30T13:39:49.208912+00:00",
+   "updated_at": "2026-12-31T22:49:58.441922+00:00"
   }
  ]
 }
