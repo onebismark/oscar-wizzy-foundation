@@ -50,7 +50,7 @@ export function Login({ mode: initial = 'signin', onDone }: { mode?: Mode; onDon
       <section class="login-art">
         <a class="login-brand" href="/"><img src="/logo-mark.png" alt="" width="52" height="52" /><span>Oscar Wizzy<small>Foundation</small></span></a>
         <div>
-          <p class="login-quote">Every young person deserves a fair start.</p>
+          <p class="login-quote">Shining hope, transforming lives.</p>
           <ul>
             <li><Icon name="check" />Follow donations as they arrive</li>
             <li><Icon name="check" />Reply to volunteers, partners and messages</li>

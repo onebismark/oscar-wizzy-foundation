@@ -46,7 +46,7 @@ const bank = s.donate?.bank, momo = s.donate?.momo;
             {state === 'pledge' && method === 'paypal' && `Complete your ${amount ? cedi(amount) + ' ' : ''}gift on PayPal. We’ve also emailed you the link.`}
             {state === 'pledge' && method === 'bank' && `Use the details below to send your ${amount ? cedi(amount) + ' ' : ''}gift. We’ve emailed them to you too.`}
             {state === 'pledge' && (method === 'momo' || method === 'card') && 'Online checkout is being connected. We’ve recorded your pledge and will email you how to complete it.'}
-            {state === 'none' && 'Every gift helps a young person in Ghana learn, eat well and grow.'}
+            {state === 'none' && 'Every gift brings care and hope to someone in need.'}
           </p>
           {reference && <p class="ref">Your reference: <strong>{reference}</strong></p>}
 

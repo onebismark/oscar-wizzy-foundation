@@ -3,7 +3,7 @@ import FormPage from '../components/FormPage.astro';
 import { getSettings } from '../lib/data';
 const t = (await getSettings()).pages.partner;
 ---
-<FormPage title="Partner with us" heading={t.heading} description="Partner with the Oscar Wizzy Foundation to sponsor outreaches and co-create youth programmes in Ghana."
+<FormPage title="Partner with us" heading={t.heading} description="Partner with the Oscar Wizzy Foundation to sponsor outreaches and programmes for people in need."
   lede={t.intro} image={t.image} position="center 30%">
   <form class="form" data-form="partner" novalidate>
     <div class="field"><label for="p-org">Organisation</label><input id="p-org" name="organization" autocomplete="organization" required maxlength="200" /></div>

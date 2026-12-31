@@ -8,8 +8,8 @@ const [projects, s] = await Promise.all([getProjects(), getSettings()]);
 const t = s.pages.projects;
 const active = projects.filter((p) => !isDone(p)).length;
 ---
-<Site title="Projects" description="Feeding outreaches, youth programmes and community projects you can support across Ghana.">
-  <PageIntro title={t.heading} lede={`${t.intro} ${active} ${active === 1 ? 'project is' : 'projects are'} raising funds right now.`} />
+<Site title="Projects" description="Outreaches and programmes for orphans, widows, the elderly and people in need that you can support.">
+  <PageIntro title={t.heading} lede={active ? `${t.intro} ${active} ${active === 1 ? 'project is' : 'projects are'} raising funds right now.` : t.intro} />
   <section class="section list">
     <div class="wrap">
       <div class="filters" role="group" aria-label="Filter projects">
