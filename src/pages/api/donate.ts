@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { db } from '../../lib/supabase';
 import { getSettings } from '../../lib/data';
-import { createMonthlyPlan, initialize, paystackReady } from '../../lib/paystack';
+import { canCharge, provider } from '../../lib/payments';
 import { fail, isEmail, json, limited, notifyTo, readJson, sendEmail, str } from '../../lib/server';
 
 export const prerender = false;
@@ -16,7 +16,7 @@ export const POST: APIRoute = async ({ request, url }) => {
 
   const amount = Math.floor(Number(b.amount));
   const name = str(b.name, 160), email = str(b.email, 200).toLowerCase();
-  const frequency = b.frequency === 'monthly' ? 'monthly' : 'one-time';
+  let frequency: 'one-time' | 'monthly' = b.frequency === 'monthly' ? 'monthly' : 'one-time';
   const method = ['momo', 'card', 'paypal', 'bank'].includes(String(b.method)) ? String(b.method) : 'momo';
   if (!Number.isFinite(amount) || amount < 1 || amount > 10_000_000) return fail('Enter an amount between ₵1 and ₵10,000,000.');
   if (!name) return fail('Enter your name for the receipt.');
@@ -25,11 +25,18 @@ export const POST: APIRoute = async ({ request, url }) => {
   const client = db();
   if (!client) return fail('Donations aren’t connected yet. Please contact us to give.', 503);
 
+  const s = await getSettings();
+  const service = provider(s.donate.provider);
+  const wantsOnline = method === 'momo' || method === 'card';
+  const link = service.id === 'link' && s.donate.paymentLink ? s.donate.paymentLink : '';
+  const online = wantsOnline && !link && canCharge(service);
+  if (online && frequency === 'monthly' && !service.monthly) frequency = 'one-time';
+
   const reference = ref();
-  const online = (method === 'momo' || method === 'card') && paystackReady();
   const row = {
     reference, name, email, phone: str(b.phone, 40) || null, amount, currency: 'GHS', frequency, method,
     designation: str(b.designation, 200) || null, anonymous: Boolean(b.anonymous), status: online ? 'pending' : 'pledged',
+    provider: online ? service.id : link ? 'link' : null,
   };
   const { error } = await client.from('donations').insert(row);
   if (error) { console.error('[donate] insert', error); return fail('We couldn’t start your donation. Please try again.', 500); }
@@ -38,24 +45,28 @@ export const POST: APIRoute = async ({ request, url }) => {
   thanks.searchParams.set('reference', reference);
 
   if (online) {
+    thanks.searchParams.set('p', service.id);
     try {
-      const plan = frequency === 'monthly' ? await createMonthlyPlan(amount) : undefined;
-      const redirect = await initialize({
-        email, amountGhs: amount, reference, callbackUrl: thanks.href, plan,
-        channels: method === 'momo' ? ['mobile_money'] : ['card'],
-        metadata: { name, designation: row.designation, frequency, anonymous: row.anonymous, custom_fields: [{ display_name: 'Gift to', variable_name: 'designation', value: row.designation || 'Where needed most' }] },
+      const redirect = await service.start!({
+        reference, amount, email, name, phone: row.phone ?? undefined, method: method as 'momo' | 'card',
+        frequency, returnUrl: thanks.href, designation: row.designation,
       });
       return json({ ok: true, redirect });
     } catch (e) {
-      console.error('[donate] paystack', e);
+      console.error(`[donate] ${service.id}`, e);
       return fail('Checkout is unavailable right now. Please try again shortly or choose another way to give.', 502);
     }
+  }
+
+  if (link) {
+    // A payment link (e.g. a Paystack, Hubtel or Flutterwave payment page) set in the admin.
+    await sendEmail(notifyTo(), `New donation started: ₵${amount} from ${name}`, row, 'A donor was sent to the payment link. Check the payment service to confirm it arrived.', email);
+    return json({ ok: true, redirect: link });
   }
 
   // Pledges: PayPal, bank/MoMo transfer, or online checkout not configured yet
   thanks.searchParams.set('m', method);
   thanks.searchParams.set('a', String(amount));
-  const s = await getSettings();
   await Promise.all([
     sendEmail(notifyTo(), `New pledge: ₵${amount} from ${name}`, row, 'A donor pledged a gift. Follow up to complete it.', email),
     sendEmail(email, 'Thank you for your pledge', {

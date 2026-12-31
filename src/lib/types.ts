@@ -30,6 +30,10 @@ export interface Settings {
   partners: Partner[];
   donate: {
     amounts: number[]; paypalLink: string;
+    /** Which payment service takes card and Mobile Money gifts. */
+    provider: 'paystack' | 'flutterwave' | 'hubtel' | 'link' | 'manual';
+    /** Used when provider is 'link': any hosted payment page. */
+    paymentLink: string;
     bank: { name: string; account: string; accountName: string };
     momo: { network: string; number: string; name: string };
   };

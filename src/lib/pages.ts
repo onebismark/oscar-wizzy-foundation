@@ -66,7 +66,7 @@ export const DEFAULT_PAGES = {
   },
   footer: { newsletterHeading: 'Stories from the field, once a month.', newsletterText: 'Outreach photos, project updates and where your gifts went. Unsubscribe any time.' },
   privacy: {
-    body: 'When you donate, volunteer, partner, subscribe or contact us, we keep the details you give us (such as your name, email, phone and message) so we can respond, process your gift and send you updates you asked for.\n\n## How we use it\n\n- To process donations and send receipts. Card and Mobile Money payments are handled by Paystack; we never see or store card details.\n- To follow up on volunteer and partnership applications.\n- To send our newsletter, only if you subscribed. Every email lets you unsubscribe.\n\nWe don’t sell or share your information with anyone else. If you donate anonymously, your name is never shown publicly.\n\n## Your choices\n\nTo see, correct or delete what we hold about you, email us.',
+    body: 'When you donate, volunteer, partner, subscribe or contact us, we keep the details you give us (such as your name, email, phone and message) so we can respond, process your gift and send you updates you asked for.\n\n## How we use it\n\n- To process donations and send receipts. Card and Mobile Money payments are handled by our payment provider (such as Paystack, Flutterwave or Hubtel); we never see or store card details.\n- To follow up on volunteer and partnership applications.\n- To send our newsletter, only if you subscribed. Every email lets you unsubscribe.\n\nWe don’t sell or share your information with anyone else. If you donate anonymously, your name is never shown publicly.\n\n## Your choices\n\nTo see, correct or delete what we hold about you, email us.',
   },
 };
 

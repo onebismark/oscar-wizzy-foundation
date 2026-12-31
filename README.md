@@ -2,7 +2,7 @@
 
 Website and admin dashboard for the [Oscar Wizzy Foundation](https://oscar-wizzy-fdn.vercel.app), a charity NGO advancing youth empowerment, education and community development across Ghana and the diaspora.
 
-**Stack:** Astro 7 (server-rendered with edge caching on Vercel) · Supabase (Postgres, Auth, Storage) · Paystack (Mobile Money and card) · Resend (email) · Preact (admin only).
+**Stack:** Astro 7 (server-rendered with edge caching on Vercel) · Supabase (Postgres, Auth, Storage) · Paystack, Flutterwave or Hubtel (Mobile Money and card, switchable in the admin) · Resend (email) · Preact (admin only).
 
 The public site ships almost no JavaScript, serves optimised AVIF/WebP images and caches every page at the edge for 60 seconds, so edits made in the admin go live within a minute with no redeploy.
 
@@ -41,17 +41,29 @@ The public site ships almost no JavaScript, serves optimised AVIF/WebP images an
 | `PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
 | `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Supabase publishable key (safe in the browser; RLS protects data) |
 | `DONATION_WEBHOOK_TOKEN` | For donations | Lets the server mark donations as paid. Its value is stored in the database (`private.secrets`) |
-| `PAYSTACK_SECRET_KEY` | For online giving | Paystack secret key. Without it, gifts are recorded as pledges |
+| `PAYSTACK_SECRET_KEY` | If using Paystack | Paystack secret key |
+| `FLUTTERWAVE_SECRET_KEY`, `FLUTTERWAVE_WEBHOOK_HASH` | If using Flutterwave | Secret key, and the webhook secret hash you set in Flutterwave |
+| `HUBTEL_CLIENT_ID`, `HUBTEL_CLIENT_SECRET`, `HUBTEL_MERCHANT_ACCOUNT` | If using Hubtel | API ID, API key and merchant account number |
 | `RESEND_API_KEY`, `NOTIFY_EMAIL`, `EMAIL_FROM` | Optional | Email alerts for new submissions and donor receipts |
 | `SITE_URL` | Optional | Your custom domain, e.g. `https://oscarwizzyfoundation.org` |
 
 The site never shows an empty page: if the database is unreachable or not configured, it falls back to the content bundled in `src/lib/fallback.json`.
 
-## Paystack setup
+## Payments
 
-1. Paystack → Settings → API Keys & Webhooks. Copy the **secret key** into `PAYSTACK_SECRET_KEY`.
-2. Set the **Webhook URL** to `https://<your-site>/api/paystack/webhook`.
-3. Redeploy. Mobile Money and card gifts now go through Paystack checkout; monthly gifts create a Paystack subscription. Paid donations appear in the admin automatically and donors get an email receipt.
+The admin chooses the payment service: **Site settings → Donations → Payment service**. Switching takes effect on the donate page within a minute, with no redeploy.
+
+| Service | Needs | Monthly giving | Webhook URL |
+| --- | --- | --- | --- |
+| Paystack | `PAYSTACK_SECRET_KEY` | Yes (subscriptions) | `/api/paystack/webhook` |
+| Flutterwave | `FLUTTERWAVE_SECRET_KEY`, `FLUTTERWAVE_WEBHOOK_HASH` | No | `/api/payments/flutterwave` |
+| Hubtel | `HUBTEL_CLIENT_ID`, `HUBTEL_CLIENT_SECRET`, `HUBTEL_MERCHANT_ACCOUNT` | No | Set automatically per checkout |
+| Payment link | A https link entered in the admin | No | None: confirm payments in the service's own dashboard |
+| Transfers only | MoMo, bank or PayPal details in the admin | No | None |
+
+All online services also need `DONATION_WEBHOOK_TOKEN`. Secret keys live only in Vercel, never in the database. If the chosen service's keys are missing, gifts are saved as pledges and donors are emailed how to finish. The admin shows which services have their keys added.
+
+Each payment is double-checked with the service before a donation is marked paid, and the amount must match. Paid donations appear in the admin and donors get an email receipt.
 
 ## Database
 
@@ -71,10 +83,10 @@ npm run build
 
 ```
 src/
-  pages/            public pages, /admin, and API routes (forms, donate, Paystack webhook)
+  pages/            public pages, /admin, and API routes (forms, donate, payment webhooks)
   components/       header, footer, cards, images, funding bar
   layouts/Site.astro
-  lib/              data access with fallback, Paystack, email, formatting, image helpers
+  lib/              data access with fallback, payment services, email, formatting, image helpers
   admin/            Preact admin app
   styles/site.css   design system
 supabase/migrations/

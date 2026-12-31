@@ -2,7 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import Icon from '../../components/Icon.astro';
 import { getSettings } from '../../lib/data';
-import { paystackReady, recordResult, verify } from '../../lib/paystack';
+import { canCharge, donationState, provider, recordPayment } from '../../lib/payments';
 import { cedi } from '../../lib/format';
 
 export const prerender = false;
@@ -15,15 +15,27 @@ const s = await getSettings();
 
 let state: 'paid' | 'pending' | 'failed' | 'pledge' | 'none' = 'none';
 let amount = pledged;
-if (reference && !method && paystackReady()) {
-  try {
-    const t = await verify(reference);
-    amount = t.amount / 100;
-    state = t.status === 'success' ? 'paid' : t.status === 'abandoned' || t.status === 'failed' ? 'failed' : 'pending';
-    if (state === 'paid' || state === 'failed') await recordResult(t); // in case the webhook is slower than the redirect
-  } catch { state = 'pending'; }
-} else if (reference && method) {
+if (reference && method) {
   state = 'pledge';
+} else if (reference) {
+  // Ask the service that took the payment (from the return link), then fall back to what we recorded.
+  const service = provider(Astro.url.searchParams.get('p') ?? 'paystack');
+  state = 'pending';
+  if (service.check && canCharge(service)) {
+    try {
+      const o = await service.check(reference, Astro.url.searchParams);
+      amount = o.amount;
+      state = o.status;
+      if (o.status !== 'pending') await recordPayment(reference, o); // in case the webhook is slower than the redirect
+    } catch { /* fall through to the recorded state */ }
+  }
+  if (state === 'pending') {
+    const saved = await donationState(reference);
+    if (saved) {
+      amount = amount || saved.amount;
+      state = saved.status === 'paid' ? 'paid' : saved.status === 'failed' ? 'failed' : 'pending';
+    }
+  }
 }
 const bank = s.donate?.bank, momo = s.donate?.momo;
 ---

@@ -34,6 +34,13 @@ export async function getSettings(): Promise<Settings> {
   merged.showStats = merged.showStats !== false;
   merged.homeProjects = Math.min(6, Math.max(1, Number(merged.homeProjects) || 2));
   merged.socials = merged.socials ?? {};
+  const d = (merged.donate ?? {}) as Partial<Settings['donate']>;
+  merged.donate = {
+    amounts: d.amounts ?? [], paypalLink: d.paypalLink ?? '', paymentLink: /^https:\/\//i.test((d.paymentLink ?? '').trim()) ? (d.paymentLink ?? '').trim() : '',
+    provider: (['paystack', 'flutterwave', 'hubtel', 'link', 'manual'] as const).find((x) => x === d.provider) ?? 'paystack',
+    bank: { name: '', account: '', accountName: '', ...(d.bank ?? {}) },
+    momo: { network: '', number: '', name: '', ...(d.momo ?? {}) },
+  };
   return merged;
 }
 

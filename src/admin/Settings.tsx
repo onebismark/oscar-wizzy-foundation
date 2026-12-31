@@ -20,6 +20,54 @@ function Text({ s, path, label, set, hint, area }: { s: S; path: string; label: 
   );
 }
 
+const SERVICES = [
+  { id: 'paystack', label: 'Paystack', note: 'Mobile Money and card, with automatic monthly giving.', keys: ['PAYSTACK_SECRET_KEY'], hook: '/api/paystack/webhook' },
+  { id: 'flutterwave', label: 'Flutterwave', note: 'Mobile Money and card. Gifts are one-off.', keys: ['FLUTTERWAVE_SECRET_KEY', 'FLUTTERWAVE_WEBHOOK_HASH'], hook: '/api/payments/flutterwave' },
+  { id: 'hubtel', label: 'Hubtel', note: 'Mobile Money and card through Hubtel checkout. Gifts are one-off.', keys: ['HUBTEL_CLIENT_ID', 'HUBTEL_CLIENT_SECRET', 'HUBTEL_MERCHANT_ACCOUNT'], hook: '' },
+  { id: 'link', label: 'Payment link', note: 'Send donors to any payment page you already have, e.g. a Paystack, Hubtel or Flutterwave payment page. No keys needed.', keys: [], hook: '' },
+  { id: 'manual', label: 'Transfers only', note: 'No online checkout. Donors see your MoMo, bank and PayPal details below.', keys: [], hook: '' },
+] as const;
+
+type Ready = { ready: Record<string, boolean>; webhookToken: boolean } | null;
+
+function PaymentService({ s, set }: { s: S; set: (p: string, v: unknown) => void }) {
+  const [status, setStatus] = useState<Ready>(null);
+  useEffect(() => { fetch('/api/payments/status').then((r) => r.json()).then(setStatus).catch(() => setStatus(null)); }, []);
+  const current = String(s.donate?.provider ?? 'paystack');
+  const svc = SERVICES.find((x) => x.id === current) ?? SERVICES[0];
+  const ok = status ? (svc.keys.length ? status.ready[svc.id] : true) : null;
+  const site = typeof location !== 'undefined' ? location.origin : '';
+  return (
+    <div class="fld wide pay">
+      <span>Payment service</span>
+      <div class="pay-opts" role="radiogroup" aria-label="Payment service">
+        {SERVICES.map((x) => (
+          <label class={'pay-opt' + (current === x.id ? ' on' : '')}>
+            <input type="radio" name="pay-service" checked={current === x.id} onChange={() => set('donate.provider', x.id)} />
+            <b>{x.label}{status && x.keys.length > 0 && <em class={status.ready[x.id] ? 'ok' : 'no'}>{status.ready[x.id] ? 'Keys added' : 'Keys missing'}</em>}</b>
+            <small>{x.note}</small>
+          </label>
+        ))}
+      </div>
+      {current === 'link' && (
+        <label class="fld"><span>Payment page link</span>
+          <input type="url" placeholder="https://paystack.shop/pay/your-page" value={String(s.donate?.paymentLink ?? '')} onInput={(e) => set('donate.paymentLink', e.currentTarget.value.trim())} />
+          <small>Must start with https://. Donors are sent here after filling in the form, and you get an email for each one.</small>
+        </label>
+      )}
+      {svc.keys.length > 0 && (
+        <div class={'pay-help' + (ok === false ? ' warn' : '')}>
+          {ok === false
+            ? <p><strong>{svc.label} isn’t ready yet.</strong> Until its keys are added, gifts are saved as pledges and donors are emailed how to finish.</p>
+            : ok ? <p><strong>{svc.label} is ready.</strong> Card and Mobile Money gifts go straight to the foundation’s {svc.label} account.</p> : null}
+          <p>In Vercel → this project → Settings → Environment Variables, add: {svc.keys.map((k, i) => <><code>{k}</code>{i < svc.keys.length - 1 ? ', ' : ''}</>)}{status && !status.webhookToken && <>, and <code>DONATION_WEBHOOK_TOKEN</code></>}. Then redeploy.</p>
+          {svc.hook && <p>In your {svc.label} dashboard, set the webhook URL to <code>{site}{svc.hook}</code>{svc.id === 'flutterwave' && <> and use the same secret hash as <code>FLUTTERWAVE_WEBHOOK_HASH</code></>}.</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Settings() {
   const [s, setS] = useState<S | null>(null);
   const [busy, setBusy] = useState(false);
@@ -159,8 +207,9 @@ export function Settings() {
       </section>
 
       <section class="panel"><h2>Donations</h2>
-        <p class="muted">Card and Mobile Money checkout is handled by Paystack once its key is added in Vercel. PayPal and transfer details below are optional.</p>
+        <p class="muted">Choose who takes card and Mobile Money gifts. You can switch at any time: the donate page updates within a minute. PayPal and transfer details below are optional.</p>
         <div class="form-grid">
+          <PaymentService s={s} set={set} />
           <label class="fld wide"><span>Amount buttons (₵)</span>
             <input type="text" value={(s.donate?.amounts ?? []).join(', ')} onInput={(e) => set('donate.amounts', e.currentTarget.value.split(/[,\s]+/).filter(Boolean))} />
             <small>Separate with commas, e.g. 50, 100, 250, 500, 1000</small>
