@@ -113,7 +113,7 @@ const wayLinks = ['/donate', '/volunteer', '/partner'], wayIcons = ['heart', 'ha
             <article class:list={['post', { first: i === 0 }]}>
               <a class="photo" href={`/news/${n.slug}`} tabindex="-1" aria-hidden="true"><Img url={n.cover_url} alt="" width={i === 0 ? 1080 : 768} height={i === 0 ? 720 : 512} sizes={i === 0 ? '(max-width: 900px) 92vw, 55vw' : '(max-width: 900px) 92vw, 28vw'} /></a>
               <div>
-                <p class="meta"><time datetime={n.published_at}>{longDate(n.published_at)}</time> in {n.category}</p>
+                <p class="meta"><time datetime={n.published_at}>{longDate(n.published_at, n.month_only)}</time> in {n.category}</p>
                 <h3><a href={`/news/${n.slug}`}>{n.title}</a></h3>
                 {i === 0 && <p class="excerpt">{n.excerpt}</p>}
               </div>

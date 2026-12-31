@@ -14,7 +14,7 @@ const share = encodeURIComponent(url), text = encodeURIComponent(post.title);
   <article class="article">
     <header class="narrow">
       <a class="back link-arrow" href="/news"><Icon name="arrow-left" size={18} />All news</a>
-      <p class="meta"><time datetime={post.published_at}>{longDate(post.published_at)}</time> in {post.category}, {readingTime(post.body)} min read</p>
+      <p class="meta"><time datetime={post.published_at}>{longDate(post.published_at, post.month_only)}</time> in {post.category}, {readingTime(post.body)} min read</p>
       <h1>{post.title}</h1>
       {post.excerpt && <p class="lede">{post.excerpt}</p>}
     </header>
@@ -31,7 +31,7 @@ const share = encodeURIComponent(url), text = encodeURIComponent(post.title);
     <section class="section tint">
       <div class="wrap">
         <h2>Keep reading</h2>
-        <ul class="more">{more.map((m) => <li><a href={`/news/${m.slug}`}><span>{longDate(m.published_at)}</span>{m.title}</a></li>)}</ul>
+        <ul class="more">{more.map((m) => <li><a href={`/news/${m.slug}`}><span>{longDate(m.published_at, m.month_only)}</span>{m.title}</a></li>)}</ul>
       </div>
     </section>
   )}

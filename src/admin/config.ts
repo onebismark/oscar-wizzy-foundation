@@ -69,15 +69,16 @@ export const contents: ContentConfig[] = [
   },
   {
     id: 'news', table: 'news_posts', title: 'News', singular: 'story', folder: 'news', order: [['published_at', false]],
-    titleKey: 'title', imageKey: 'cover_url', subtitle: (r) => `${r.published_at} · ${r.category}${r.published ? '' : ' · Draft'}`,
+    titleKey: 'title', imageKey: 'cover_url', subtitle: (r) => `${r.month_only ? String(r.published_at).slice(0, 7) : r.published_at} · ${r.category}${r.published ? '' : ' · Draft'}`,
     publicPath: (r) => `/news/${r.slug}`,
-    defaults: { category: 'Update', published: true, published_at: new Date().toISOString().slice(0, 10), excerpt: '', body: '' },
+    defaults: { category: 'Update', published: true, published_at: new Date().toISOString().slice(0, 10), month_only: false, excerpt: '', body: '' },
     fields: [
       { key: 'title', label: 'Headline', type: 'text', required: true },
       { key: 'slug', label: 'Web address', type: 'slug', from: 'title', required: true, hint: 'Used in the link: /news/your-text' },
       { key: 'cover_url', label: 'Cover photo', type: 'image', wide: true },
       { key: 'category', label: 'Category', type: 'text', hint: 'e.g. Community, Youth, Outreach' },
       { key: 'published_at', label: 'Date', type: 'date' },
+      { key: 'month_only', label: 'Show month and year only', type: 'bool', hint: 'For events without an exact day' },
       { key: 'excerpt', label: 'Summary', type: 'textarea', wide: true },
       { key: 'body', label: 'Story', type: 'markdown', wide: true },
       { key: 'published', label: 'Published', type: 'bool' },

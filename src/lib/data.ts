@@ -50,7 +50,7 @@ export async function getProject(slug: string): Promise<Project | null> {
   return row ? (num(row) as Project) : null;
 }
 
-const newsCols = 'id,slug,title,category,excerpt,body,cover_url,published_at';
+const newsCols = 'id,slug,title,category,excerpt,body,cover_url,published_at,month_only';
 
 export async function getNews(limit?: number): Promise<NewsPost[]> {
   return read('news', () => {

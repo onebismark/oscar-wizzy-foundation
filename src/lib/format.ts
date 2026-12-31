@@ -6,8 +6,8 @@ export const pct = (raised: number, goal: number) => (goal > 0 ? Math.min(100, M
 
 export const isDone = (p: { status: string; raised: number; goal: number }) => p.status === 'completed' || (p.goal > 0 && p.raised >= p.goal);
 
-export const longDate = (iso: string) =>
-  new Date(iso + (iso.length === 10 ? 'T00:00:00' : '')).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+export const longDate = (iso: string, monthOnly = false) =>
+  new Date(iso + (iso.length === 10 ? 'T00:00:00' : '')).toLocaleDateString('en-GB', monthOnly ? { month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' });
 
 const escapeHtml = (s: string) => s.replace(/&(?![a-z]+;|#\d+;)/gi, '&amp;').replace(/</g, '&lt;');
 

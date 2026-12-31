@@ -156,6 +156,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .prose li::marker { color: var(--sun-deep); }
 .prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 4px solid var(--sun); font-family: var(--display); font-size: var(--t-xl); line-height: 1.35; color: var(--river); }
 .prose img { border-radius: var(--r); }
+.prose p:has(> img + img) { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; align-items: start; }
 
 /* Toast */
 .toast { position: fixed; z-index: 90; left: 50%; bottom: 1.25rem; transform: translate(-50%, 1.5rem); opacity: 0; pointer-events: none;

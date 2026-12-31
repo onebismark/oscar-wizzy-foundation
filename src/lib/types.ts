@@ -5,7 +5,7 @@ export interface Project {
 }
 export interface NewsPost {
   id: string; slug: string; title: string; category: string; excerpt: string; body: string;
-  cover_url: string | null; published_at: string;
+  cover_url: string | null; published_at: string; month_only: boolean;
 }
 export interface GalleryItem { id: string; image_url: string; caption: string; alt: string; wide: boolean; sort: number }
 export interface TeamMember { id: string; name: string; role: string; photo_url: string | null; bio: string; sort: number }

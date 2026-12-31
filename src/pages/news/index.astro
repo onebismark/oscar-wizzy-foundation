@@ -16,7 +16,7 @@ const t = s.pages.news;
         {news.map((n) => (
           <article class="post">
             <a class="photo" href={`/news/${n.slug}`} tabindex="-1" aria-hidden="true"><Img url={n.cover_url} alt="" width={768} height={512} sizes="(max-width: 700px) 92vw, 380px" /></a>
-            <p class="meta"><time datetime={n.published_at}>{longDate(n.published_at)}</time> in {n.category}</p>
+            <p class="meta"><time datetime={n.published_at}>{longDate(n.published_at, n.month_only)}</time> in {n.category}</p>
             <h2><a href={`/news/${n.slug}`}>{n.title}</a></h2>
             <p class="excerpt">{n.excerpt}</p>
           </article>
