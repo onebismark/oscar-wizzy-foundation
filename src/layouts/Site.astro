@@ -15,7 +15,7 @@ const og = new URL(image || '/og-image.png', Astro.site);
 const ld = {
   '@context': 'https://schema.org', '@type': 'NGO', name: 'Oscar Wizzy Foundation', url: Astro.site?.href,
   logo: new URL('/logo.png', Astro.site).href, description: settings.description, foundingDate: '2023',
-  address: { '@type': 'PostalAddress', addressLocality: settings.location || 'Accra', addressCountry: 'GH' },
+  address: { '@type': 'PostalAddress', addressLocality: (settings.location || 'Kumasi').split(',')[0].trim(), addressCountry: 'GH' },
   ...(settings.email ? { email: settings.email } : {}),
   sameAs: [settings.linkHub, ...Object.values(settings.socials ?? {})].filter(Boolean),
 };
